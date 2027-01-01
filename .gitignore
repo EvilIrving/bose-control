@@ -25,8 +25,15 @@ __pycache__/
 # macOS
 .DS_Store
 
-# signing material
+# signing material & local store metadata
 *.p12
+*.p8
+*.mobileprovision
+store/
+store-assets/
+docs/purchase.md
+docs/app-store-listing.md
+docs/store-submission.md
 
 # local bluetooth bridge binary
 tools/bt-bridge

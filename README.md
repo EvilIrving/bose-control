@@ -82,7 +82,7 @@ iPhone 和 iPad 都能装，iPad 四方向都支持。Info.plist 已有 `NSBluet
 | `ASC_ISSUER_ID` | Issuer ID |
 | `ASC_KEY` | `.p8` 文件的完整内容 |
 
-前提：App Store Connect 里先建好 App 记录，Bundle ID 与工程一致（当前 `cain.com.bosecontrol`，Team `QZZ878S3NS`）。构建号自动用 CI 的 run number，版本号取工程的 `MARKETING_VERSION`。
+前提：App Store Connect 里先建好 App 记录，Bundle ID 与工程一致（当前 `cain.com.bosecontrol`）。构建号自动用 CI 的 run number，版本号取工程的 `MARKETING_VERSION`。
 
 **自己签**：Xcode 打开 `ios/BoseControl.xcodeproj` → Target 的 Signing 选自己的 Team（Bundle ID 改成自己的）→ 连上 iPhone Run。免费账号 7 天过期重签，付费账号一年。
 

@@ -80,7 +80,7 @@ HUAWEI earbuds are not supported on iOS because the OS does not expose classic B
 | `ASC_ISSUER_ID` | Issuer ID |
 | `ASC_KEY` | Full content of `.p8` key file |
 
-Prerequisite: App record created in App Store Connect matching Bundle ID (`cain.com.bosecontrol`, Team `QZZ878S3NS`). Build number uses CI run number; marketing version matches project version.
+Prerequisite: App record created in App Store Connect matching Bundle ID (`cain.com.bosecontrol`). Build number uses CI run number; marketing version matches project version.
 
 **Self-Signing**: Open `ios/BoseControl.xcodeproj` in Xcode → select personal Team under Signing & Capabilities (change Bundle ID) → connect iPhone and Run. Free accounts expire after 7 days; paid developer accounts last 1 year.
 

@@ -215,7 +215,7 @@ web/ 页面（无构建、ES module）
 - WKWebView 在 `file://` 下会静默拒绝 `type="module"`，所以用自定义 scheme `bose://` 提供内置 `Web/`。
 - 只有 CoreBluetooth（BLE）；SPP / RFCOMM 不开放给第三方，华为在这边永远没有通道。不要在 iOS 上「藏一个按钮假装支持」。
 - `brandsHere()` 在这边是空集，页面落到默认 Bose 单品牌；这是设计，不是 bug。
-- 签名：Team `QZZ878S3NS`，Bundle ID `cain.com.bosecontrol`；TestFlight 走 `.github/workflows/testflight.yml`。
+- 签名：Bundle ID `cain.com.bosecontrol`（签名团队与凭证见本机 `workbench` skill）；TestFlight 走 `.github/workflows/testflight.yml`。
 
 ### macOS
 
