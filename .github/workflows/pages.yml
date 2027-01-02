@@ -2,7 +2,7 @@ name: pages
 
 on:
   push:
-    branches: [main]
+    branches: [next]
     paths:
       - docs/privacy.md
       - site/**
