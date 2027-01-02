@@ -1,13 +1,12 @@
 ---
-title: Bose Connector - 纯本地蓝牙耳机直控工具
+title: Connector for Bose
 lang: zh-Hans
-description: 不登录账号、不连云端、不动耳机固件，在 iPhone、iPad、Mac 与 Android 上直接调节 Bose 耳机。
+description: 在 iPhone、iPad、Mac 与 Android 上直接调节 Bose 耳机消噪、音源与均衡器。
 ---
 
 <div class="hero">
-  <div class="hero-badge">纯本地蓝牙直连 · 不连云端 · 原有固件原样留用</div>
-  <h1>Bose Connector</h1>
-  <p class="hero-lead">独立编写的纯本地 Bose 耳机控制软件。无需注册账号，不上传任何听音数据，也不会在后台推送或改动耳机固件。日常高频调节全部留在首屏，打开即可直控。</p>
+  <h1>Connector for Bose</h1>
+  <p class="hero-lead">打开就能调消噪、切电脑或手机音源、改均衡器。不用注册登录，不联网，也不会在后台自动更新耳机固件。</p>
   <div class="hero-actions">
     <a href="https://apps.apple.com/app/id6827714242" class="btn btn-primary" target="_blank" rel="noopener">App Store 下载（iOS 与 macOS）</a>
     <a href="https://github.com/EvilIrving/bose-control/releases" class="btn btn-secondary" target="_blank" rel="noopener">Android 与桌面安装包</a>
@@ -16,44 +15,44 @@ description: 不登录账号、不连云端、不动耳机固件，在 iPhone、
 
 <div class="features-grid">
   <div class="feature-card">
-    <h3>首屏原位直控</h3>
-    <p>听音场景、十档消噪与防风噪、沉浸音频、双机多点音源与三频或五频均衡器均在首屏直接操作，省去层层二级菜单跳转。</p>
+    <h3>常用开关都在第一页</h3>
+    <p>听音模式、十档消噪与防风噪、沉浸音频、多设备音源切换和均衡器全部放在第一页，不用一层层点进子菜单。</p>
   </div>
   <div class="feature-card">
-    <h3>离线运行，不动固件</h3>
-    <p>零账号零联网，所有声学与机身设置通过本地蓝牙直接写入耳机，耳机原有的满意固件版本原样留用。</p>
+    <h3>不登录，不自动更固件</h3>
+    <p>所有设置直接通过手机或电脑蓝牙发给耳机，不需要账号，不会上传数据，也不会后台推送固件更新。</p>
   </div>
   <div class="feature-card">
     <h3>Mac 菜单栏与手机小组件</h3>
-    <p>macOS 支持菜单栏常驻弹窗与双栏桌面主窗；iOS 支持桌面小组件与图标快捷菜单直接切换安静、感知外界与沉浸模式。</p>
+    <p>Mac 上点一下顶部菜单栏就能切模式、看电量、换音源；iPhone 支持桌面小组件直接切换安静、感知外界与沉浸模式。</p>
   </div>
   <div class="feature-card">
-    <h3>全功能免费开放</h3>
-    <p>所有耳机调节功能完整开放，无订阅墙。iOS 与 macOS 通用买断仅作自愿赞助，不限制任何功能。</p>
+    <h3>功能全部免费</h3>
+    <p>所有耳机调节功能直接可用，没有订阅或功能限制。App Store 内的赞助仅用于支持个人开发。</p>
   </div>
 </div>
 
 ## 平台支持
 
-| 平台 | 使用体验 |
+| 平台 | 体验 |
 | --- | --- |
-| iOS / iPadOS | 连上系统蓝牙后打开即控，支持桌面模式切换小组件与主屏快捷操作 |
-| macOS | 菜单栏电量图标常驻弹窗与双栏工作台自动切换，支持多副已配对耳机快速切换 |
-| Android | 自动列出系统蓝牙已配对耳机，支持头戴机型与分体耳塞左右耳及充电盒独立电量显示 |
+| iOS / iPadOS | 连好系统蓝牙打开即用，支持桌面模式小组件与图标快捷菜单 |
+| macOS | 支持菜单栏弹窗（快捷键 `⌥B`）与主窗口，方便在多副已配对耳机之间切换 |
+| Android | 自动识别系统蓝牙里已配对的 Bose 耳机，耳塞机型独立显示左耳、右耳与充电盒电量 |
 
 ## 支持机型
 
-界面根据当前连接耳机真实支持的能力自动排布，耳塞自动展示左右耳与充电盒电量，开放式耳机自动收起不适用的消噪项：
+界面只显示当前连接耳机实际支持的功能，耳塞机型显示左右耳与充电盒三处电量，开放式耳夹自动收起消噪项：
 
 - QuietComfort Ultra Headphones（一代与二代）
 - QuietComfort Ultra Earbuds（一代与二代）与 Ultra Open Earbuds
 - QuietComfort Headphones、QuietComfort 45、Noise Cancelling Headphones 700
-- QuietComfort 35、QuietComfort 35 II、QuietComfort Earbuds 系列与蓝牙便携音箱
+- QuietComfort 35、QuietComfort 35 II、QuietComfort Earbuds 系列与便携蓝牙音箱
 
-## 使用方式
+## 怎么用
 
-先在手机或电脑的系统蓝牙设置中连接好 Bose 耳机，随后打开 Bose Connector 即可自动发现并进入首屏控制页。耳机短暂休眠或切换音源期间维持 2.5 秒重连宽限，界面不闪跳、不丢状态。
+先在手机或电脑的系统蓝牙设置里连好 Bose 耳机，打开 Connector 就会自动识别连接。
 
-## 隐私与独立声明
+## 隐私与声明
 
-本软件不设远程服务器，无账号体系，无广告或统计跟踪，完整说明见 [隐私政策](privacy.html)。Bose 与 QuietComfort 为 Bose Corporation 的注册商标，本软件为独立第三方工具，并非厂商官方客户端。
+本软件没有远程服务器，不设账号，不含统计与广告，详见 [隐私政策](privacy.html)。Bose 与 QuietComfort 是 Bose Corporation 的注册商标，本软件为个人开发的第三方工具，并非 Bose 官方应用。
