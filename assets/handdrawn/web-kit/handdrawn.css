@@ -1,0 +1,124 @@
+/* Pure Monochrome Black & White Hand-Drawn Design System & Unified Single-Family Multilingual Fonts */
+@font-face {
+  font-family: "Quiet Sketch";
+  src: url("../fonts/QuietSketch-Regular.woff2") format("woff2"),
+       url("../fonts/QuietSketch-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Quiet Sketch";
+  src: url("../fonts/QuietSketch-Bold.woff2") format("woff2"),
+       url("../fonts/QuietSketch-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Quiet Sketch Ink";
+  src: url("../fonts/QuietSketchInk-Regular.woff2") format("woff2"),
+       url("../fonts/QuietSketchInk-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Quiet Sketch Pencil";
+  src: url("../fonts/QuietSketchPencil-Regular.woff2") format("woff2"),
+       url("../fonts/QuietSketchPencil-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Quiet Sketch CJK Ink";
+  src: url("../fonts/QuietSketchCJKInk-Subset.woff2") format("woff2"),
+       url("../fonts/QuietSketchCJKInk-Subset.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Quiet Sketch CJK Pencil";
+  src: url("../fonts/QuietSketchCJKPencil-Subset.woff2") format("woff2"),
+       url("../fonts/QuietSketchCJKPencil-Subset.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --hd-bg: #FFFFFF;
+  --hd-surface: #F6F6F6;
+  --hd-ink: #111111;
+  --hd-muted: #767676;
+  --hd-hairline: #E5E5E5;
+  --hd-tone-wash: #EFEFEF;
+  --hd-tone-wash-strong: #E5E5E5;
+  --hd-font-sans: "Quiet Sketch", sans-serif;
+  --hd-font-display: "Quiet Sketch", sans-serif;
+  --hd-font-body: "Quiet Sketch", sans-serif;
+  --hd-font-mono: "Quiet Sketch", sans-serif;
+  --hd-font-pencil: "Quiet Sketch CJK Pencil", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --hd-bg: #0D0D0D;
+    --hd-surface: #161616;
+    --hd-ink: #F5F5F5;
+    --hd-muted: #969696;
+    --hd-hairline: #282828;
+    --hd-tone-wash: #1E1E1E;
+    --hd-tone-wash-strong: #2A2A2A;
+  }
+}
+
+.hd-display {
+  font-family: var(--hd-font-display);
+  letter-spacing: 0.01em;
+}
+
+.hd-pencil {
+  font-family: var(--hd-font-pencil);
+}
+
+.hd-icon {
+  display: inline-block;
+  vertical-align: middle;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+/* Automatic RTL mirroring for directional navigation icons (Arabic / Hebrew) */
+[dir="rtl"] .hd-icon-directional {
+  transform: scaleX(-1);
+}
+
+/* Elastic multilingual pill & tile layout (handles 2-char CJK through 24-char German compounds) */
+.hd-elastic-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  min-height: 36px;
+  max-width: 100%;
+  color: var(--hd-ink);
+  background: transparent;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.hd-elastic-pill[data-active="true"] {
+  color: var(--hd-bg);
+  background: var(--hd-ink);
+  border-radius: 999px;
+}
