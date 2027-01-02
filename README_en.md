@@ -1,32 +1,24 @@
-# Bose Connector 1.0
+# Connector for Bose
 
 [![android](https://github.com/EvilIrving/bose-control/actions/workflows/android.yml/badge.svg)](https://github.com/EvilIrving/bose-control/actions/workflows/android.yml) [![apple](https://github.com/EvilIrving/bose-control/actions/workflows/apple.yml/badge.svg)](https://github.com/EvilIrving/bose-control/actions/workflows/apple.yml) [![pages](https://img.shields.io/badge/website-GitHub%20Pages-blue)](https://evilirving.github.io/bose-control/en.html)
 
 [Website](https://evilirving.github.io/bose-control/en.html) · [English](README_en.md) · [简体中文](README.md) · [Privacy Policy](docs/privacy.md)
 
-Direct local Bluetooth control for Bose headphones and earbuds on iOS, macOS, and Android. Zero accounts, zero cloud telemetry, and zero forced firmware updates.
+Control Bose headphones and earbuds over Bluetooth on iOS, macOS, and Android. No account login, no cloud traffic, and no background firmware updates.
 
-Version 1.0 is a pure-Go native multi-platform application built on `NSGo` with a custom black-and-white hand-drawn visual system (single-family `Quiet Sketch` Regular 400 and Bold 700 fonts with 8,935 glyphs, 8 headphone silhouettes, 101 hand-drawn icons, stationery illustrations, and 10-language ink seals).
+## Features
 
-## Core experience in 1.0
+- Everyday controls stay on the first screen: listening modes and custom scenes, 0-to-10 noise cancellation with Wind Block, Immersive Audio (`Off | Still | Motion`), multipoint device switching, expandable 3-band or 5-band equalizer faders, and volume.
+- Adapts to what your connected headphones actually support: independent `L / R / Case` battery indicators and single-bud auto transparency on earbuds, 4-step ANR on QC35, and automatic hiding of noise control on open-ear `Ultra Open`.
+- Flat settings screen with zero submenus: earcup shortcut, touch control, mode memory, multipoint toggle, auto play/pause, auto answer, speech transparency, self voice, voice prompt language, auto-off timer, safety-gated Find Headphones locator sound, headphone rename, and diagnostic log export.
+- Native integration on all three platforms:
+  - iOS: CoreBluetooth FEBE GATT, interactive Home Screen mode widgets, and app icon quick actions.
+  - macOS: Classic Bluetooth RFCOMM SPP with BLE fallback, resident menu bar popover (`⌥B`), and dual-column main window.
+  - Android: Paired Classic Bluetooth SPP and BLE GATT (`requestMtu(517)` + explicit CCCD `0x2902` subscription) with native edge swipe-back navigation.
 
-- First-launch monochrome stationery explains three things: pair once in system Bluetooth, adjust daily controls right on the first screen, and keep your current headphone firmware untouched offline. Every control is unlocked for free.
-- Top-bar paired headphone pills switch across multiple headsets in one tap and hold a 2.5-second reconnect grace window so sliders do not flicker or reset during transient Bluetooth handoffs.
-- Cardless first-screen direct controls eliminate sub-menu launcher tiles:
-  - One-tap listening modes (`Quiet`, `Aware`, `Immersion`, and custom scenes) with offline scene creation synced to the earcup button cycle.
-  - 0-to-10 noise cancellation ruler and Wind Block pill on the same row, adapting to 4-step ANR on QC35 and hiding on open-ear `Ultra Open`.
-  - Inline Immersive Audio (`Off | Still | Motion`), plus independent `L / R / Case` battery pills and single-bud auto transparency on earbuds.
-  - Direct multipoint audio source connect, disconnect, and new pairing right on the home screen.
-  - Equalizer presets with inline expandable 3-band or 5-band faders (`0 dB` center notch and reset) while keeping Volume and Mute visible below.
-- Secondary hardware preferences fit on one flat page with zero third-level submenus: earcup hold shortcut, touch surface toggle, boot mode persistence, multipoint master switch, wear detection, conversation transparency, self voice, voice prompt language, auto-off timer, safety-gated Find Headphones chirp, inline rename, and hex capability probe diagnostics export.
-- Native system integration across all three platforms:
-  - iOS uses CoreBluetooth FEBE GATT, interactive Home Screen mode widgets (WidgetKit), app icon quick actions, and Universal Purchase.
-  - macOS combines `IOBluetooth` Classic RFCOMM SPP with CoreBluetooth BLE fallback, a resident menu bar popover (`394×548`, `⌥B`), and an `840×624` dual-column desktop workbench.
-  - Android supports paired Classic Bluetooth SPP and BLE GATT (`requestMtu(517)` with explicit CCCD `0x2902` subscription) with `48dp` touch targets.
+## Compatible models and capabilities
 
-## Compatible models and adaptive capabilities
-
-On connect, the session reads `BMAP [0.3]` Product ID against the 108-model catalog and renders only the controls confirmed by firmware responses:
+On connect, the app reads `BMAP [0.3]` Product ID against the 108-model catalog and renders only the controls confirmed by headphone responses:
 
 | Series | Example IDs | Noise control | Mode slots | Model-specific behavior |
 | --- | --- | --- | --- | --- |
@@ -39,7 +31,7 @@ On connect, the session reads `BMAP [0.3]` Product ID against the 108-model cata
 
 ## Build and test
 
-Requires Go `1.27+` (the `nsgo` toolchain is pinned in `go.mod`).
+Requires Go `1.27+` (the `nsgo` toolchain is managed via `go.mod`).
 
 ```bash
 # Run race-enabled BMAP protocol tests and multi-platform UI tests
@@ -53,10 +45,10 @@ go tool nsgo check -target macos_arm64,macos_x64,ios,android_arm64
 go tool nsgo build -target macos_arm64,android_arm64 -installers=false
 ```
 
-Built packages are written to `dist/Bose Connector-1.0.0-macos_arm64/Bose Connector.app` and `dist/releases/bose-connector-1.0.0-android-arm64.apk`.
+Built packages are written to `dist/Connector-1.0.0-macos_arm64/Connector.app` and `dist/releases/connector-1.0.0-android-arm64.apk`.
 
-For the custom hand-drawn font and SVG asset generator pipeline, see [tools/handcraft/README.md](tools/handcraft/README.md).
+For the custom hand-drawn font and SVG asset pipeline, see [tools/handcraft/README.md](tools/handcraft/README.md).
 
 ## Disclaimer
 
-Bose and QuietComfort are trademarks of Bose Corporation, referenced solely to identify compatible headphone models. Bose Connector is an independent local utility and is not affiliated with or endorsed by Bose Corporation.
+Bose and QuietComfort are trademarks of Bose Corporation, referenced solely to identify compatible headphone models. Connector for Bose is an independent third-party tool and is not affiliated with or endorsed by Bose Corporation.
