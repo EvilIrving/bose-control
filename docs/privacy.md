@@ -1,83 +1,67 @@
 # Bose Connector 隐私政策 / Privacy Policy
 
-生效日期：2026-10-27
+更新日期：2027-01-02
 
-Bose Connector 是一个不登录、不联网的耳机控制工具，支持 macOS、iOS、Android 和浏览器。下面说明它接触到的数据。
+Bose Connector 是一款不登录、不联网的纯本地耳机控制工具，支持 iOS、macOS 与 Android。以下列出应用接触到的全部本地数据。
 
-## 我们不收集数据
+## 不收集任何用户数据
 
-- 没有账号，不需要登录。
-- 没有分析、广告、崩溃上报或任何第三方 SDK。
-- App 不会把你的数据发到任何服务器。浏览器版本由本机的 `server.py` 提供时，页面只和 `127.0.0.1` 通信。
+- 不设账号体系，无需注册或登录。
+- 不含统计分析、广告追踪、崩溃上报或第三方数据 SDK。
+- 应用不向任何服务器发送网络请求，声学参数与自定义模式均通过本地蓝牙直接写入耳机硬件。
 
-## 留在设备上的数据
-
-为了让你下次打开还能用，App 只在设备本地保存这些内容：
+## 仅留在你设备本地的数据
 
 | 内容 | 用途 | 位置 |
 | --- | --- | --- |
-| 语言、上次使用的品牌 | 记住你的选择 | 系统偏好设置 / 浏览器 localStorage |
-| 耳机名称、蓝牙地址、型号、固件、序列号、电量 | 显示设备信息和状态 | 只在内存里，重新连接时从耳机读取 |
-| 诊断日志 | 排查连接问题，只有你点「导出诊断」才会生成文件 | App 私有目录，最多保留 7 天 / 10 MiB |
+| 首屏信笺已读标记、内购回执状态 | 记住首次阅读状态与通用买断赞助状态 | 本机应用私有偏好目录 |
+| 耳机名称、蓝牙地址、型号、固件号、电量与声学状态 | 在界面与桌面小组件展示实时状态 | 内存与本机小组件共享容器，重连时直接从耳机读取 |
+| 本地蓝牙诊断日志与探测报告 | 排查蓝牙握手与固件回包差异，仅在你主动点击「导出诊断」时生成导出文件 | 应用私有目录（单文件 1 MiB 滚动，上限 10 MiB 或 7 天自动淘汰） |
 
-诊断日志会包含设备名称、蓝牙地址、协议收发的字节和错误码。它不会自动上传；导出的文本也只写到本机（Android 的「下载」、macOS 的 `~/Downloads`、iOS 的「文件」）。你可以随时删除这些文件。
+诊断日志包含耳机型号、传输方式、BMAP 十六进制收发报文与错误码，不会自动上传。点击「导出诊断」生成的文本仅保存在你本机指定位置，可随时删除。
 
-## 权限
+## 系统权限
 
-- **蓝牙**：连接耳机、读写设置。没有蓝牙权限就找不到设备。
-- **定位（仅部分 Android 系统）**：Android 12 起蓝牙扫描通常不需要定位权限，但 vivo、OPPO、小米等系统仍可能要求开启定位服务和定位权限才能扫到 BLE 设备。App 不读取、不保存、不上传你的位置。
+- 蓝牙权限：用于发现已配对或附近的 Bose 耳机并读写声学设置。
+- 定位权限（仅部分 Android 系统）：部分 Android 厂商系统要求开启定位权限才能扫描低功耗蓝牙（BLE）广播；应用不读取、不记录也不上传任何地理位置信息。
+- 应用内购买（仅 iOS 与 macOS App Store 版本）：仅用于处理自愿买断赞助（Apple StoreKit 2），所有耳机控制功能均免费开放。
 
-## 第三方
+## 联系与反馈
 
-App 不接入第三方分析、广告或数据经纪服务。设备中心显示的 Bose、HUAWEI 词标只用于识别设备品牌，商标归各家公司所有。
-
-## 儿童
-
-App 不收集任何人的数据，包括儿童。
-
-## 变更与联系
-
-政策有变化会更新这个文件。问题、数据相关的请求，请开 issue：
+政策更新将直接同步至本文件。如有隐私或数据相关问题，请提交 Issue：
 <https://github.com/EvilIrving/bose-control/issues>
 
 ---
 
 # Privacy Policy (English)
 
-Effective date: 2026-10-27
+Updated: 2027-01-02
 
-Bose Connector controls headphones without an account or an internet connection. It runs on macOS, iOS, Android, and in a browser.
+Bose Connector controls Bose headphones locally over Bluetooth without an account or internet connection on iOS, macOS, and Android.
 
-## We do not collect data
+## Zero Data Collection
 
-- No account, no sign-in.
-- No analytics, advertising, crash reporting, or third-party SDKs.
-- The apps do not send your data to any server. When the browser version is served by the local `server.py`, the page talks only to `127.0.0.1`.
+- No account or sign-in.
+- No analytics, advertising, crash reporting, or third-party tracking SDKs.
+- The app makes zero cloud telemetry requests; all acoustic parameters and custom listening modes are written directly to your headphones over local Bluetooth.
 
-## Data kept on your device
+## Data Stored Locally on Your Device
 
-| Data | Why | Where |
+| Data | Purpose | Location |
 | --- | --- | --- |
-| Language, last used brand | Remember your choice | System preferences / browser localStorage |
-| Headphone name, Bluetooth address, model, firmware, serial number, battery | Show device information and status | Memory only; read from the headphones on each connection |
-| Diagnostic logs | Troubleshoot connections; a file is created only when you tap Export diagnostics | App-private folder, kept for at most 7 days / 10 MiB |
+| Welcome letter seen flag and patronage status | Remember first-launch onboarding and optional tip status | App-private local storage |
+| Headphone name, Bluetooth ID, model, firmware, battery, and acoustic state | Render live controls and Home Screen / Desktop widgets | Memory and local App Group widget container, refreshed from the headphones on connect |
+| Rolling diagnostic logs and capability probe report | Troubleshoot Bluetooth handshakes; exported only when you tap Export Report | App-private folder, rotated at 1 MiB per file (max 10 MiB or 7 days) |
 
-Diagnostic logs can contain device names, Bluetooth addresses, protocol bytes, and error codes. They are never uploaded automatically. Exported text is written locally (Downloads on Android, `~/Downloads` on macOS, Files on iOS). You can delete these files at any time.
+Diagnostic logs may include headphone names, transport types, raw BMAP packet bytes, and error codes. They are never uploaded automatically and can be deleted at any time.
 
 ## Permissions
 
-- **Bluetooth**: to find headphones and read or change settings.
-- **Location (some Android systems only)**: Android 12 and later usually does not need location for Bluetooth scanning, but some vendor ROMs still require location services and permission to find BLE devices. The app does not read, store, or upload your location.
+- Bluetooth: required to discover paired or nearby Bose headphones and read or update acoustic settings.
+- Location (certain Android ROMs only): some Android vendor ROMs require location permission for BLE scanning; the app never reads, stores, or transmits your geographic location.
+- In-App Purchase (iOS and macOS App Store builds only): used solely via Apple StoreKit 2 for optional one-time patronage; every headphone control feature is unlocked for free.
 
-## Third parties
+## Contact
 
-The app does not use third-party analytics, advertising, or data brokers. The Bose and HUAWEI wordmarks in the device list identify the brand of each device; those trademarks belong to their owners.
-
-## Children
-
-The app collects no data from anyone, including children.
-
-## Changes and contact
-
-This file will be updated when the policy changes. For questions or data requests, open an issue:
+Updates to this policy are published in this file. For questions, open an issue at:
 <https://github.com/EvilIrving/bose-control/issues>

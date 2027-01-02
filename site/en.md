@@ -1,84 +1,60 @@
 ---
-title: Bose Connector - Offline Direct Bluetooth Headphone Control
+title: Bose Connector - Local Bluetooth Headphone Controller
 lang: en
 permalink: /en.html
-description: Direct Bluetooth control for Bose and HUAWEI headphones. No accounts, no cloud, no tracking. Settings written to hardware.
+description: Direct local Bluetooth control for Bose headphones on iPhone, iPad, Mac, and Android. Zero accounts, zero cloud, original firmware untouched.
 ---
 
 <div class="hero">
-  <div class="hero-badge">100% Offline · Direct Bluetooth · Zero Telemetry</div>
+  <div class="hero-badge">Local Bluetooth Direct · Zero Cloud · Firmware Untouched</div>
   <h1>Bose Connector</h1>
-  <p class="hero-lead">Direct Bluetooth control for Bose and HUAWEI headphones and earbuds. No accounts, no cloud sync, no tracking. Noise cancellation, custom modes, EQ, and spatial audio are written directly to hardware.</p>
+  <p class="hero-lead">An independent local controller for Bose headphones and earbuds. No account sign-in, no cloud telemetry, and no background firmware updates. Every daily acoustic control stays right on the first screen.</p>
   <div class="hero-actions">
-    <a href="https://github.com/EvilIrving/bose-control" class="btn btn-primary" target="_blank" rel="noopener">GitHub Repository</a>
-    <a href="https://github.com/EvilIrving/bose-control/releases" class="btn btn-secondary" target="_blank" rel="noopener">Download Releases</a>
+    <a href="https://apps.apple.com/app/id6827714242" class="btn btn-primary" target="_blank" rel="noopener">App Store (iOS &amp; macOS)</a>
+    <a href="https://github.com/EvilIrving/bose-control/releases" class="btn btn-secondary" target="_blank" rel="noopener">Android &amp; Desktop Releases</a>
   </div>
 </div>
 
 <div class="features-grid">
   <div class="feature-card">
-    <h3>🔒 Pure Offline Direct Link</h3>
-    <p>Official companion apps require accounts, cloud logins, and location permissions. Bose Connector connects directly over Bluetooth: Bose via BMAP, HUAWEI via SPP. No telemetry, all data stays local.</p>
+    <h3>First-screen direct controls</h3>
+    <p>Listening modes, 10-step noise control with wind block, spatial audio, multipoint audio sources, and 3-band or 5-band equalizer all adjust inline without sub-page detours.</p>
   </div>
   <div class="feature-card">
-    <h3>🎛️ Hardware-Level Modes &amp; ANC</h3>
-    <p>Create and edit custom modes without cloud services. Adjust noise cancelling levels, wind block, and immersive audio. Written directly to firmware and synced with hardware buttons.</p>
+    <h3>Offline by design</h3>
+    <p>Zero login walls and zero network traffic. Settings write directly to headphone hardware over local Bluetooth while leaving your preferred firmware version intact.</p>
   </div>
   <div class="feature-card">
-    <h3>🎵 Hardware EQ &amp; Audio Settings</h3>
-    <p>Tune 3-band equalizer (Bass / Mid / Treble), switch between Still and Motion immersive audio, and manage multipoint connections, sidetone, shortcuts, and voice prompts.</p>
+    <h3>Mac menu bar &amp; iPhone widgets</h3>
+    <p>macOS pairs a menu bar popover with a dual-pane desktop window. iOS adds Home Screen widgets and icon quick actions for Quiet, Aware, and Immersion.</p>
   </div>
   <div class="feature-card">
-    <h3>⚡ Unified Device Center</h3>
-    <p>Launches into Device Center on macOS and Android, listing all paired headphones from system Bluetooth. Read real battery levels per component (Left, Right, Case) with instant switching.</p>
+    <h3>All controls unlocked</h3>
+    <p>Every headphone capability works for free without subscriptions. Universal Purchase on iOS and macOS is an optional lifetime tip.</p>
   </div>
 </div>
 
-## Platform Support
+## Platforms
 
-A single, zero-build, highly responsive web core powers the desktop, mobile, and browser clients:
+| Platform | Experience |
+| --- | --- |
+| iOS / iPadOS | Opens directly to active headphone controls, with Home Screen mode widgets and icon quick actions |
+| macOS | Menu bar battery icon with instant popover and a dual-pane desktop window for switching multiple headsets |
+| Android | Lists paired Bose headphones from system Bluetooth and reads Left, Right, and Case battery levels |
 
-| Platform | Transports | Highlights |
-| --- | --- | --- |
-| **macOS** | BLE + Classic Bluetooth RFCOMM / SPP | Launches into Device Center; full Bose &amp; HUAWEI control (Direct build &amp; Mac App Store build) |
-| **Android** | BLE + SPP | Launches into Device Center; fast paired device switching and component-level battery readout |
-| **iOS / iPadOS** | BLE (CoreBluetooth) | Clean and lightweight; supports all Bose BLE models and custom modes (SPP unavailable due to iOS limits) |
-| **Chrome / Edge** | Web Bluetooth / Local Serial Bridge | Open browser to connect Bose; run with local `server.py` to enable HUAWEI serial control |
+## Supported Headphones
 
-## Hardware Compatibility
+Controls adapt automatically to the capabilities reported by your connected model:
 
-Controls are capability-driven: each feature queries the headset individually. Supported panels render upon reply, while unsupported ones remain completely hidden.
+- QuietComfort Ultra Headphones (Gen 1 and Gen 2)
+- QuietComfort Ultra Earbuds (Gen 1 and Gen 2) and Ultra Open Earbuds
+- QuietComfort Headphones, QuietComfort 45, and Noise Cancelling Headphones 700
+- QuietComfort 35, QuietComfort 35 II, QuietComfort Earbuds, and portable Bluetooth speakers
 
-- **Bose** (BMAP Protocol):
-  - QuietComfort Ultra Headphones / Ultra 2 HP / QC 2 HP
-  - QuietComfort Ultra Earbuds / QC Earbuds II
-  - QuietComfort Headphones / QC 45
-  - QuietComfort 35 / 35 II
-  - QC Earbuds (1st Gen), Ultra Open Earbuds, etc.
-- **HUAWEI** (Classic Bluetooth SPP):
-  - HUAWEI FreeClip 2 (Fully verified on HarmonyOS 6.0 / 7.0 hardware)
-  - FreeBuds / FreeClip / FreeLace series using standard SPP commands
+## Getting Started
 
-## Quickstart
+Pair and connect your Bose headphones once in system Bluetooth settings on your phone or computer, then open Bose Connector. Short wireless handoffs hold a 2.5-second grace window without blanking out your sliders.
 
-### 1. macOS
-Open `macos/BoseControl.xcodeproj` in Xcode to build, or download the release package from [Releases](https://github.com/EvilIrving/bose-control/releases). Pair your headphones in macOS System Settings first, then launch the app.
+## Privacy &amp; Independence
 
-### 2. Android
-Download the APK from [Releases](https://github.com/EvilIrving/bose-control/releases) or GitHub Actions Artifacts. Pair the headphones in Android Bluetooth settings, open the app, and select your headset.
-
-### 3. Run in Desktop Browser
-No complex toolchain needed. Clone the repo and run with Python 3:
-```bash
-git clone https://github.com/EvilIrving/bose-control.git
-cd bose-control
-python3 server.py
-```
-Open the printed URL `https://127.0.0.1:8443/` in Chrome or Edge to connect.
-
----
-
-## Privacy &amp; Disclaimer
-
-- **Zero Data Collection**: No remote servers, no user accounts, no analytics, no ads. Read the [Privacy Policy](privacy.html).
-- **Trademarks**: Bose is a trademark of Bose Corporation. HUAWEI is a trademark of Huawei Technologies Co., Ltd. This project is an independent open-source tool and is not affiliated with or endorsed by them.
+Bose Connector runs locally without servers, accounts, analytics, or ads. Read the full [Privacy Policy](privacy.html). Bose and QuietComfort are registered trademarks of Bose Corporation. Bose Connector is an independent third-party utility and not the manufacturer's official client.

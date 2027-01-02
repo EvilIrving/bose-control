@@ -1,83 +1,59 @@
 ---
-title: Bose Connector - 离线直连控制 Bose 与华为耳机
+title: Bose Connector - 纯本地蓝牙耳机直控工具
 lang: zh-Hans
-description: 不登录、不联网，用蓝牙直接控制 Bose 和华为耳机。设置写进耳机，数据不出本机。
+description: 不登录账号、不连云端、不动耳机固件，在 iPhone、iPad、Mac 与 Android 上直接调节 Bose 耳机。
 ---
 
 <div class="hero">
-  <div class="hero-badge">完全离线 · 直连控制 · 数据不出本机</div>
+  <div class="hero-badge">纯本地蓝牙直连 · 不连云端 · 原有固件原样留用</div>
   <h1>Bose Connector</h1>
-  <p class="hero-lead">不登录、不联网，用蓝牙直接控制 Bose 和华为耳机。无需注册账号，无需云端同步，不索取隐私权限。消噪、模式、EQ、空间音频，设置直接写进耳机固件。</p>
+  <p class="hero-lead">独立编写的纯本地 Bose 耳机控制软件。无需注册账号，不上传任何听音数据，也不会在后台推送或改动耳机固件。日常高频调节全部留在首屏，打开即可直控。</p>
   <div class="hero-actions">
-    <a href="https://github.com/EvilIrving/bose-control" class="btn btn-primary" target="_blank" rel="noopener">GitHub 仓库源码</a>
-    <a href="https://github.com/EvilIrving/bose-control/releases" class="btn btn-secondary" target="_blank" rel="noopener">下载 Releases 安装包</a>
+    <a href="https://apps.apple.com/app/id6827714242" class="btn btn-primary" target="_blank" rel="noopener">App Store 下载（iOS 与 macOS）</a>
+    <a href="https://github.com/EvilIrving/bose-control/releases" class="btn btn-secondary" target="_blank" rel="noopener">Android 与桌面安装包</a>
   </div>
 </div>
 
 <div class="features-grid">
   <div class="feature-card">
-    <h3>🔒 纯离线直连</h3>
-    <p>官方 App 要账号、要云、要定位权限。这里仅用蓝牙直连：Bose 走私有 BMAP 协议，华为走串口 SPP，所有通信与数据不出本机。</p>
+    <h3>首屏原位直控</h3>
+    <p>听音场景、十档消噪与防风噪、沉浸音频、双机多点音源与三频或五频均衡器均在首屏直接操作，省去层层二级菜单跳转。</p>
   </div>
   <div class="feature-card">
-    <h3>🎛️ 硬件级降噪与自定义模式</h3>
-    <p>无需登录云端即可创建和编辑自定义模式，调整消噪等级、风噪滤除与沉浸空间音频。直接写进耳机固件，机身按键轮播即时生效。</p>
+    <h3>离线运行，不动固件</h3>
+    <p>零账号零联网，所有声学与机身设置通过本地蓝牙直接写入耳机，耳机原有的满意固件版本原样留用。</p>
   </div>
   <div class="feature-card">
-    <h3>🎵 硬件 EQ 与音频特性</h3>
-    <p>调节低音/中音/高音三段均衡器，配置固定与运动沉浸式空间音频，管理多点连接、通话侧音、按键快捷动作与语音提示。</p>
+    <h3>Mac 菜单栏与手机小组件</h3>
+    <p>macOS 支持菜单栏常驻弹窗与双栏桌面主窗；iOS 支持桌面小组件与图标快捷菜单直接切换安静、感知外界与沉浸模式。</p>
   </div>
   <div class="feature-card">
-    <h3>⚡ 统一设备中心</h3>
-    <p>macOS 与 Android 上启动即进入设备中心，自动列出系统配对过的耳机。单机独立读取左右耳与充电盒真实电量，点选即连，无感切换。</p>
+    <h3>全功能免费开放</h3>
+    <p>所有耳机调节功能完整开放，无订阅墙。iOS 与 macOS 通用买断仅作自愿赞助，不限制任何功能。</p>
   </div>
 </div>
 
 ## 平台支持
 
-三端 App 与浏览器页面共用同一套无构建、极速响应的前端核心：
+| 平台 | 使用体验 |
+| --- | --- |
+| iOS / iPadOS | 连上系统蓝牙后打开即控，支持桌面模式切换小组件与主屏快捷操作 |
+| macOS | 菜单栏电量图标常驻弹窗与双栏工作台自动切换，支持多副已配对耳机快速切换 |
+| Android | 自动列出系统蓝牙已配对耳机，支持头戴机型与分体耳塞左右耳及充电盒独立电量显示 |
 
-| 平台 | 通道支持 | 特性说明 |
-| --- | --- | --- |
-| **macOS** | BLE + 经典蓝牙 RFCOMM / SPP | 启动即进设备中心；Bose 与华为全功能支持（含直装版与 Mac App Store 版） |
-| **Android** | BLE + SPP | 启动即进设备中心；支持已配对设备快速连选与细分组件电量读取 |
-| **iOS / iPadOS** | BLE (CoreBluetooth) | 纯净轻量；支持 Bose 全系 BLE 控制与自定义模式管理（系统限制不开放第三方 SPP） |
-| **Chrome / Edge** | Web Bluetooth / 本地串口桥 | 打开浏览器即可控制 Bose；配合本地 `server.py` 可同时接管华为串口 |
+## 支持机型
 
-## 兼容机型
+界面根据当前连接耳机真实支持的能力自动排布，耳塞自动展示左右耳与充电盒电量，开放式耳机自动收起不适用的消噪项：
 
-遵循「**按能力回包渲染，不按机型写死**」原则：每个功能连上后单独查询，耳机回包才画，没回包整块隐藏。
+- QuietComfort Ultra Headphones（一代与二代）
+- QuietComfort Ultra Earbuds（一代与二代）与 Ultra Open Earbuds
+- QuietComfort Headphones、QuietComfort 45、Noise Cancelling Headphones 700
+- QuietComfort 35、QuietComfort 35 II、QuietComfort Earbuds 系列与蓝牙便携音箱
 
-- **Bose**（BMAP 协议）：
-  - QuietComfort Ultra Headphones / Ultra 2 HP / QC 2 HP
-  - QuietComfort Ultra Earbuds / QC Earbuds II
-  - QuietComfort Headphones / QC 45
-  - QuietComfort 35 / 35 II
-  - QC Earbuds（一代）、Ultra Open Earbuds 等
-- **华为**（蓝牙串口 SPP）：
-  - HUAWEI FreeClip 2（HarmonyOS 6.0 / 7.0 真机已完整验证）
-  - FreeBuds / FreeClip / FreeLace 系列同协议机型
+## 使用方式
 
-## 快速上手
+先在手机或电脑的系统蓝牙设置中连接好 Bose 耳机，随后打开 Bose Connector 即可自动发现并进入首屏控制页。耳机短暂休眠或切换音源期间维持 2.5 秒重连宽限，界面不闪跳、不丢状态。
 
-### 1. macOS
-打开工程 `macos/BoseControl.xcodeproj` 构建，或从 [Releases](https://github.com/EvilIrving/bose-control/releases) 下载直装版。在系统蓝牙配对耳机后打开 App 即可直接在设备中心使用。
+## 隐私与独立声明
 
-### 2. Android
-从 [Releases](https://github.com/EvilIrving/bose-control/releases) 下载最新 APK，或在 GitHub Actions Artifacts 中获取构建产物直接安装。在系统蓝牙配对后即可使用。
-
-### 3. 电脑浏览器运行
-无需安装编译环境，克隆仓库后使用系统内置 Python 启动：
-```bash
-git clone https://github.com/EvilIrving/bose-control.git
-cd bose-control
-python3 server.py
-```
-打开输出的 `https://127.0.0.1:8443/`，即可在 Chrome / Edge 中连接耳机。
-
----
-
-## 隐私与免责声明
-
-- **零数据收集**：本 App 不设服务器，无用户系统，无广告或统计埋点。详情参阅 [隐私政策](privacy.html)。
-- **商标说明**：Bose 是 Bose Corporation 的商标；HUAWEI 是华为技术有限公司的商标。本项目为独立第三方开源工具，与上述公司无任何隶属、合作或背书关系。
+本软件不设远程服务器，无账号体系，无广告或统计跟踪，完整说明见 [隐私政策](privacy.html)。Bose 与 QuietComfort 为 Bose Corporation 的注册商标，本软件为独立第三方工具，并非厂商官方客户端。
