@@ -21,6 +21,7 @@ captures/
 # Python
 __pycache__/
 *.pyc
+tools/handcraft/hanzi-cache/
 
 # macOS
 .DS_Store
@@ -34,6 +35,11 @@ store-assets/
 docs/purchase.md
 docs/app-store-listing.md
 docs/store-submission.md
+docs/official-app/
+
+# NSGo build & local cache
+dist/
+.nsgo/
 
 # local bluetooth bridge binary
 tools/bt-bridge
