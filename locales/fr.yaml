@@ -1,31 +1,27 @@
-appName: Bose Connector
+appName: Connector
 letterBtn: Lettre
+letterOpenBtn: Lire
 settingsBtn: Réglages
 backBtn: Retour
-pureLocalTag: "Local · {fw}"
-pureLocalShort: 100% local
+searchingHeadphones: Recherche du casque
+disconnectedShort: Non connecté
+sleepingShort: En veille
 waitingWakeSuffix: "{name} · En veille"
+connectingSuffix: "{name} · Connexion"
 reconnectingSuffix: "{name} · Reconnexion"
+connectingHeadphones: "Connexion à {name}"
 
-letterTitle: Lettre aux utilisateurs
-letterIntro: Cet utilitaire local indépendant pilote votre casque directement sans être l'application officielle du fabricant. Aucun compte, aucun envoi vers le cloud et aucune mise à jour forcée du micrologiciel.
-letterStep1Title: Jumeler d'abord dans le Bluetooth système
-letterStep1Desc: Connectez votre casque dans les réglages Bluetooth du téléphone ou de l'ordinateur, puis ouvrez l'app.
-letterStep2Title: Tous les réglages quotidiens dès le premier écran
-letterStep2Desc: Modes, réduction de bruit sur 10 crans, audio immersif, sources multipoint et égaliseur accessibles sur place.
-letterStep3Title: Hors ligne par conception, micrologiciel préservé
-letterStep3Desc: Zéro connexion réseau afin de conserver intact le rendu acoustique de votre version actuelle.
-letterFreeTitle: Toutes les fonctions gratuites, sans abonnement
-letterFreeDesc: L'achat universel sur iOS et macOS reste un soutien volontaire et ne verrouille aucune commande.
-letterSign: Création indépendante · Bluetooth direct
-letterStartBtn: Mettre le casque et commencer
+letterTitle: Un mot avant de commencer
+letterBody1: L'application officielle met du temps à s'ouvrir et réclame sans cesse un compte ou une mise à jour. Au quotidien, je veux juste régler la réduction de bruit, basculer sur mon ordinateur ou ajuster les basses, alors j'ai écrit ce petit outil.
+letterBody2: Connectez d'abord le casque dans les réglages Bluetooth du téléphone ou de l'ordinateur, puis ouvrez l'application. Tous les réglages courants sont sur le premier écran.
+letterBody3: Ce n'est pas une application officielle Bose. Elle fonctionne hors ligne, sans compte, et toutes les fonctions sont gratuites.
+letterStartBtn: Commencer
 
-emptyTitle: Mettez votre casque
-emptyBody: Allumez votre casque Bose jumelé pour accéder directement aux commandes. Une tolérance de 2,5 secondes absorbe les micro-coupures.
+emptyTitle: Connectez d'abord le casque Bose en Bluetooth
 openBluetoothBtn: Réglages Bluetooth
-scanNowBtn: Rechercher à proximité
+scanNowBtn: Rechercher
 
-batteryHours: "{pct}% · ~{hours} h restantes"
+batteryHours: "{pct}% · ~{hours} h"
 batteryPctOnly: "{pct}%"
 earbudLeft: "G {pct}%"
 earbudRight: "D {pct}%"
@@ -60,15 +56,13 @@ spatialDynamic: Mouvement
 autoTransTitle: Transparence auto sur une oreille
 
 sourcesTitle: Sources audio
-sourcesMultipointOn: Multipoint
-sourcesSingleOnly: Appareil unique
 newPairingBtn: "+ Jumeler"
 
 eqTitle: Égaliseur
 eqBandsSummary: "3 bandes {summary}"
 eqBands5Summary: "5 bandes {summary}"
-eqCollapseBtn: Replier
-eqResetBtn: Zéro
+eqCollapseBtn: Masquer
+eqResetBtn: Réinitialiser
 eqPresetFlat: Neutre
 eqPresetBassUp: Basses +
 eqPresetTrebleUp: Aigus +
@@ -82,37 +76,36 @@ eqBandTreble: Aigus
 
 volumeTitle: Volume
 
-sheetModeEditTitle: "Modifier la scène · {name}"
-sheetModeNewTitle: Nouvelle scène d'écoute
-sheetModeSlotTag: "Emplacement {slot}"
-sheetModeLoopLabel: Inclure dans le cycle du bouton physique
+sheetModeEditTitle: Modifier la scène
+sheetModeNewTitle: Nouvelle scène
+sheetModeLoopLabel: Inclure dans le bouton du casque
 sheetModeDeleteBtn: Supprimer
-sheetModeSaveBtn: Enregistrer et activer
+sheetModeSaveBtn: Enregistrer
 
-settingsTitle: Matériel et préférences
-groupControls: Commandes sur le casque
-prefShortcut: Appui long oreillette droite
-shortcutAnc: Réduction
-shortcutSpatial: Immersion
-shortcutBattery: Batterie
-shortcutSource: Source
+settingsTitle: Réglages
+groupControls: Commandes et connexion
+prefShortcut: Raccourci
+shortcutAnc: Réduction de bruit
+shortcutSpatial: Audio immersif
+shortcutBattery: Niveau de batterie
+shortcutSource: Changer d'appareil
 shortcutVpa: Assistant vocal
 shortcutSpotify: Spotify Tap
-prefTouch: Surface tactile
-prefRememberMode: Restaurer le dernier mode à l'allumage
-prefMultipoint: Double connexion multipoint
+prefTouch: Commandes tactiles
+prefRememberMode: Mémoriser mon mode
+prefMultipoint: Connexion multipoint
 
-groupWearCall: Détection de port et appels
-prefAutoPlay: Pause une fois retiré · reprise au port
-prefAutoAnswer: Décrocher en mettant le casque
-prefConversation: Transparence auto pendant la parole
+groupWearCall: Port et appels
+prefAutoPlay: Lecture / pause auto
+prefAutoAnswer: Réponse auto en mettant le casque
+prefConversation: Transparence auto en parlant
 prefSidetone: Retour vocal
 sidetoneOff: Arrêt
 sidetoneLow: Faible
 sidetoneMed: Moyen
 sidetoneHigh: Fort
 
-groupVoicePower: Voix, alimentation et localisation
+groupVoicePower: Voix et alimentation
 prefVoice: Guides vocaux
 voiceOff: Arrêt
 prefStandby: Extinction auto
@@ -120,32 +113,31 @@ standbyNever: Jamais
 standby20m: 20 min
 standby1h: 1 h
 standby3h: 3 h
-prefChirp: Signal sonore de recherche
+prefChirp: Localiser le casque
 chirpTriggerBtn: Faire sonner
 chirpStopBtn: Arrêter
 
-groupAboutDiag: À propos, soutien et diagnostic
+groupAboutDiag: À propos
+prefLanguage: Langue
+prefLangSystem: Système
 prefDeviceName: Nom du casque
-renameSaveBtn: Renommer
-prefSupportTitle: Soutenir la création indépendante (tout est gratuit)
-prefSupportShortTitle: Soutenir le projet
-prefSupportShortSub: Toutes les commandes libres
-prefSupportThanks: Merci pour votre soutien indépendant
-prefSupportBuyBtn: Pourboire unique
-prefSupportBuyPrice: "Soutien · {price}"
+renameSaveBtn: Enregistrer
+prefSupportShortTitle: Soutenir le développement
+prefSupportThanks: Merci pour votre soutien
+prefSupportBuyBtn: Soutenir
+prefSupportBuyPrice: "{price}"
 prefSupportRestoreBtn: Restaurer
-prefDiagSummary: "{model} · {transport} · {okCount} sondes actives"
-prefDiagIdleSummary: Aucune session active · journal local prêt
-exportDiagBtn: Exporter le rapport
+prefDiagTitle: Journaux de diagnostic
+exportDiagBtn: Exporter le journal
 exportDiagDone: Exporté
 
-chirpConfirmTitle: Vérifiez que le casque n'est pas sur vos oreilles
-chirpConfirmBody: Le casque émettra une tonalité aiguë progressive pour le retrouver dans un sac ou un canapé. Ne jamais lancer sur les oreilles.
+chirpConfirmTitle: Retirez d'abord le casque
+chirpConfirmBody: Une sonnerie aiguë assez forte va retentir dans le casque.
 cancelBtn: Annuler
-chirpConfirmBtn: Non porté, lancer le son
+chirpConfirmBtn: Sonner
 
 macPairedHeader: Casques jumelés
-macOpenWindowBtn: "Fenêtre double ⌘O"
+macOpenWindowBtn: "Ouvrir la fenêtre ⌘O"
 macQuickPrefs: Accès rapide
-macTrayResident: Barre des menus
-macQuitMenu: Quitter Bose Connector
+macTrayResident: Afficher dans la barre des menus
+macQuitMenu: Quitter Connector

@@ -1,31 +1,27 @@
-appName: Bose Connector
-letterBtn: 信笺
-settingsBtn: 硬件与偏好
+appName: Connector
+letterBtn: 一封信
+letterOpenBtn: 查看
+settingsBtn: 设置
 backBtn: 返回
-pureLocalTag: "纯本地 · {fw}"
-pureLocalShort: 纯本地直连
+searchingHeadphones: 正在搜索耳机
+disconnectedShort: 未连接
+sleepingShort: 待唤醒
 waitingWakeSuffix: "{name} · 待唤醒"
+connectingSuffix: "{name} · 连接中"
 reconnectingSuffix: "{name} · 重连中"
+connectingHeadphones: "正在连接 {name}"
 
-letterTitle: 致戴上耳机的你
-letterIntro: 这是一款独立编写的纯本地耳机控制工具，并非厂商官方客户端。不弹登录窗，不传云端数据，也不会后台推送或强制改动你的耳机固件。
-letterStep1Title: 先在系统蓝牙配好耳机
-letterStep1Desc: 耳机连上手机或电脑蓝牙后，打开软件即可自动识别直连。
-letterStep2Title: 日常调节全部留在首屏
-letterStep2Desc: 模式、十档消噪、沉浸音频、双机音源与均衡器均在首屏原位修改。
-letterStep3Title: 离线运行，留住满意固件
-letterStep3Desc: 零账号零联网，安安静静调声学参数，不动耳机里的原始固件。
-letterFreeTitle: 全功能免费开放，无订阅墙
-letterFreeDesc: iOS 与 macOS 通用买断仅作自愿赞助，不限制任何耳机调节能力。
-letterSign: 独立制作 · 纯本地蓝牙直连
-letterStartBtn: 连上耳机，直接开始
+letterTitle: 致用户的一封信
+letterBody1: 官方软件太重了，每次打开都要等半天，还总弹登录和固件更新。我平时只是想切个消噪、换台电脑连，或者调一下低音，就自己写了这个小工具。
+letterBody2: 先在手机或电脑的系统蓝牙里连好耳机，回到这里就能直接调，常用开关都在第一页。
+letterBody3: 这不是 Bose 官方应用，不联网也不用注册，所有功能都免费。
+letterStartBtn: 开始使用
 
-emptyTitle: 戴上耳机
-emptyBody: 已配对的 Bose 耳机开机连上系统蓝牙后会自动进入直控页。切网或唤醒期间保持 2.5 秒宽限，不闪跳不丢状态。
-openBluetoothBtn: 前往系统蓝牙设置
-scanNowBtn: 扫描附近耳机
+emptyTitle: 先在系统蓝牙连接 Bose 耳机
+openBluetoothBtn: 打开蓝牙设置
+scanNowBtn: 重新扫描
 
-batteryHours: "{pct}% · 续航约 {hours} 小时"
+batteryHours: "{pct}% · 约 {hours} 小时"
 batteryPctOnly: "{pct}%"
 earbudLeft: "左 {pct}%"
 earbudRight: "右 {pct}%"
@@ -60,15 +56,13 @@ spatialDynamic: 动态
 autoTransTitle: 单耳摘下自动通透
 
 sourcesTitle: 音源切换
-sourcesMultipointOn: 双机同连
-sourcesSingleOnly: 单机连接
 newPairingBtn: "+ 新配对"
 
 eqTitle: 均衡器
 eqBandsSummary: "三频 {summary}"
 eqBands5Summary: "五频 {summary}"
 eqCollapseBtn: 收起
-eqResetBtn: 归零
+eqResetBtn: 重置
 eqPresetFlat: 原声
 eqPresetBassUp: 低音增强
 eqPresetTrebleUp: 高音增强
@@ -82,70 +76,68 @@ eqBandTreble: 高音
 
 volumeTitle: 音量
 
-sheetModeEditTitle: "编辑场景 · {name}"
-sheetModeNewTitle: 新建听音场景
-sheetModeSlotTag: "槽位 {slot}"
-sheetModeLoopLabel: 加入耳机长按实体循环
-sheetModeDeleteBtn: 删除场景
-sheetModeSaveBtn: 完成并切换到此场景
+sheetModeEditTitle: 编辑场景
+sheetModeNewTitle: 新建场景
+sheetModeLoopLabel: 耳机机身操作可切到此场景
+sheetModeDeleteBtn: 删除
+sheetModeSaveBtn: 保存
 
-settingsTitle: 硬件与偏好
-groupControls: 机身操控
-prefShortcut: 右耳长按
-shortcutAnc: 切消噪
-shortcutSpatial: 沉浸
-shortcutBattery: 报电量
-shortcutSource: 切音源
+settingsTitle: 设置
+groupControls: 操控与连接
+prefShortcut: 快捷方式
+shortcutAnc: 消噪
+shortcutSpatial: 沉浸音频
+shortcutBattery: 播报电量
+shortcutSource: 切换设备
 shortcutVpa: 语音助手
 shortcutSpotify: Spotify
-prefTouch: 机身触摸表面
-prefRememberMode: 开机恢复上次模式
-prefMultipoint: 双机多点同时连接
+prefTouch: 触摸控制
+prefRememberMode: 记住我的模式
+prefMultipoint: 多点连接
 
-groupWearCall: 佩戴感应与通话
-prefAutoPlay: 摘下暂停 · 戴上续播
-prefAutoAnswer: 戴上自动接听来电
-prefConversation: 对话时自动转通透
-prefSidetone: 通话自声
+groupWearCall: 佩戴与通话
+prefAutoPlay: 自动播放与暂停
+prefAutoAnswer: 戴上自动接听
+prefConversation: 说话时自动通透
+prefSidetone: 通话耳返
 sidetoneOff: 关
 sidetoneLow: 低
 sidetoneMed: 中
 sidetoneHigh: 高
 
-groupVoicePower: 语音、电源与查找
-prefVoice: 语音播报
+groupVoicePower: 语音与电源
+prefVoice: 语音提示
 voiceOff: 关
-prefStandby: 闲置关机
+prefStandby: 自动关机
 standbyNever: 从不
-standby20m: 20分
-standby1h: 1小时
-standby3h: 3小时
-prefChirp: 查找耳机高频鸣叫
-chirpTriggerBtn: 鸣叫查找
-chirpStopBtn: 停止鸣叫
+standby20m: 20 分钟
+standby1h: 1 小时
+standby3h: 3 小时
+prefChirp: 查找耳机
+chirpTriggerBtn: 播放提示音
+chirpStopBtn: 停止
 
-groupAboutDiag: 关于、独立赞助与协议诊断
+groupAboutDiag: 关于
+prefLanguage: 界面语言
+prefLangSystem: 跟随系统
 prefDeviceName: 耳机名称
-renameSaveBtn: 改名
-prefSupportTitle: 支持独立制作（全功能免费）
-prefSupportShortTitle: 支持独立制作
-prefSupportShortSub: 全功能免费开放
-prefSupportThanks: 感谢你对独立制作的支持
-prefSupportBuyBtn: 买断赞助
-prefSupportBuyPrice: "赞助 · {price}"
+renameSaveBtn: 保存
+prefSupportShortTitle: 支持独立开发
+prefSupportThanks: 感谢支持
+prefSupportBuyBtn: 赞助
+prefSupportBuyPrice: "{price}"
 prefSupportRestoreBtn: 恢复购买
-prefDiagSummary: "{model} · {transport} · {okCount} 项回包正常"
-prefDiagIdleSummary: 当前未连接 · 本地日志就绪
-exportDiagBtn: 导出诊断
+prefDiagTitle: 诊断日志
+exportDiagBtn: 导出日志
 exportDiagDone: 已导出
 
-chirpConfirmTitle: 播放查找鸣叫前，先确认未戴在耳上
-chirpConfirmBody: 耳机将发出渐强高频定位声，便于在沙发缝隙或背包里找回。佩戴状态下切勿触发。
+chirpConfirmTitle: 请先摘下耳机
+chirpConfirmBody: 耳机将播放较大音量的查找提示音。
 cancelBtn: 取消
-chirpConfirmBtn: 确认未佩戴，开始鸣叫
+chirpConfirmBtn: 播放
 
 macPairedHeader: 已配对耳机
-macOpenWindowBtn: "双栏主窗 ⌘O"
-macQuickPrefs: 快捷偏好
-macTrayResident: 驻留菜单栏
-macQuitMenu: 退出 Bose Connector
+macOpenWindowBtn: "打开主窗口 ⌘O"
+macQuickPrefs: 快捷设置
+macTrayResident: 显示在菜单栏
+macQuitMenu: 退出 Connector

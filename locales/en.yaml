@@ -1,31 +1,27 @@
-appName: Bose Connector
-letterBtn: Letter
-settingsBtn: Preferences
+appName: Connector
+letterBtn: Note
+letterOpenBtn: Read
+settingsBtn: Settings
 backBtn: Back
-pureLocalTag: "Local · {fw}"
-pureLocalShort: Pure Local
-waitingWakeSuffix: "{name} · Sleeping"
+searchingHeadphones: Searching for headphones
+disconnectedShort: Not connected
+sleepingShort: Asleep
+waitingWakeSuffix: "{name} · Asleep"
+connectingSuffix: "{name} · Connecting"
 reconnectingSuffix: "{name} · Reconnecting"
+connectingHeadphones: "Connecting to {name}"
 
-letterTitle: A Note Before You Put Them On
-letterIntro: This is an independently built local headphone controller, not the manufacturer's official client. It never asks for an account, sends zero telemetry to the cloud, and never pushes or forces firmware updates onto your headphones.
-letterStep1Title: Pair once in System Bluetooth
-letterStep1Desc: Connect your headphones in phone or computer Bluetooth first, then open the app to control them immediately.
-letterStep2Title: Every daily control stays on the first screen
-letterStep2Desc: Switch modes, scrub 10-step noise cancellation, toggle spatial audio, hand off multipoint sources, and tune EQ inline.
-letterStep3Title: Offline by design, original firmware preserved
-letterStep3Desc: Zero login and zero network requests so your preferred acoustic firmware stays untouched.
-letterFreeTitle: All features unlocked, no subscription wall
-letterFreeDesc: Universal Purchase on iOS and macOS is an optional patronage tip and never gates any headphone capability.
-letterSign: Independent Craft · Local Bluetooth Direct
-letterStartBtn: Put On Headphones & Start
+letterTitle: A Note to You
+letterBody1: The official app takes too long to open and keeps asking for an account or a firmware update. Most days I just want to change noise cancellation, switch to my laptop, or tweak the bass, so I built this small tool.
+letterBody2: Connect your headphones in your phone or computer's Bluetooth settings first, then open this app. Every everyday control sits right on the first screen.
+letterBody3: This is not an official Bose app. It works offline without an account, and every feature is free.
+letterStartBtn: Start
 
-emptyTitle: Put On Your Headphones
-emptyBody: Power on your paired Bose headphones and they will appear automatically. Transient link drops hold a 2.5-second grace window without losing state.
-openBluetoothBtn: Open System Bluetooth
-scanNowBtn: Scan Nearby Bose
+emptyTitle: Connect your Bose headphones in Bluetooth
+openBluetoothBtn: Bluetooth Settings
+scanNowBtn: Rescan
 
-batteryHours: "{pct}% · ~{hours}h left"
+batteryHours: "{pct}% · ~{hours}h"
 batteryPctOnly: "{pct}%"
 earbudLeft: "L {pct}%"
 earbudRight: "R {pct}%"
@@ -60,16 +56,14 @@ spatialDynamic: Motion
 autoTransTitle: Single-Bud Auto Transparency
 
 sourcesTitle: Audio Sources
-sourcesMultipointOn: Multipoint
-sourcesSingleOnly: Single Device
 newPairingBtn: "+ Pair New"
 
 eqTitle: Equalizer
 eqBandsSummary: "3-Band {summary}"
 eqBands5Summary: "5-Band {summary}"
-eqCollapseBtn: Collapse
-eqResetBtn: Zero
-eqPresetFlat: Original
+eqCollapseBtn: Hide
+eqResetBtn: Reset
+eqPresetFlat: Flat
 eqPresetBassUp: Bass Boost
 eqPresetTrebleUp: Treble Boost
 eqPresetVocal: Vocal
@@ -82,29 +76,28 @@ eqBandTreble: Treble
 
 volumeTitle: Volume
 
-sheetModeEditTitle: "Edit Scene · {name}"
-sheetModeNewTitle: New Listening Scene
-sheetModeSlotTag: "Slot {slot}"
-sheetModeLoopLabel: Include in earcup physical button cycle
-sheetModeDeleteBtn: Delete Scene
-sheetModeSaveBtn: Apply & Switch Scene
+sheetModeEditTitle: Edit Scene
+sheetModeNewTitle: New Scene
+sheetModeLoopLabel: Include in earcup button cycle
+sheetModeDeleteBtn: Delete
+sheetModeSaveBtn: Save
 
-settingsTitle: Hardware & Preferences
-groupControls: Earcup Controls
-prefShortcut: Right Earcup Hold
+settingsTitle: Settings
+groupControls: Controls & Connection
+prefShortcut: Shortcut
 shortcutAnc: Noise Control
-shortcutSpatial: Immersion
-shortcutBattery: Battery
-shortcutSource: Switch Source
+shortcutSpatial: Immersive Audio
+shortcutBattery: Battery Level
+shortcutSource: Switch Device
 shortcutVpa: Voice Assistant
 shortcutSpotify: Spotify Tap
-prefTouch: Touch Surface
-prefRememberMode: Restore Last Mode on Boot
-prefMultipoint: Multipoint Dual Connection
+prefTouch: Touch Control
+prefRememberMode: Remember My Mode
+prefMultipoint: Multipoint Connection
 
-groupWearCall: Wear Detection & Calls
-prefAutoPlay: Pause When Removed · Resume on Wear
-prefAutoAnswer: Answer Call on Wear
+groupWearCall: Wear & Calls
+prefAutoPlay: Auto Play / Pause
+prefAutoAnswer: Auto Answer Calls
 prefConversation: Auto Transparency on Speech
 prefSidetone: Self Voice
 sidetoneOff: "Off"
@@ -112,40 +105,39 @@ sidetoneLow: Low
 sidetoneMed: Med
 sidetoneHigh: High
 
-groupVoicePower: Voice, Power & Find
+groupVoicePower: Voice & Power
 prefVoice: Voice Prompts
 voiceOff: "Off"
-prefStandby: Auto-Off Timer
+prefStandby: Auto-Off
 standbyNever: Never
-standby20m: 20m
-standby1h: 1h
-standby3h: 3h
-prefChirp: Find Headphones Chirp
-chirpTriggerBtn: Play Chirp
-chirpStopBtn: Stop Chirp
+standby20m: 20 min
+standby1h: 1 hr
+standby3h: 3 hr
+prefChirp: Find Headphones
+chirpTriggerBtn: Play Sound
+chirpStopBtn: Stop
 
-groupAboutDiag: About, Patronage & Diagnostics
+groupAboutDiag: About
+prefLanguage: Language
+prefLangSystem: System
 prefDeviceName: Headphone Name
-renameSaveBtn: Update
-prefSupportTitle: Support Independent Craft (All Features Free)
-prefSupportShortTitle: Support Indie Craft
-prefSupportShortSub: All controls free
-prefSupportThanks: Thank you for supporting independent craft
-prefSupportBuyBtn: Lifetime Tip
-prefSupportBuyPrice: "Tip · {price}"
+renameSaveBtn: Save
+prefSupportShortTitle: Support Development
+prefSupportThanks: Thank you for your support
+prefSupportBuyBtn: Tip
+prefSupportBuyPrice: "{price}"
 prefSupportRestoreBtn: Restore
-prefDiagSummary: "{model} · {transport} · {okCount} probes ready"
-prefDiagIdleSummary: No active session · local logs ready
-exportDiagBtn: Export Report
-exportDiagDone: Saved
+prefDiagTitle: Diagnostic Logs
+exportDiagBtn: Export Logs
+exportDiagDone: Exported
 
-chirpConfirmTitle: Confirm headphones are off your ears first
-chirpConfirmBody: The headphones will emit an escalating high-pitched locator tone so you can find them in a bag or couch. Never play while worn.
+chirpConfirmTitle: Take Off Headphones First
+chirpConfirmBody: A loud locator tone will play from the headphones.
 cancelBtn: Cancel
-chirpConfirmBtn: Not Worn, Start Chirp
+chirpConfirmBtn: Play
 
 macPairedHeader: Paired Headphones
-macOpenWindowBtn: "Dual-Pane Window ⌘O"
-macQuickPrefs: Quick Prefs
-macTrayResident: Menu Bar Icon
-macQuitMenu: Quit Bose Connector
+macOpenWindowBtn: "Open Main Window ⌘O"
+macQuickPrefs: Quick Settings
+macTrayResident: Show in Menu Bar
+macQuitMenu: Quit Connector

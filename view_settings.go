@@ -1,7 +1,6 @@
 package main
 
 import (
-	"fmt"
 	"strconv"
 
 	"github.com/nsgo-dev/nsgo/base"
@@ -28,7 +27,7 @@ func (a *boseApp) renderSettingsPane(cx *core.Scope, m layoutMetrics, showBack b
 		leftHeaderKids = append(leftHeaderKids, base.Button{
 			TestID:    "btn-settings-back",
 			LabelFunc: func() string { return locales.BackBtn(cx) },
-			OnPress:   func(core.PressEvent) { a.route.Set(routeHome) },
+			OnPress:   func(core.PressEvent) { a.popRoute() },
 			Style: core.Style{
 				Width:          core.Pt(btnSz),
 				Height:         core.Pt(btnSz),
@@ -48,6 +47,11 @@ func (a *boseApp) renderSettingsPane(cx *core.Scope, m layoutMetrics, showBack b
 		StyleFunc:   func() core.Style { return core.Style{Color: paletteOf(cx).Ink} },
 	})
 
+	maxW := singleColumnMaxWidth
+	if isWideDualWorkbench(cx, m.CompactPane) {
+		maxW = dualRightPaneMaxWidth
+	}
+
 	return core.View{
 		TestID: "screen-settings",
 		Style:  core.Style{Direction: core.Column, Width: core.Pct(100), Height: core.Pct(100)},
@@ -57,40 +61,23 @@ func (a *boseApp) renderSettingsPane(cx *core.Scope, m layoutMetrics, showBack b
 		Children: []core.Node{
 			// Secondary Bar
 			core.View{
-				Style: core.Style{
-					Direction:      core.Row,
-					AlignItems:     core.AlignCenter,
-					JustifyContent: core.JustifySpaceBetween,
-					Padding:        core.Symmetric(8, m.PadH),
-					Width:          core.Pct(100),
-				},
+				Style: core.Style{Width: core.Pct(100), AlignItems: core.AlignCenter},
 				Children: []core.Node{
 					core.View{
-						Style:    core.Style{Direction: core.Row, AlignItems: core.AlignCenter, Gap: 10},
-						Children: leftHeaderKids,
-					},
-					core.Dynamic(func(cx *core.Scope) core.Node {
-						st := a.device.Get()
-						tag := locales.PureLocalShort(cx)
-						if st.Firmware != "" {
-							fw := st.Firmware
-							if idx := indexPlus(fw); idx > 0 {
-								fw = fw[:idx]
-							}
-							tag = locales.PureLocalTag(cx, fw)
-						}
-						return core.View{
-							Style:     core.Style{Padding: core.Symmetric(4.5, 10), CornerRadius: 999},
-							StyleFunc: func() core.Style { return core.Style{Background: paletteOf(cx).Subtle} },
-							Children: []core.Node{
-								core.Text{
-									Content:   tag,
-									Style:     core.Style{FontSize: 11, FontVariant: core.FontTabularNums},
-									StyleFunc: func() core.Style { return core.Style{Color: paletteOf(cx).Secondary} },
-								},
+						Style: core.Style{
+							Direction:  core.Row,
+							AlignItems: core.AlignCenter,
+							Padding:    core.Symmetric(8, m.PadH),
+							Width:      core.Pct(100),
+							MaxWidth:   core.Pt(maxW),
+						},
+						Children: []core.Node{
+							core.View{
+								Style:    core.Style{Direction: core.Row, AlignItems: core.AlignCenter, Gap: 10},
+								Children: leftHeaderKids,
 							},
-						}
-					}),
+						},
+					},
 				},
 			},
 			// Grouped preference sections
@@ -190,8 +177,9 @@ func (a *boseApp) renderSettingsPane(cx *core.Scope, m layoutMetrics, showBack b
 							sections = append(sections, a.renderPrefGroup(cx, func() string { return locales.GroupVoicePower(cx) }, g3))
 						}
 
-						// Group 4: About, Rename, Patronage & Diagnostics
+						// Group 4: About, Language, Rename, Patronage & Diagnostics
 						var g4 []core.Node
+						g4 = append(g4, a.renderLanguagePrefRow(cx))
 						if st.Ready {
 							g4 = append(g4, core.View{
 								Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter, Gap: 8, Padding: core.Symmetric(7, 0)},
@@ -210,8 +198,8 @@ func (a *boseApp) renderSettingsPane(cx *core.Scope, m layoutMetrics, showBack b
 								},
 							})
 						}
-						g4 = append(g4, a.prefRowAction(cx, "btn-reopen-letter", func() string { return locales.LetterTitle(cx) }, func() string { return locales.LetterBtn(cx) }, false, func() {
-							a.route.Set(routeLetter)
+						g4 = append(g4, a.prefRowAction(cx, "btn-reopen-letter", func() string { return locales.LetterTitle(cx) }, func() string { return locales.LetterOpenBtn(cx) }, false, func() {
+							a.openLetterPage()
 						}))
 						if a.canPurchasePatronage(cx) {
 							if a.isPatron.Get() {
@@ -230,22 +218,11 @@ func (a *boseApp) renderSettingsPane(cx *core.Scope, m layoutMetrics, showBack b
 								g4 = append(g4, core.View{
 									Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter, JustifyContent: core.JustifySpaceBetween, Gap: 8, Padding: core.Symmetric(8, 0)},
 									Children: []core.Node{
-										core.View{
-											Style: core.Style{Direction: core.Column, Gap: 1, FlexGrow: 1, FlexShrink: core.Shrink(1), MinWidth: core.Pt(0)},
-											Children: []core.Node{
-												core.Text{
-													ContentFunc: func() string { return locales.PrefSupportShortTitle(cx) },
-													MaxLines:    1,
-													Style:       core.Style{FontSize: 13, FontWeight: core.FontWeightMedium},
-													StyleFunc:   func() core.Style { return core.Style{Color: paletteOf(cx).Ink} },
-												},
-												core.Text{
-													ContentFunc: func() string { return locales.PrefSupportShortSub(cx) },
-													MaxLines:    1,
-													Style:       core.Style{FontSize: 11},
-													StyleFunc:   func() core.Style { return core.Style{Color: paletteOf(cx).Secondary} },
-												},
-											},
+										core.Text{
+											ContentFunc: func() string { return locales.PrefSupportShortTitle(cx) },
+											MaxLines:    1,
+											Style:       core.Style{FontSize: 13.5, FontWeight: core.FontWeightMedium, FlexGrow: 1, FlexShrink: core.Shrink(1), MinWidth: core.Pt(0)},
+											StyleFunc:   func() core.Style { return core.Style{Color: paletteOf(cx).Ink} },
 										},
 										core.View{
 											Style: core.Style{Direction: core.Row, Gap: 5, FlexShrink: core.NoShrink},
@@ -258,47 +235,32 @@ func (a *boseApp) renderSettingsPane(cx *core.Scope, m layoutMetrics, showBack b
 								})
 							}
 						}
-						diagLabelFn := func() string {
-							cur := a.device.Get()
-							if !cur.Ready {
-								return locales.PrefDiagIdleSummary(cx)
-							}
-							tr := cur.TransportKind
-							if tr == "" {
-								tr = "BLE"
-							}
-							return locales.PrefDiagSummary(cx, cur.Name, tr, strconv.Itoa(cur.ProbeOKCount))
-						}
 						exportBtnFn := func() string {
 							if a.diagExported.Get() {
 								return locales.ExportDiagDone(cx)
 							}
 							return locales.ExportDiagBtn(cx)
 						}
-						g4 = append(g4, a.prefRowAction(cx, "btn-export-diag", diagLabelFn, exportBtnFn, a.diagExported.Get(), func() {
+						g4 = append(g4, a.prefRowAction(cx, "btn-export-diag", func() string { return locales.PrefDiagTitle(cx) }, exportBtnFn, a.diagExported.Get(), func() {
 							a.exportDiagnosticsReport()
 						}))
 
 						sections = append(sections, a.renderPrefGroup(cx, func() string { return locales.GroupAboutDiag(cx) }, g4))
 
 						return core.View{
-							Style:    core.Style{Direction: core.Column, Gap: 12, Padding: core.Edges{Top: 6, Right: m.PadH, Bottom: 22, Left: m.PadH}},
-							Children: sections,
+							Style: core.Style{Width: core.Pct(100), AlignItems: core.AlignCenter},
+							Children: []core.Node{
+								core.View{
+									Style:    core.Style{Direction: core.Column, Gap: 12, Padding: core.Edges{Top: 6, Right: m.PadH, Bottom: 22, Left: m.PadH}, Width: core.Pct(100), MaxWidth: core.Pt(maxW)},
+									Children: sections,
+								},
+							},
 						}
 					}),
 				},
 			},
 		},
 	}
-}
-
-func indexPlus(s string) int {
-	for i := 0; i < len(s); i++ {
-		if s[i] == '+' {
-			return i
-		}
-	}
-	return -1
 }
 
 type prefChipOpt struct {
@@ -362,6 +324,79 @@ func (a *boseApp) prefRowSwitch(cx *core.Scope, testID string, labelFn func() st
 				StyleFunc:   func() core.Style { return core.Style{Color: paletteOf(cx).Ink} },
 			},
 			a.renderMonoSwitch(cx, testID, on, onToggle),
+		},
+	}
+}
+
+func (a *boseApp) renderLanguagePrefRow(cx *core.Scope) core.Node {
+	curLoc := a.appLocale.Get()
+	makeLangChip := func(idSuffix, code string, labelFn func() string, active bool) core.Node {
+		return base.Button{
+			TestID:    "pref-lang-" + idSuffix,
+			LabelFunc: labelFn,
+			OnPress:   func(core.PressEvent) { a.setAppLocale(code) },
+			Style: core.Style{
+				Padding:      core.Symmetric(4.5, 9.5),
+				CornerRadius: 999,
+				BorderWidth:  1,
+			},
+			StyleFunc: func() core.Style {
+				p := paletteOf(cx)
+				if active {
+					return core.Style{Background: p.FillActive, BorderColor: p.FillActive}
+				}
+				return core.Style{Background: p.Canvas, BorderColor: p.Hairline}
+			},
+			Children: []core.Node{
+				core.Text{
+					ContentFunc: labelFn,
+					Style: core.Style{
+						FontSize: 11.5,
+						FontWeight: func() core.FontWeight {
+							if active {
+								return core.FontWeightBold
+							}
+							return core.FontWeightMedium
+						}(),
+					},
+					StyleFunc: func() core.Style {
+						p := paletteOf(cx)
+						if active {
+							return core.Style{Color: p.OnFill}
+						}
+						return core.Style{Color: p.Ink}
+					},
+				},
+			},
+		}
+	}
+
+	chips := make([]core.Node, 0, len(supportedAppLanguages)+1)
+	chips = append(chips, makeLangChip("system", "", func() string { return locales.PrefLangSystem(cx) }, curLoc == ""))
+	for _, item := range supportedAppLanguages {
+		opt := item
+		chips = append(chips, makeLangChip(opt.Code, opt.Code, func() string { return opt.Label }, curLoc == opt.Code))
+	}
+
+	return core.View{
+		TestID: "pref-row-language",
+		Style:  core.Style{Direction: core.Column, Gap: 8, Padding: core.Symmetric(9, 0), Width: core.Pct(100)},
+		Children: []core.Node{
+			core.View{
+				Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter, Gap: 7},
+				Children: []core.Node{
+					handIconNode("nav-language", 15, func() core.Color { return paletteOf(cx).Ink }),
+					core.Text{
+						ContentFunc: func() string { return locales.PrefLanguage(cx) },
+						Style:       core.Style{FontSize: 13.5, FontWeight: core.FontWeightMedium},
+						StyleFunc:   func() core.Style { return core.Style{Color: paletteOf(cx).Ink} },
+					},
+				},
+			},
+			core.View{
+				Style:    core.Style{Direction: core.Row, Wrap: core.Wrap, Gap: 5, Width: core.Pct(100)},
+				Children: chips,
+			},
 		},
 	}
 }
@@ -540,19 +575,15 @@ func (a *boseApp) renderChirpConfirmSheet(cx *core.Scope, m layoutMetrics) core.
 }
 
 func (a *boseApp) alwaysExpandDesktopEQ(cx *core.Scope, m layoutMetrics) bool {
-	return isDesktopEnv(cx) && !m.CompactPane && cx.Env().Window().Width >= 700
+	return isWideDualWorkbench(cx, m.CompactPane)
 }
 
-func fmtTransportLine(st bmap.DeviceState) string {
-	tr := st.TransportKind
-	if tr == "" {
-		tr = "BLE"
-	}
+func fmtBatterySummary(cx *core.Scope, st bmap.DeviceState) string {
 	if st.HasBattery {
 		if st.RemainingMinutes >= 60 {
-			return fmt.Sprintf("%s · %d%% (%dh)", tr, st.MainBattery, (st.RemainingMinutes+30)/60)
+			return locales.BatteryHours(cx, strconv.Itoa(st.MainBattery), strconv.Itoa((st.RemainingMinutes+30)/60))
 		}
-		return fmt.Sprintf("%s · %d%%", tr, st.MainBattery)
+		return locales.BatteryPctOnly(cx, strconv.Itoa(st.MainBattery))
 	}
-	return tr
+	return ""
 }

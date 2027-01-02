@@ -250,8 +250,8 @@ func (m *macSPPImpl) onClosed() {
 	wasOpen := m.channel != 0
 	m.channel = 0
 	m.mu.Unlock()
-	if wasOpen && m.parent.cb.OnDisconnected != nil {
-		m.parent.cb.OnDisconnected(m.parent.activePeer, "spp_closed")
+	if wasOpen && m.parent != nil {
+		m.parent.onSPPDisconnected()
 	}
 }
 
@@ -274,6 +274,10 @@ func (m *macSPPImpl) CloseSPP() {
 			ch.Send(sel("release"))
 		})
 	}
+}
+
+func activePlatformBluetoothAudioNames() []string {
+	return nil
 }
 
 func openPlatformBluetoothSettings() {

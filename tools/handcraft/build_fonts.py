@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Global Multilingual Hand-Drawn Font Forge for Bose Connector 1.0 (20+ Languages).
+"""Global Multilingual Hand-Drawn Font Forge for Connector for Bose 1.0 (20+ Languages).
 
 Builds four production-ready, QA-audited multi-script fonts (.ttf + .woff2):
 1. `QuietSketchInk-Regular` (~600+ 100% self-authored glyphs: Basic + Pan-European Extended Latin

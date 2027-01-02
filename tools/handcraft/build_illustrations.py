@@ -50,7 +50,6 @@ from stroke_engine import (
     union_paths,
     wrap_svg,
 )
-from stamp_generator import generate_letterpress_stamp
 
 REPO_ROOT = HERE.parents[1]
 ASSETS_DIR = REPO_ROOT / "assets" / "handdrawn"
@@ -226,9 +225,15 @@ def export_brand_and_appicons() -> dict[str, str]:
     )
     (BRAND_DIR / "logo-earcup-seal.svg").write_text(build_logo_earcup_seal_svg(), "utf-8")
 
-    render_svg_to_png(svg_light, ios_set / "AppIcon.png", 1024, 1024)
-    render_svg_to_png(svg_dark, ios_set / "AppIcon-Dark.png", 1024, 1024)
-    render_svg_to_png(svg_tinted, ios_set / "AppIcon-Tinted.png", 1024, 1024)
+    for fname, svg_src in (
+        ("AppIcon.png", svg_light),
+        ("AppIcon-Dark.png", svg_dark),
+        ("AppIcon-Tinted.png", svg_tinted),
+    ):
+        out_p = ios_set / fname
+        render_svg_to_png(svg_src, out_p, 1024, 1024)
+        from PIL import Image
+        Image.open(out_p).convert("RGB").save(out_p, format="PNG")
     render_svg_to_png(svg_light, BRAND_DIR / "web-icon-512.png", 512, 512)
 
     ios_contents = {
@@ -282,6 +287,21 @@ def export_brand_and_appicons() -> dict[str, str]:
     }
     (mac_set / "Contents.json").write_text(json.dumps(mac_contents, indent=2), "utf-8")
 
+    # Pack native Apple .icns (16..512@2x = 1024) so macOS uses its inset squircle icon while iOS uses full-bleed 1024 PNG
+    import struct
+    icns_entries = [
+        (b"icp4", 16), (b"icp5", 32), (b"ic11", 32), (b"ic12", 64), (b"ic07", 128),
+        (b"ic08", 256), (b"ic13", 256), (b"ic09", 512), (b"ic14", 512), (b"ic10", 1024),
+    ]
+    icns_chunks = bytearray()
+    for ostype, sz in icns_entries:
+        png_bytes = (mac_set / f"icon_{sz}.png").read_bytes()
+        icns_chunks.extend(ostype)
+        icns_chunks.extend(struct.pack(">I", 8 + len(png_bytes)))
+        icns_chunks.extend(png_bytes)
+    icns_path = BRAND_DIR / "AppIcon.icns"
+    icns_path.write_bytes(b"icns" + struct.pack(">I", 8 + len(icns_chunks)) + bytes(icns_chunks))
+
     mb_d = build_logo_headphone_mark_path(18.0, hw=22.5)
     mb_svg = wrap_svg([f'<path d="{mb_d}" fill="#000000"/>'], 18, 18)
     (BRAND_DIR / "MenuBarTemplate.svg").write_text(mb_svg, "utf-8")
@@ -293,6 +313,7 @@ def export_brand_and_appicons() -> dict[str, str]:
         "logo_headphone": str(BRAND_DIR / "logo-headphone-mark.svg"),
         "ios_appiconset": str(ios_set),
         "macos_appiconset": str(mac_set),
+        "macos_icns": str(icns_path),
         "menubar_template": str(BRAND_DIR / "MenuBarTemplate@2x.png"),
     }
 
@@ -753,57 +774,6 @@ def build_letter_illustrations_and_stamps() -> dict[str, str]:
     p4 = LETTER_DIR / "letter-empty-resting.svg"
     p4.write_text(svg4, "utf-8")
     outputs["empty_resting"] = str(p4)
-
-    # Pure Monochrome Physical Letterpress Seals (Universal Emblem + 10 Localized Languages)
-    (LETTER_DIR / "stamp-vermilion.png").unlink(missing_ok=True)
-    stamps_dir = LETTER_DIR / "stamps"
-    stamps_dir.mkdir(parents=True, exist_ok=True)
-
-    cjk_ttf = FONTS_DIR / "QuietSketch-Regular.ttf"
-    lat_ttf = FONTS_DIR / "QuietSketch-Bold.ttf"
-
-    for ink_key in ("black", "white"):
-        out_u = LETTER_DIR / f"stamp-{ink_key}.png"
-        generate_letterpress_stamp(
-            out_png=out_u,
-            cjk_font_path=cjk_ttf,
-            latin_font_path=lat_ttf,
-            top_arc="LOCAL BLUETOOTH · NO CLOUD",
-            bottom_arc="INDEPENDENT TOOL · V1.0",
-            center_lines=(),
-            ink_name=ink_key,
-            seed=20270102,
-            size=540,
-        )
-        outputs[f"stamp_universal_{ink_key}"] = str(out_u)
-
-    localized_seals: dict[str, tuple[str, str, tuple[str, str]]] = {
-        "en": ("LOCAL BLUETOOTH · NO CLOUD", "INDEPENDENT TOOL · V1.0", ("PURE LOCAL", "FIRMWARE SAFE")),
-        "zh-Hans": ("LOCAL BLUETOOTH · NO CLOUD", "INDEPENDENT TOOL · V1.0", ("纯本地直连", "固件原样保留")),
-        "zh-Hant": ("LOCAL BLUETOOTH · NO CLOUD", "INDEPENDENT TOOL · V1.0", ("純本地直連", "韌體原樣保留")),
-        "ja": ("LOCAL BLUETOOTH · NO CLOUD", "INDEPENDENT TOOL · V1.0", ("完全ローカル", "更新強制なし")),
-        "ko": ("LOCAL BLUETOOTH · NO CLOUD", "INDEPENDENT TOOL · V1.0", ("순수 로컬 연결", "펌웨어 보존")),
-        "de": ("LOKALES BLUETOOTH · OHNE CLOUD", "UNABHÄNGIGES TOOL · V1.0", ("REIN LOKAL", "OHNE CLOUD")),
-        "fr": ("BLUETOOTH LOCAL · SANS CLOUD", "OUTIL INDÉPENDANT · V1.0", ("100% LOCAL", "SANS COMPTE")),
-        "es": ("BLUETOOTH LOCAL · SIN NUBE", "HERRAMIENTA LOCAL · V1.0", ("100% LOCAL", "SIN CUENTA")),
-        "pl": ("LOKALNY BLUETOOTH · BEZ CHMURY", "NIEZALEŻNE NARZĘDZIE · V1.0", ("100% LOKALNIE", "BEZ CHMURY")),
-        "ru": ("ПРЯМОЙ BLUETOOTH · БЕЗ ОБЛАКА", "НЕЗАВИСИМАЯ УТИЛИТА · V1.0", ("БЕЗ ОБЛАКА", "БЕЗ АККАУНТА")),
-    }
-    for idx, (loc, (t_arc, b_arc, c_lines)) in enumerate(localized_seals.items()):
-        out_loc = stamps_dir / f"stamp-{loc}.png"
-        generate_letterpress_stamp(
-            out_png=out_loc,
-            cjk_font_path=cjk_ttf,
-            latin_font_path=lat_ttf,
-            top_arc=t_arc,
-            bottom_arc=b_arc,
-            center_lines=c_lines,
-            ink_name="black",
-            seed=20270120 + idx * 17,
-            size=540,
-        )
-        outputs[f"stamp_{loc}"] = str(out_loc)
-
     return outputs
 
 
@@ -815,7 +785,7 @@ def build_all_illustrations() -> dict[str, object]:
         "brand": brand_info,
         "device_silhouettes": len(dev_cat),
         "mapped_bose_products": len(prod_map),
-        "letter_and_stamps": letter_info,
+        "letter_illustrations": letter_info,
     }
 
 

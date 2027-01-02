@@ -188,8 +188,6 @@ export const PRODUCT_ILLUSTRATION_BY_ID = {json.dumps(by_pid, ensure_ascii=False
 
 export const PRODUCT_ILLUSTRATION_BY_BLE = {json.dumps(by_ble, ensure_ascii=False, indent=2)};
 
-export const LOCALIZED_STAMPS = ["en", "zh-Hans", "zh-Hant", "ja", "ko", "de", "fr", "es", "pl", "ru"];
-
 const DIRECTIONAL_ICONS = new Set(["nav-back", "nav-chevron-right"]);
 
 export function resolveDeviceIllustrationId({{ productId = null, bleValue = null, name = "" }} = {{}}) {{
@@ -218,19 +216,6 @@ export function resolveAudioModeIcon(promptEnumName) {{
 
 export function resolveActionButtonIcon(actionEnumName) {{
   return ACTION_BUTTON_ICON_MAP[String(actionEnumName || "")] || "ctrl-shortcut";
-}}
-
-export function resolveStampAssetPath(locale = "", {{ dark = false, baseDir = "../letter" }} = {{}}) {{
-  if (dark) return `${{baseDir}}/stamp-white.png`;
-  const norm = String(locale || "").trim();
-  if (LOCALIZED_STAMPS.includes(norm)) return `${{baseDir}}/stamps/stamp-${{norm}}.png`;
-  const prefix = norm.split("-")[0].toLowerCase();
-  if (prefix === "zh") {{
-    const isHant = /hant|tw|hk|mo/i.test(norm);
-    return `${{baseDir}}/stamps/stamp-${{isHant ? "zh-Hant" : "zh-Hans"}}.png`;
-  }}
-  const match = LOCALIZED_STAMPS.find((s) => s.toLowerCase() === prefix);
-  return match ? `${{baseDir}}/stamps/stamp-${{match}}.png` : `${{baseDir}}/stamp-black.png`;
 }}
 
 export function iconSvg(id, {{ size = 24, className = "hd-icon" }} = {{}}) {{

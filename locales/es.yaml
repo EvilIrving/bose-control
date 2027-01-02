@@ -1,31 +1,27 @@
-appName: Bose Connector
+appName: Connector
 letterBtn: Carta
+letterOpenBtn: Leer
 settingsBtn: Ajustes
 backBtn: Atrás
-pureLocalTag: "Local · {fw}"
-pureLocalShort: 100% local
+searchingHeadphones: Buscando auriculares
+disconnectedShort: Sin conexión
+sleepingShort: En reposo
 waitingWakeSuffix: "{name} · En reposo"
+connectingSuffix: "{name} · Conectando"
 reconnectingSuffix: "{name} · Reconectando"
+connectingHeadphones: "Conectando con {name}"
 
-letterTitle: Carta para quienes escuchan
-letterIntro: Esta es una herramienta local e independiente para tus auriculares, no el cliente oficial del fabricante. No pide cuentas, no envía datos a la nube ni fuerza actualizaciones de firmware en segundo plano.
-letterStep1Title: Vincula primero en el Bluetooth del sistema
-letterStep1Desc: Conecta tus auriculares en los ajustes Bluetooth del móvil u ordenador y abre la app para controlarlos al instante.
-letterStep2Title: Todo el control diario en la primera pantalla
-letterStep2Desc: Modos, 10 niveles de cancelación, audio inmersivo, cambio multipunto y ecualizador directamente en portada.
-letterStep3Title: Sin conexión por diseño, firmware intacto
-letterStep3Desc: Cero inicio de sesión y cero tráfico de red para conservar el sonido original de tu firmware preferido.
-letterFreeTitle: Todas las funciones gratis, sin suscripciones
-letterFreeDesc: La compra única universal en iOS y macOS es una propina voluntaria y nunca bloquea funciones.
-letterSign: Creación independiente · Bluetooth local
-letterStartBtn: Ponte los auriculares y empieza
+letterTitle: Una nota rápida
+letterBody1: La aplicación oficial tarda demasiado en abrir y pide iniciar sesión o actualizar a cada rato. En el día a día solo quiero cambiar la cancelación de ruido, pasar el audio al portátil o tocar los graves, así que hice esta pequeña herramienta.
+letterBody2: Conecta primero los auriculares en los ajustes Bluetooth del teléfono u ordenador y luego abre la app. Todos los controles de uso diario están en la primera pantalla.
+letterBody3: No es una aplicación oficial de Bose. Funciona sin internet ni cuenta, y todas las funciones son gratuitas.
+letterStartBtn: Empezar
 
-emptyTitle: Ponte los auriculares
-emptyBody: Enciende tus auriculares Bose vinculados y aparecerán solos. Los microcortes mantienen una ventana de gracia de 2,5 segundos.
+emptyTitle: Conecta primero tus Bose en los ajustes Bluetooth
 openBluetoothBtn: Ajustes de Bluetooth
-scanNowBtn: Buscar cercanos
+scanNowBtn: Buscar de nuevo
 
-batteryHours: "{pct}% · ~{hours} h restantes"
+batteryHours: "{pct}% · ~{hours} h"
 batteryPctOnly: "{pct}%"
 earbudLeft: "I {pct}%"
 earbudRight: "D {pct}%"
@@ -60,16 +56,14 @@ spatialDynamic: Movimiento
 autoTransTitle: Transparencia auto al quitar uno
 
 sourcesTitle: Fuentes de audio
-sourcesMultipointOn: Multipunto
-sourcesSingleOnly: Un dispositivo
 newPairingBtn: "+ Vincular nuevo"
 
 eqTitle: Ecualizador
 eqBandsSummary: "3 bandas {summary}"
 eqBands5Summary: "5 bandas {summary}"
 eqCollapseBtn: Ocultar
-eqResetBtn: Cero
-eqPresetFlat: Original
+eqResetBtn: Restablecer
+eqPresetFlat: Neutro
 eqPresetBassUp: Más graves
 eqPresetTrebleUp: Más agudos
 eqPresetVocal: Voz
@@ -82,29 +76,28 @@ eqBandTreble: Agudos
 
 volumeTitle: Volumen
 
-sheetModeEditTitle: "Editar escena · {name}"
-sheetModeNewTitle: Nueva escena de escucha
-sheetModeSlotTag: "Ranura {slot}"
-sheetModeLoopLabel: Incluir en el ciclo del botón físico
+sheetModeEditTitle: Editar escena
+sheetModeNewTitle: Nueva escena
+sheetModeLoopLabel: Incluir en el botón de los auriculares
 sheetModeDeleteBtn: Eliminar
-sheetModeSaveBtn: Guardar y cambiar
+sheetModeSaveBtn: Guardar
 
-settingsTitle: Hardware y preferencias
-groupControls: Controles físicos
-prefShortcut: Mantener auricular derecho
-shortcutAnc: Ruido
-shortcutSpatial: Inmersión
-shortcutBattery: Batería
-shortcutSource: Fuente
+settingsTitle: Ajustes
+groupControls: Controles y conexión
+prefShortcut: Acceso directo
+shortcutAnc: Control de ruido
+shortcutSpatial: Audio inmersivo
+shortcutBattery: Nivel de batería
+shortcutSource: Cambiar dispositivo
 shortcutVpa: Asistente de voz
 shortcutSpotify: Spotify Tap
-prefTouch: Superficie táctil
-prefRememberMode: Recordar último modo al encender
-prefMultipoint: Conexión dual multipunto
+prefTouch: Control táctil
+prefRememberMode: Recordar mi modo
+prefMultipoint: Conexión multipunto
 
-groupWearCall: Detección de uso y llamadas
-prefAutoPlay: Pausar al quitar · reanudar al poner
-prefAutoAnswer: Responder llamada al colocárselos
+groupWearCall: Uso y llamadas
+prefAutoPlay: Reproducción / pausa auto
+prefAutoAnswer: Responder al colocárselos
 prefConversation: Transparencia auto al hablar
 prefSidetone: Voz propia
 sidetoneOff: Apagado
@@ -112,7 +105,7 @@ sidetoneLow: Bajo
 sidetoneMed: Medio
 sidetoneHigh: Alto
 
-groupVoicePower: Voz, energía y búsqueda
+groupVoicePower: Voz y energía
 prefVoice: Avisos de voz
 voiceOff: Apagado
 prefStandby: Apagado automático
@@ -120,32 +113,31 @@ standbyNever: Nunca
 standby20m: 20 min
 standby1h: 1 h
 standby3h: 3 h
-prefChirp: Pitido para localizar auriculares
-chirpTriggerBtn: Sonar
+prefChirp: Buscar auriculares
+chirpTriggerBtn: Reproducir sonido
 chirpStopBtn: Detener
 
-groupAboutDiag: Información, apoyo y diagnóstico
+groupAboutDiag: Información
+prefLanguage: Idioma
+prefLangSystem: Sistema
 prefDeviceName: Nombre del auricular
 renameSaveBtn: Guardar
-prefSupportTitle: Apoyar desarrollo independiente (todo gratis)
-prefSupportShortTitle: Apoyar proyecto indie
-prefSupportShortSub: Todas las funciones libres
-prefSupportThanks: Gracias por apoyar el trabajo independiente
-prefSupportBuyBtn: Propina única
-prefSupportBuyPrice: "Apoyo · {price}"
+prefSupportShortTitle: Apoyar el desarrollo
+prefSupportThanks: Gracias por tu apoyo
+prefSupportBuyBtn: Apoyar
+prefSupportBuyPrice: "{price}"
 prefSupportRestoreBtn: Restaurar
-prefDiagSummary: "{model} · {transport} · {okCount} respuestas ok"
-prefDiagIdleSummary: Sin sesión activa · registro local listo
-exportDiagBtn: Exportar informe
-exportDiagDone: Guardado
+prefDiagTitle: Registro de diagnóstico
+exportDiagBtn: Exportar registro
+exportDiagDone: Exportado
 
-chirpConfirmTitle: Confirma primero que no los llevas puestos
-chirpConfirmBody: Emitirán un tono agudo creciente para localizarlos en una mochila o sofá. No activar nunca sobre los oídos.
+chirpConfirmTitle: Quítate primero los auriculares
+chirpConfirmBody: Sonará un pitido fuerte en los auriculares para localizarlos.
 cancelBtn: Cancelar
-chirpConfirmBtn: No puestos, iniciar sonido
+chirpConfirmBtn: Reproducir
 
 macPairedHeader: Auriculares vinculados
-macOpenWindowBtn: "Ventana doble ⌘O"
-macQuickPrefs: Acceso rápido
-macTrayResident: Barra de menús
-macQuitMenu: Salir de Bose Connector
+macOpenWindowBtn: "Abrir ventana principal ⌘O"
+macQuickPrefs: Ajustes rápidos
+macTrayResident: Mostrar en la barra de menús
+macQuitMenu: Salir de Connector

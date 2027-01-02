@@ -7,6 +7,7 @@ import (
 
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/desktop"
+	"github.com/nsgo-dev/nsgo/ui"
 
 	"cain.com/bosecontrol/internal/bmap"
 )
@@ -53,21 +54,29 @@ func (a *boseApp) startAutomatedNativeCapture(root *core.Scope, outDir string) {
 
 		wait(700)
 
+		if loc := os.Getenv("BOSE_CAPTURE_LOCALE"); loc != "" {
+			root.Post(func() { a.setAppLocale(loc) })
+			wait(250)
+		}
+
 		var phoneScope *core.Scope
 		var phoneWin *core.Window
 		readyCh := make(chan struct{})
 		root.Post(func() {
 			if a.mainWindow != nil {
 				// Capture 1: Dual-column desktop workbench (840x624)
-				a.route.Set(routeHome)
+				a.resetToHome()
 			}
 			phoneWin = desktop.OpenWindow(root, desktop.WindowOptions{
-				Title:  "Bose Connector Mobile Preview",
+				Title:  "Connector Mobile Preview",
 				Width:  393,
 				Height: 852,
 				Key:    "capture-mobile",
 			}, func(cx *core.Scope) core.Node {
 				phoneScope = cx
+				ad := ui.AdaptOf(cx)
+				ad.Touch = ui.TouchOn
+				ui.SetAdapt(cx, ad)
 				return a.renderSurface(cx, false)
 			})
 			close(readyCh)
@@ -77,7 +86,7 @@ func (a *boseApp) startAutomatedNativeCapture(root *core.Scope, outDir string) {
 
 		if phoneScope != nil {
 			// 1. Letter to Users
-			root.Post(func() { a.route.Set(routeLetter) })
+			root.Post(func() { a.openLetterPage() })
 			wait(350)
 			capture(phoneWin, phoneScope, "01_letter.png")
 
@@ -86,7 +95,7 @@ func (a *boseApp) startAutomatedNativeCapture(root *core.Scope, outDir string) {
 			root.Post(func() {
 				savedDevice = a.device.GetUntracked()
 				a.device.Set(bmap.EmptyDeviceState())
-				a.route.Set(routeHome)
+				a.resetToHome()
 			})
 			wait(350)
 			capture(phoneWin, phoneScope, "02_waiting.png")
@@ -94,7 +103,7 @@ func (a *boseApp) startAutomatedNativeCapture(root *core.Scope, outDir string) {
 			// 3. Level 1 Direct Control (QC Ultra 2)
 			root.Post(func() {
 				a.device.Set(savedDevice)
-				a.route.Set(routeHome)
+				a.resetToHome()
 			})
 			wait(350)
 			capture(phoneWin, phoneScope, "03_home_ultra2.png")
@@ -162,7 +171,7 @@ func (a *boseApp) startAutomatedNativeCapture(root *core.Scope, outDir string) {
 			// 9. Dark Xuan-Ink Mode (Level 1 Direct Control)
 			root.Post(func() {
 				a.chirpSheetOpen.Set(false)
-				a.route.Set(routeHome)
+				a.resetToHome()
 				root.SetAppearance(core.AppearanceDark)
 			})
 			wait(400)
@@ -179,9 +188,9 @@ func (a *boseApp) startAutomatedNativeCapture(root *core.Scope, outDir string) {
 		var popScope *core.Scope
 		popReady := make(chan struct{})
 		root.Post(func() {
-			a.route.Set(routeHome)
+			a.resetToHome()
 			_ = desktop.OpenWindow(root, desktop.WindowOptions{
-				Title:  "Bose Connector Menu Bar Popover",
+				Title:  "Connector Menu Bar Popover",
 				Width:  394,
 				Height: 548,
 				Key:    "capture-popover",
@@ -201,11 +210,11 @@ func (a *boseApp) startAutomatedNativeCapture(root *core.Scope, outDir string) {
 		var deskScope *core.Scope
 		deskReady := make(chan struct{})
 		root.Post(func() {
-			a.route.Set(routeHome)
+			a.resetToHome()
 			_ = desktop.OpenWindow(root, desktop.WindowOptions{
-				Title:  "Bose Connector Desktop Capture",
-				Width:  840,
-				Height: 624,
+				Title:  "Connector Desktop Capture",
+				Width:  880,
+				Height: 654,
 				Key:    "capture-desktop",
 			}, func(cx *core.Scope) core.Node {
 				deskScope = cx
@@ -217,6 +226,60 @@ func (a *boseApp) startAutomatedNativeCapture(root *core.Scope, outDir string) {
 		wait(500)
 		if deskScope != nil {
 			capture(nil, deskScope, "11_desktop_workbench.png")
+			root.Post(func() { a.eqExpanded.Set(true) })
+			wait(350)
+			capture(nil, deskScope, "12_desktop_eq.png")
+			root.Post(func() {
+				a.eqExpanded.Set(false)
+				a.forceShowPatronage = true
+				a.openSettingsPage()
+			})
+			wait(350)
+			capture(nil, deskScope, "13_desktop_settings.png")
+		}
+
+		// 14. 13-inch iPad Adaptive Dual-Column Workbench (1032x774 pt -> 2064x1548 @2x)
+		var ipadScope *core.Scope
+		ipadReady := make(chan struct{})
+		root.Post(func() {
+			a.resetToHome()
+			_ = desktop.OpenWindow(root, desktop.WindowOptions{
+				Title:  "Connector iPad Capture",
+				Width:  1032,
+				Height: 774,
+				Key:    "capture-ipad",
+			}, func(cx *core.Scope) core.Node {
+				ipadScope = cx
+				ad := ui.AdaptOf(cx)
+				ad.Touch = ui.TouchOn
+				ui.SetAdapt(cx, ad)
+				return a.renderSurface(cx, false)
+			})
+			close(ipadReady)
+		})
+		<-ipadReady
+		wait(500)
+		if ipadScope != nil {
+			capture(nil, ipadScope, "14_ipad_workbench.png")
+			root.Post(func() {
+				a.eqExpanded.Set(true)
+				peers := a.peers.GetUntracked()
+				if len(peers) > 1 {
+					a.selectPeer(peers[1])
+				}
+			})
+			wait(450)
+			capture(nil, ipadScope, "15_ipad_earbuds_eq.png")
+			root.Post(func() {
+				a.eqExpanded.Set(false)
+				peers := a.peers.GetUntracked()
+				if len(peers) > 0 {
+					a.selectPeer(peers[0])
+				}
+				a.openSettingsPage()
+			})
+			wait(400)
+			capture(nil, ipadScope, "16_ipad_settings.png")
 		}
 
 		root.Post(func() {

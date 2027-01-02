@@ -273,36 +273,7 @@ def render_all_specimens() -> list[str]:
         _paste_svg(s5, let_dir / fn, bx + 5, 104, 340, 208)
         draw_txt(d5, (bx + 18, 320), cap, INK, f_hdr)
 
-    d5.line((64, 388, 1536, 388), fill=RULE, width=2)
-    draw_txt(d5, (64, 408), "UNIVERSAL EMBLEM SEAL (LIGHT & DARK) + 10 LOCALIZED MONOCHROME BLACK-INK SEALS (ZERO RED/COLOR)", MUTED, f_hdr)
-
-    seal_items = [
-        (let_dir / "stamp-black.png", "Universal (Light)", False),
-        (let_dir / "stamp-white.png", "Universal (Dark)", True),
-        (let_dir / "stamps" / "stamp-en.png", "English (en)", False),
-        (let_dir / "stamps" / "stamp-zh-Hans.png", "简体中文 (zh-Hans)", False),
-        (let_dir / "stamps" / "stamp-zh-Hant.png", "繁體中文 (zh-Hant)", False),
-        (let_dir / "stamps" / "stamp-ja.png", "日本語 (ja)", False),
-        (let_dir / "stamps" / "stamp-ko.png", "한국어 (ko)", False),
-        (let_dir / "stamps" / "stamp-de.png", "Deutsch (de)", False),
-        (let_dir / "stamps" / "stamp-fr.png", "Français (fr)", False),
-        (let_dir / "stamps" / "stamp-es.png", "Español (es)", False),
-        (let_dir / "stamps" / "stamp-pl.png", "Polski (pl)", False),
-        (let_dir / "stamps" / "stamp-ru.png", "Русский (ru)", False),
-    ]
-    for idx, (sp, lbl, is_dark) in enumerate(seal_items):
-        col = idx % 6
-        row = idx // 6
-        bx = 64 + col * 248
-        by = 452 + row * 384
-        bg_col = (18, 18, 18, 255) if is_dark else SURFACE
-        txt_col = WHITE if is_dark else INK
-        d5.rounded_rectangle((bx, by, bx + 232, by + 356), radius=18, fill=bg_col, outline=RULE, width=1)
-        im = Image.open(sp).convert("RGBA").resize((196, 196), Image.Resampling.LANCZOS)
-        s5.alpha_composite(im, (bx + 18, by + 24))
-        draw_txt(d5, (bx + 18, by + 316), lbl, txt_col, f_cjk_sm)
-
-    p5 = SPECIMEN_DIR / "05-specimen-letter-and-multilang-stamps.png"
+    p5 = SPECIMEN_DIR / "05-specimen-letter-sketches.png"
     s5.save(p5)
     sheets.append(str(p5))
 

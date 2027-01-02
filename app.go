@@ -11,8 +11,10 @@ import (
 	"time"
 
 	"github.com/nsgo-dev/nsgo"
+	"github.com/nsgo-dev/nsgo/base"
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/desktop"
+	"github.com/nsgo-dev/nsgo/i18n"
 	"github.com/nsgo-dev/nsgo/mobile"
 	"github.com/nsgo-dev/nsgo/ui"
 
@@ -49,10 +51,13 @@ type boseApp struct {
 	graceTimer *time.Timer
 
 	// Reactive UI signals (read/written exclusively on NSGo engine goroutine)
-	route          *core.Signal[pageRoute]
-	peers          *core.Signal[[]PeerHeadset]
-	activePeerID   *core.Signal[string]
-	device         *core.Signal[bmap.DeviceState]
+	nav              *base.Nav[pageRoute]
+	peers            *core.Signal[[]PeerHeadset]
+	activePeerID     *core.Signal[string]
+	btScanning       *core.Signal[bool]
+	btConnectingID   *core.Signal[string]
+	btConnectingName *core.Signal[string]
+	device           *core.Signal[bmap.DeviceState]
 	eqExpanded     *core.Signal[bool]
 	modeSheetOpen  *core.Signal[bool]
 	modeDraft      *core.Signal[bmap.ModeSlot]
@@ -61,6 +66,8 @@ type boseApp struct {
 	renameDraft    *core.Signal[string]
 	diagExported   *core.Signal[bool]
 	launchAtLogin  *core.Signal[bool]
+	appLocale      *core.Signal[string]
+	letterLangOpen *core.Signal[bool]
 
 	// Patronage signals
 	forceShowPatronage bool
@@ -86,21 +93,29 @@ func newBoseApp(root *core.Scope) *boseApp {
 	probe := bmap.NewProbeReport()
 
 	seenLetter, _ := root.Storage().GetItem("letter.seen.v1")
-	initialRoute := routeLetter
-	if seenLetter == "1" {
-		initialRoute = routeHome
+	initialRoutes := []pageRoute{routeHome}
+	if seenLetter != "1" {
+		initialRoutes = []pageRoute{routeHome, routeLetter}
 	}
 	patronSaved, _ := root.Storage().GetItem("patron.lifetime")
+	savedLocaleRaw, _ := root.Storage().GetItem("app.locale")
+	savedLocale := canonicalAppLocale(savedLocaleRaw)
+	if savedLocale != "" {
+		root.SetLocale(savedLocale)
+	}
 
 	a := &boseApp{
-		cx:             root,
-		sketchFont:     sketchFamily,
-		diag:           diag,
-		probe:          probe,
-		route:          core.NewSignal(root, initialRoute),
-		peers:          core.NewSignalFunc(root, []PeerHeadset(nil), nil),
-		activePeerID:   core.NewSignal(root, ""),
-		device:         core.NewSignalFunc(root, bmap.EmptyDeviceState(), nil),
+		cx:               root,
+		sketchFont:       sketchFamily,
+		diag:             diag,
+		probe:            probe,
+		nav:              base.NewNav(root, initialRoutes...),
+		peers:            core.NewSignalFunc(root, []PeerHeadset(nil), nil),
+		activePeerID:     core.NewSignal(root, ""),
+		btScanning:       core.NewSignal(root, false),
+		btConnectingID:   core.NewSignal(root, ""),
+		btConnectingName: core.NewSignal(root, ""),
+		device:           core.NewSignalFunc(root, bmap.EmptyDeviceState(), nil),
 		eqExpanded:     core.NewSignal(root, false),
 		modeSheetOpen:  core.NewSignal(root, false),
 		modeDraft:      core.NewSignalFunc(root, bmap.ModeSlot{}, nil),
@@ -109,6 +124,8 @@ func newBoseApp(root *core.Scope) *boseApp {
 		renameDraft:    core.NewSignal(root, ""),
 		diagExported:   core.NewSignal(root, false),
 		launchAtLogin:  core.NewSignal(root, false),
+		appLocale:      core.NewSignal(root, savedLocale),
+		letterLangOpen: core.NewSignal(root, false),
 		isPatron:       core.NewSignal(root, patronSaved == "1"),
 		patronPrice:    core.NewSignal(root, ""),
 		patronBusy:     core.NewSignal(root, false),
@@ -128,15 +145,69 @@ func newBoseApp(root *core.Scope) *boseApp {
 				}
 			})
 		},
+		OnScanState: func(scanning bool) {
+			root.Post(func() {
+				a.btScanning.Set(scanning)
+			})
+		},
+		OnConnecting: func(peer PeerHeadset) {
+			root.Post(func() {
+				a.activePeerID.Set(peer.ID)
+				a.btConnectingID.Set(peer.ID)
+				a.btConnectingName.Set(peer.Name)
+			})
+		},
 		OnConnected: func(peer PeerHeadset, wire bmap.LinkWire) {
 			a.startBMAPSession(peer, wire)
 		},
 		OnDisconnected: func(peerID string, reason string) {
+			root.Post(func() {
+				if a.btConnectingID.GetUntracked() == peerID {
+					a.btConnectingID.Set("")
+					a.btConnectingName.Set("")
+				}
+			})
 			a.handleLinkDropWithGrace(peerID, reason)
 		},
 		OnError: func(code string, detail string) {
 			a.diag.Log("D", "warn", "bt_"+code, detail)
+			root.Post(func() {
+				if !a.device.GetUntracked().Ready {
+					a.btConnectingID.Set("")
+					a.btConnectingName.Set("")
+				}
+			})
 		},
+	})
+
+	// Automatically refresh & auto-connect whenever the user returns from System Bluetooth Settings,
+	// wakes the device, or attaches a Bluetooth audio route via iOS Control Center / system picker.
+	autoRefreshIfIdle := func() {
+		if a.bt == nil {
+			return
+		}
+		st := a.device.GetUntracked()
+		if !st.Ready && !st.Reconnecting && a.btConnectingID.GetUntracked() == "" {
+			go a.bt.RefreshPeers()
+		}
+	}
+	var wasForeground = true
+	var lastWakes = root.Env().SystemWakes()
+	root.Effect(func() {
+		lc := root.Env().Lifecycle()
+		wakes := root.Env().SystemWakes()
+		isActive := lc == core.LifecycleActive
+		if (isActive && !wasForeground) || wakes != lastWakes {
+			autoRefreshIfIdle()
+		}
+		wasForeground = isActive
+		lastWakes = wakes
+	})
+	root.OnAudioRouteChange(func(_ core.AudioRouteChange) {
+		autoRefreshIfIdle()
+	})
+	root.OnAudioOutputDevicesChange(func(_ []core.AudioOutputDevice) {
+		autoRefreshIfIdle()
 	})
 
 	a.initPatronage(root)
@@ -155,8 +226,10 @@ func newBoseApp(root *core.Scope) *boseApp {
 			a.chirpSheetOpen.Set(false)
 		case a.modeSheetOpen.GetUntracked():
 			a.modeSheetOpen.Set(false)
-		case a.route.GetUntracked() == routeSettings:
-			a.route.Set(routeHome)
+		case a.letterLangOpen.GetUntracked():
+			a.letterLangOpen.Set(false)
+		case a.topRouteUntracked() != routeHome:
+			a.popRoute()
 		}
 	})
 	root.OnKey("mod+,", func() {
@@ -168,9 +241,10 @@ func newBoseApp(root *core.Scope) *boseApp {
 		}
 	})
 
-	// Android 14+ predictive back support
+	// Intercept mobile back press only when an inline popover/sheet is open; otherwise base.Nav Stack
+	// owns iOS left-edge parallax swipe-back and Android 14+ left/right predictive back gestures.
 	if mobile.IsAvailable(root) {
-		root.OnBackPress(func() bool {
+		root.OnBackPressWith(func() bool {
 			if a.chirpSheetOpen.GetUntracked() {
 				a.chirpSheetOpen.Set(false)
 				return true
@@ -179,11 +253,15 @@ func newBoseApp(root *core.Scope) *boseApp {
 				a.modeSheetOpen.Set(false)
 				return true
 			}
-			if a.route.GetUntracked() == routeSettings {
-				a.route.Set(routeHome)
+			if a.letterLangOpen.GetUntracked() {
+				a.letterLangOpen.Set(false)
 				return true
 			}
 			return false
+		}, core.BackOptions{
+			Takes: func() bool {
+				return a.chirpSheetOpen.Get() || a.modeSheetOpen.Get() || a.letterLangOpen.Get()
+			},
 		})
 	}
 
@@ -324,7 +402,6 @@ func (a *boseApp) renderSurface(cx *core.Scope, compactPopover bool) core.Node {
 			Direction:  core.Column,
 			Width:      core.Pct(100),
 			Height:     core.Pct(100),
-			PaddingEnv: padEnv,
 		},
 		StyleFunc: func() core.Style {
 			return core.Style{Background: paletteOf(cx).Canvas}
@@ -332,44 +409,75 @@ func (a *boseApp) renderSurface(cx *core.Scope, compactPopover bool) core.Node {
 		Children: []core.Node{
 			nativeBridge,
 			core.Dynamic(func(cx *core.Scope) core.Node {
-				// Desktop Dual-Column Workbench (>= 700pt standalone window keeps left sidebar anchored across routes)
-				if !compactPopover && isDesktopEnv(cx) && cx.Env().Window().Width >= 700 {
-					return a.renderDesktopDualColumn(cx, m)
-				}
-				rt := a.route.Get()
-				if rt == routeLetter {
-					return a.renderLetterScreen(cx, m)
-				}
-				if rt == routeSettings {
-					return a.renderSettingsScreen(cx, m)
-				}
-
-				// Compact mobile / macOS Menu Bar Popover surface
-				st := a.device.Get()
-				var body core.Node
-				if !st.Ready && !st.Reconnecting {
-					body = a.renderWaitingEmptyBody(cx, m)
-				} else {
-					body = core.Scroll{
-						Style: core.Style{FlexGrow: 1, Width: core.Pct(100)},
-						Children: []core.Node{
-							a.renderDirectControlStream(cx, m, !compactPopover),
-						},
+				// Wide Dual-Column Workbench (>= 700pt across macOS window, iPhone Duo unfolded 951x669, iPad, and Android foldables)
+				if isWideDualWorkbench(cx, compactPopover) {
+					return core.View{
+						Style:    core.Style{Direction: core.Column, Width: core.Pct(100), Height: core.Pct(100), PaddingEnv: padEnv},
+						Children: []core.Node{a.renderDesktopDualColumn(cx, m)},
 					}
 				}
-
-				kids := []core.Node{
-					a.renderPeerTopBar(cx, m),
-					body,
-				}
-				if compactPopover {
-					kids = append(kids, a.renderPopoverFooter(cx))
-				}
-				return core.View{
-					TestID:   "screen-home",
-					Style:    core.Style{Direction: core.Column, FlexGrow: 1, Width: core.Pct(100), Height: core.Pct(100)},
-					Children: kids,
-				}
+				return a.nav.Stack(
+					core.Style{FlexGrow: 1, Width: core.Pct(100), Height: core.Pct(100)},
+					func(cx *core.Scope, rt pageRoute, depth func() int) base.NavPage {
+						switch rt {
+						case routeLetter:
+							return core.Screen{
+								HeaderHidden: true,
+								Style: core.Style{
+									FontFamily: a.sketchFont,
+									Direction:  core.Column,
+									Width:      core.Pct(100),
+									Height:     core.Pct(100),
+									PaddingEnv: padEnv,
+								},
+								StyleFunc: func() core.Style {
+									return core.Style{Background: paletteOf(cx).Canvas}
+								},
+								OnDismiss: func() {
+									a.letterLangOpen.Set(false)
+									_ = a.cx.Storage().SetItem("letter.seen.v1", "1")
+								},
+								Children: []core.Node{
+									a.renderLetterScreen(cx, m, true),
+								},
+							}
+						case routeSettings:
+							return core.Screen{
+								HeaderHidden: true,
+								Style: core.Style{
+									FontFamily: a.sketchFont,
+									Direction:  core.Column,
+									Width:      core.Pct(100),
+									Height:     core.Pct(100),
+									PaddingEnv: padEnv,
+								},
+								StyleFunc: func() core.Style {
+									return core.Style{Background: paletteOf(cx).Canvas}
+								},
+								Children: []core.Node{
+									a.renderSettingsScreen(cx, m),
+								},
+							}
+						default:
+							return core.Screen{
+								HeaderHidden: true,
+								Style: core.Style{
+									FontFamily: a.sketchFont,
+									Direction:  core.Column,
+									Width:      core.Pct(100),
+									Height:     core.Pct(100),
+									PaddingEnv: padEnv,
+								},
+								StyleFunc: func() core.Style {
+									return core.Style{Background: paletteOf(cx).Canvas}
+								},
+								Children: []core.Node{
+									a.renderHomePane(cx, m, compactPopover),
+								},
+							}
+						}
+					},
+				)
 			}),
 			a.renderModeEditorSheet(cx, m),
 			a.renderChirpConfirmSheet(cx, m),
@@ -377,9 +485,181 @@ func (a *boseApp) renderSurface(cx *core.Scope, compactPopover bool) core.Node {
 	}
 }
 
-func (a *boseApp) dismissLetter() {
+func (a *boseApp) renderHomePane(cx *core.Scope, m layoutMetrics, compactPopover bool) core.Node {
+	return core.Dynamic(func(cx *core.Scope) core.Node {
+		st := a.device.Get()
+		var body core.Node
+		if !st.Ready && !st.Reconnecting {
+			body = a.renderWaitingEmptyBody(cx, m)
+		} else {
+			stream := a.renderDirectControlStream(cx, m, !compactPopover)
+			if !compactPopover {
+				stream = core.View{
+					Style: core.Style{Width: core.Pct(100), AlignItems: core.AlignCenter},
+					Children: []core.Node{
+						core.View{
+							Style:    core.Style{Direction: core.Column, Width: core.Pct(100), MaxWidth: core.Pt(singleColumnMaxWidth)},
+							Children: []core.Node{stream},
+						},
+					},
+				}
+			}
+			body = core.Scroll{
+				Style:    core.Style{FlexGrow: 1, Width: core.Pct(100)},
+				Children: []core.Node{stream},
+			}
+		}
+
+		topBar := a.renderPeerTopBar(cx, m)
+		if !compactPopover {
+			topBar = core.View{
+				Style: core.Style{Width: core.Pct(100), AlignItems: core.AlignCenter},
+				Children: []core.Node{
+					core.View{
+						Style:    core.Style{Width: core.Pct(100), MaxWidth: core.Pt(singleColumnMaxWidth)},
+						Children: []core.Node{topBar},
+					},
+				},
+			}
+		}
+
+		kids := []core.Node{
+			topBar,
+			body,
+		}
+		if compactPopover {
+			kids = append(kids, a.renderPopoverFooter(cx))
+		}
+		return core.View{
+			TestID:   "screen-home",
+			Style:    core.Style{Direction: core.Column, FlexGrow: 1, Width: core.Pct(100), Height: core.Pct(100)},
+			Children: kids,
+		}
+	})
+}
+
+func (a *boseApp) topRoute() pageRoute {
+	rs := a.nav.Routes()
+	if len(rs) == 0 {
+		return routeHome
+	}
+	return rs[len(rs)-1]
+}
+
+func (a *boseApp) topRouteUntracked() pageRoute {
+	return core.Untracked(a.cx, a.topRoute)
+}
+
+func (a *boseApp) openLetterPage() {
+	a.letterLangOpen.Set(false)
+	if a.topRouteUntracked() == routeLetter {
+		return
+	}
+	a.nav.Push(routeLetter)
+}
+
+func (a *boseApp) popRoute() {
+	a.letterLangOpen.Set(false)
+	if a.topRouteUntracked() == routeLetter {
+		_ = a.cx.Storage().SetItem("letter.seen.v1", "1")
+	}
+	if a.nav.Depth() > 0 {
+		a.nav.Pop(1)
+	} else if a.topRouteUntracked() != routeHome {
+		a.nav.SetRoutes(routeHome)
+	}
+}
+
+func (a *boseApp) resetToHome() {
+	a.letterLangOpen.Set(false)
 	_ = a.cx.Storage().SetItem("letter.seen.v1", "1")
-	a.route.Set(routeHome)
+	a.nav.SetRoutesKeeping(func(x, y pageRoute) bool { return x == y }, routeHome)
+}
+
+func (a *boseApp) dismissLetter() {
+	a.letterLangOpen.Set(false)
+	_ = a.cx.Storage().SetItem("letter.seen.v1", "1")
+	if a.topRouteUntracked() == routeLetter {
+		if a.nav.Depth() > 0 {
+			a.nav.Pop(1)
+		} else {
+			a.nav.SetRoutes(routeHome)
+		}
+	}
+}
+
+type appLanguageOption struct {
+	Code  string
+	Label string
+}
+
+var supportedAppLanguages = []appLanguageOption{
+	{Code: "zh-Hans", Label: "简体中文"},
+	{Code: "zh-Hant", Label: "繁體中文"},
+	{Code: "en", Label: "English"},
+	{Code: "ja", Label: "日本語"},
+	{Code: "ko", Label: "한국어"},
+	{Code: "de", Label: "Deutsch"},
+	{Code: "fr", Label: "Français"},
+	{Code: "es", Label: "Español"},
+	{Code: "pl", Label: "Polski"},
+	{Code: "ru", Label: "Русский"},
+}
+
+func canonicalAppLocale(raw string) string {
+	low := strings.ToLower(strings.ReplaceAll(strings.TrimSpace(raw), "_", "-"))
+	switch {
+	case low == "", low == "system", low == "auto", low == "default":
+		return ""
+	case strings.HasPrefix(low, "zh-hant"), strings.HasPrefix(low, "zh-tw"), strings.HasPrefix(low, "zh-hk"), strings.HasPrefix(low, "zh-mo"):
+		return "zh-Hant"
+	case strings.HasPrefix(low, "zh"):
+		return "zh-Hans"
+	case strings.HasPrefix(low, "en"):
+		return "en"
+	case strings.HasPrefix(low, "ja"):
+		return "ja"
+	case strings.HasPrefix(low, "ko"):
+		return "ko"
+	case strings.HasPrefix(low, "de"):
+		return "de"
+	case strings.HasPrefix(low, "fr"):
+		return "fr"
+	case strings.HasPrefix(low, "es"):
+		return "es"
+	case strings.HasPrefix(low, "pl"):
+		return "pl"
+	case strings.HasPrefix(low, "ru"), strings.HasPrefix(low, "uk"), strings.HasPrefix(low, "be"):
+		return "ru"
+	default:
+		return ""
+	}
+}
+
+func resolvedLanguageDisplayLabel(cx *core.Scope) string {
+	active := canonicalAppLocale(i18n.Language(cx))
+	for _, opt := range supportedAppLanguages {
+		if opt.Code == active {
+			return opt.Label
+		}
+	}
+	return "English"
+}
+
+func (a *boseApp) setAppLocale(code string) {
+	norm := canonicalAppLocale(code)
+	a.appLocale.Set(norm)
+	a.letterLangOpen.Set(false)
+	if a.cx != nil {
+		if norm == "" {
+			a.cx.Storage().RemoveItem("app.locale")
+		} else {
+			_ = a.cx.Storage().SetItem("app.locale", norm)
+		}
+		a.cx.SetLocale(norm)
+	}
+	publishModesWidget(a.lastWidgetSnapshot())
+	a.syncSystemShortcuts()
 }
 
 func (a *boseApp) toggleLaunchAtLogin() {
@@ -403,25 +683,22 @@ func (a *boseApp) syncSystemShortcuts() {
 	}
 	_ = core.SetShortcuts(
 		core.Shortcut{
-			ID:       "mode.quiet",
-			Title:    locales.ModeQuiet(a.cx),
-			Subtitle: locales.PureLocalShort(a.cx),
-			Icon:     icQuiet,
-			Link:     "boseconnector://mode/0",
+			ID:    "mode.quiet",
+			Title: locales.ModeQuiet(a.cx),
+			Icon:  icQuiet,
+			Link:  "boseconnector://mode/0",
 		},
 		core.Shortcut{
-			ID:       "mode.aware",
-			Title:    locales.ModeAware(a.cx),
-			Subtitle: locales.PureLocalShort(a.cx),
-			Icon:     icAware,
-			Link:     "boseconnector://mode/1",
+			ID:    "mode.aware",
+			Title: locales.ModeAware(a.cx),
+			Icon:  icAware,
+			Link:  "boseconnector://mode/1",
 		},
 		core.Shortcut{
-			ID:       "mode.immersion",
-			Title:    locales.ModeImmersion(a.cx),
-			Subtitle: locales.PureLocalShort(a.cx),
-			Icon:     icImmers,
-			Link:     "boseconnector://mode/2",
+			ID:    "mode.immersion",
+			Title: locales.ModeImmersion(a.cx),
+			Icon:  icImmers,
+			Link:  "boseconnector://mode/2",
 		},
 	)
 }
@@ -438,15 +715,17 @@ func (a *boseApp) handleIncomingLinks(links []string) {
 		case "letter":
 			a.chirpSheetOpen.Set(false)
 			a.modeSheetOpen.Set(false)
-			a.route.Set(routeLetter)
+			a.openLetterPage()
 		case "settings", "preferences":
 			a.chirpSheetOpen.Set(false)
 			a.modeSheetOpen.Set(false)
 			a.openSettingsPage()
+		case "locale", "lang", "language":
+			a.setAppLocale(seg)
 		case "mode":
 			a.chirpSheetOpen.Set(false)
 			a.modeSheetOpen.Set(false)
-			a.dismissLetter()
+			a.resetToHome()
 			switch seg {
 			case "0", "quiet":
 				a.switchModeAction(0)
@@ -460,7 +739,7 @@ func (a *boseApp) handleIncomingLinks(links []string) {
 			a.chirpSheetOpen.Set(false)
 			a.modeSheetOpen.Set(false)
 			if seen, _ := a.cx.Storage().GetItem("letter.seen.v1"); seen == "1" {
-				a.route.Set(routeHome)
+				a.resetToHome()
 			}
 		}
 	}
@@ -470,7 +749,10 @@ func (a *boseApp) openSettingsPage() {
 	st := a.device.GetUntracked()
 	a.renameDraft.Set(st.Name)
 	a.diagExported.Set(false)
-	a.route.Set(routeSettings)
+	if a.topRouteUntracked() == routeSettings {
+		return
+	}
+	a.nav.Push(routeSettings)
 }
 
 func (a *boseApp) openModeEditorSheet(slot bmap.ModeSlot, isNew bool) {
@@ -479,8 +761,23 @@ func (a *boseApp) openModeEditorSheet(slot bmap.ModeSlot, isNew bool) {
 	a.modeSheetOpen.Set(true)
 }
 
+func (a *boseApp) rescanAction() {
+	if mobile.IsAvailable(a.cx) {
+		mobile.PlayHaptic(a.cx, mobile.HapticSelection)
+	}
+	a.btScanning.Set(true)
+	if a.bt != nil {
+		go a.bt.RefreshPeers()
+	}
+}
+
 func (a *boseApp) selectPeer(peer PeerHeadset) {
+	if mobile.IsAvailable(a.cx) {
+		mobile.PlayHaptic(a.cx, mobile.HapticSelection)
+	}
 	a.activePeerID.Set(peer.ID)
+	a.btConnectingID.Set(peer.ID)
+	a.btConnectingName.Set(peer.Name)
 	if a.bt != nil {
 		go a.bt.Connect(peer)
 	}
@@ -502,6 +799,14 @@ func (a *boseApp) startBMAPSession(peer PeerHeadset, wire bmap.LinkWire) {
 	ctx, cancel := context.WithCancel(context.Background())
 	sess := bmap.NewSession(wire, peer.Name, a.probe, a.diag, func(st bmap.DeviceState) {
 		a.cx.Post(func() {
+			if st.Ready {
+				a.btScanning.Set(false)
+				a.btConnectingID.Set("")
+				a.btConnectingName.Set("")
+				if st.Name != "" && a.bt != nil {
+					go a.bt.UpdatePeerName(peer.ID, st.Name)
+				}
+			}
 			a.device.Set(st)
 			publishModesWidget(a.lastWidgetSnapshot())
 		})
@@ -523,6 +828,12 @@ func (a *boseApp) startBMAPSession(peer PeerHeadset, wire bmap.LinkWire) {
 	go func() {
 		if err := sess.Bootstrap(ctx); err != nil && ctx.Err() == nil {
 			a.diag.Log("G", "warn", "bootstrap_incomplete", err.Error())
+			a.cx.Post(func() {
+				if !a.device.GetUntracked().Ready && a.btConnectingID.GetUntracked() == peer.ID {
+					a.btConnectingID.Set("")
+					a.btConnectingName.Set("")
+				}
+			})
 		}
 	}()
 }
@@ -824,7 +1135,7 @@ func (a *boseApp) exportDiagnosticsReport() {
 	header := a.probe.FormatSummary(st.Name, st.ProfileID, st.TransportKind)
 	fullText := a.diag.Dump(header)
 
-	fileName := "bose-connector-diagnostics.txt"
+	fileName := "connector-diagnostics.txt"
 	// Write local copy in DataDir/diagnostics and share or save via platform dialog
 	outPath := filepath.Join(a.cx.DataDir(), "diagnostics", fileName)
 	_ = os.MkdirAll(filepath.Dir(outPath), 0o700)

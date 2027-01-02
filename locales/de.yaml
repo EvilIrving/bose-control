@@ -1,29 +1,25 @@
-appName: Bose Connector
+appName: Connector
 letterBtn: Brief
+letterOpenBtn: Lesen
 settingsBtn: Einstellungen
 backBtn: Zurück
-pureLocalTag: "Lokal · {fw}"
-pureLocalShort: Rein lokal
+searchingHeadphones: Suche nach Kopfhörern
+disconnectedShort: Nicht verbunden
+sleepingShort: Ruhemodus
 waitingWakeSuffix: "{name} · Ruhemodus"
+connectingSuffix: "{name} · Verbinde"
 reconnectingSuffix: "{name} · Verbinde"
+connectingHeadphones: "Verbinde mit {name}"
 
-letterTitle: Ein Brief an unsere Hörer
-letterIntro: Dies ist ein unabhängig entwickeltes lokales Werkzeug für deine Kopfhörer und keine offizielle Hersteller-App. Kein Konto, keine Cloud-Daten und keinerlei erzwungene Firmware-Updates im Hintergrund.
-letterStep1Title: Einmal im System-Bluetooth koppeln
-letterStep1Desc: Verbinde deine Kopfhörer zuerst in den Bluetooth-Einstellungen, danach erkennt die App sie sofort.
-letterStep2Title: Alle täglichen Regler auf dem Startbildschirm
-letterStep2Desc: Modi, 10-stufiges ANC, Raumklang, Multipoint-Quellen und Equalizer direkt ohne Untermenüs steuern.
-letterStep3Title: Offline aus Prinzip, originale Firmware bleibt
-letterStep3Desc: Null Login und null Netzwerkzugriff, damit deine bevorzugte Akustik-Firmware unangetastet bleibt.
-letterFreeTitle: Alle Funktionen frei, kein Abo-Zwang
-letterFreeDesc: Der Einmalkauf für iOS und macOS ist ein freiwilliges Trinkgeld und sperrt keinerlei Funktionen.
-letterSign: Unabhängige Arbeit · Lokales Bluetooth
-letterStartBtn: Kopfhörer aufsetzen & starten
+letterTitle: Kurz vorab
+letterBody1: Die offizielle App lädt langsam und fragt ständig nach einem Konto oder Firmware-Updates. Im Alltag will ich nur kurz die Geräuschunterdrückung ändern, zum Laptop wechseln oder den Bass anpassen, also habe ich dieses kleine Werkzeug gebaut.
+letterBody2: Verbinde deine Kopfhörer zuerst in den Bluetooth-Einstellungen von Telefon oder Computer und öffne dann die App. Alle wichtigen Regler liegen direkt auf der ersten Seite.
+letterBody3: Dies ist keine offizielle Bose-App. Sie läuft ohne Internet und ohne Konto, und alle Funktionen sind kostenlos.
+letterStartBtn: Starten
 
-emptyTitle: Kopfhörer aufsetzen
-emptyBody: Schalte deine gekoppelten Bose-Kopfhörer ein, um direkt loszulegen. Kurze Funkpausen halten 2,5 Sekunden den Zustand.
+emptyTitle: Bose-Kopfhörer zuerst per Bluetooth verbinden
 openBluetoothBtn: Bluetooth-Einstellungen
-scanNowBtn: In der Nähe suchen
+scanNowBtn: Neu suchen
 
 batteryHours: "{pct}% · ca. {hours} Std."
 batteryPctOnly: "{pct}%"
@@ -60,16 +56,14 @@ spatialDynamic: Bewegung
 autoTransTitle: Ein-Ohr Auto-Transparenz
 
 sourcesTitle: Audioquellen
-sourcesMultipointOn: Multipoint
-sourcesSingleOnly: Einzelgerät
 newPairingBtn: "+ Neu koppeln"
 
 eqTitle: Equalizer
 eqBandsSummary: "3-Band {summary}"
 eqBands5Summary: "5-Band {summary}"
-eqCollapseBtn: Einklappen
-eqResetBtn: Null
-eqPresetFlat: Original
+eqCollapseBtn: Ausblenden
+eqResetBtn: Reset
+eqPresetFlat: Neutral
 eqPresetBassUp: Mehr Bass
 eqPresetTrebleUp: Mehr Höhen
 eqPresetVocal: Stimme
@@ -82,29 +76,28 @@ eqBandTreble: Höhen
 
 volumeTitle: Lautstärke
 
-sheetModeEditTitle: "Szene bearbeiten · {name}"
-sheetModeNewTitle: Neue Hörszene
-sheetModeSlotTag: "Platz {slot}"
-sheetModeLoopLabel: In physische Tastenschleife aufnehmen
+sheetModeEditTitle: Szene bearbeiten
+sheetModeNewTitle: Neue Szene
+sheetModeLoopLabel: In Tastenschleife am Hörer aufnehmen
 sheetModeDeleteBtn: Löschen
-sheetModeSaveBtn: Speichern & wechseln
+sheetModeSaveBtn: Speichern
 
-settingsTitle: Hardware & Einstellungen
-groupControls: Bedienung am Hörer
-prefShortcut: Rechte Hörmuschel halten
-shortcutAnc: ANC
-shortcutSpatial: Immersion
-shortcutBattery: Akkuansage
-shortcutSource: Quelle
+settingsTitle: Einstellungen
+groupControls: Steuerung & Verbindung
+prefShortcut: Kurzbefehl
+shortcutAnc: Geräuschkontrolle
+shortcutSpatial: Immersives Audio
+shortcutBattery: Akkustand
+shortcutSource: Gerät wechseln
 shortcutVpa: Sprachassistent
 shortcutSpotify: Spotify Tap
-prefTouch: Touch-Oberfläche
-prefRememberMode: Letzten Modus beim Start merken
-prefMultipoint: Multipoint-Doppelverbindung
+prefTouch: Touch-Steuerung
+prefRememberMode: Letzten Modus merken
+prefMultipoint: Multipoint-Verbindung
 
-groupWearCall: Trageerkennung & Anrufe
-prefAutoPlay: Beim Abnehmen pausieren · weiter beim Tragen
-prefAutoAnswer: Anruf beim Aufsetzen annehmen
+groupWearCall: Tragen & Anrufe
+prefAutoPlay: Auto-Wiedergabe / Pause
+prefAutoAnswer: Anrufe beim Aufsetzen annehmen
 prefConversation: Auto-Transparenz beim Sprechen
 prefSidetone: Eigene Stimme
 sidetoneOff: Aus
@@ -112,7 +105,7 @@ sidetoneLow: Niedrig
 sidetoneMed: Mittel
 sidetoneHigh: Hoch
 
-groupVoicePower: Sprache, Strom & Finden
+groupVoicePower: Sprache & Strom
 prefVoice: Sprachansagen
 voiceOff: Aus
 prefStandby: Auto-Abschaltung
@@ -120,32 +113,31 @@ standbyNever: Nie
 standby20m: 20 Min.
 standby1h: 1 Std.
 standby3h: 3 Std.
-prefChirp: Suchton abspielen
-chirpTriggerBtn: Suchton
+prefChirp: Kopfhörer finden
+chirpTriggerBtn: Ton abspielen
 chirpStopBtn: Stopp
 
-groupAboutDiag: Info, Unterstützung & Diagnose
-prefDeviceName: Gerätename
-renameSaveBtn: Ändern
-prefSupportTitle: Unabhängige Entwicklung unterstützen (alles frei)
-prefSupportShortTitle: Indie-Arbeit stützen
-prefSupportShortSub: Alle Funktionen frei
+groupAboutDiag: Über
+prefLanguage: Sprache
+prefLangSystem: System
+prefDeviceName: Kopfhörername
+renameSaveBtn: Speichern
+prefSupportShortTitle: Entwicklung unterstützen
 prefSupportThanks: Danke für deine Unterstützung
-prefSupportBuyBtn: Einmal-Trinkgeld
-prefSupportBuyPrice: "Trinkgeld · {price}"
+prefSupportBuyBtn: Trinkgeld
+prefSupportBuyPrice: "{price}"
 prefSupportRestoreBtn: Wiederherstellen
-prefDiagSummary: "{model} · {transport} · {okCount} Antworten ok"
-prefDiagIdleSummary: Keine aktive Sitzung · lokales Protokoll bereit
-exportDiagBtn: Bericht sichern
-exportDiagDone: Gesichert
+prefDiagTitle: Diagnoseprotokoll
+exportDiagBtn: Protokoll exportieren
+exportDiagDone: Exportiert
 
-chirpConfirmTitle: Zuerst prüfen, dass die Hörer abgenommen sind
-chirpConfirmBody: Die Kopfhörer spielen einen ansteigenden Hochton zum Wiederfinden in Taschen oder Sofaritzen. Niemals am Ohr auslösen.
+chirpConfirmTitle: Kopfhörer zuerst abnehmen
+chirpConfirmBody: Über die Kopfhörer wird ein lauter Suchton abgespielt.
 cancelBtn: Abbrechen
-chirpConfirmBtn: Nicht am Ohr, Ton starten
+chirpConfirmBtn: Abspielen
 
 macPairedHeader: Gekoppelte Kopfhörer
-macOpenWindowBtn: "Zweispaltig ⌘O"
-macQuickPrefs: Schnellwahl
-macTrayResident: Menüleiste
-macQuitMenu: Bose Connector beenden
+macOpenWindowBtn: "Hauptfenster öffnen ⌘O"
+macQuickPrefs: Schnellauswahl
+macTrayResident: In Menüleiste zeigen
+macQuitMenu: Connector beenden

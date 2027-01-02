@@ -1,4 +1,4 @@
-name: Bose Connector
+name: Connector
 id: cain.com.bosecontrol
 version: 1.0.0
 build_number: 100
@@ -8,11 +8,15 @@ i18n:
   source: en
 
 icon:
-  png: assets/handdrawn/brand/web-icon-512.png
+  apple: assets/handdrawn/brand/AppIcon.icns
+  png: assets/mobile/ios-AppIcon-1024.png
   android:
-    foreground: assets/handdrawn/brand/web-icon-512.png
-    background: "#FFFFFF"
-    monochrome: assets/handdrawn/brand/web-icon-512.png
+    foreground: assets/mobile/android-foreground.png
+    background: "#161818"
+    monochrome: assets/mobile/android-foreground.png
+
+macos:
+  dmg_icon: assets/handdrawn/brand/AppIcon.icns
 
 launch_screen:
   background: "#FFFFFF"
@@ -24,7 +28,7 @@ url_schemes:
 
 widgets:
   - kind: bose_modes
-    name: Bose Connector
+    name: Connector
     description: Switch Quiet, Aware, and Immersion modes directly from the Home Screen.
     families:
       - small

@@ -44,15 +44,10 @@ for (const prod of rawProducts) {
   assert.ok(kit.DEVICE_ILLUSTRATIONS[resolved], `Unmapped illustration ${resolved} for ${prod.name}`);
 }
 
-// 4. Verify localized stamp resolver & stamp files exist (zero red vermilion!)
+// 4. Verify obsolete stamps were cleanly purged
 assert.equal(fs.existsSync(path.join(assetsDir, "letter/stamp-vermilion.png")), false, "Red vermilion stamp should not exist");
-for (const loc of kit.LOCALIZED_STAMPS) {
-  const p = path.join(assetsDir, "letter/stamps", `stamp-${loc}.png`);
-  assert.ok(fs.existsSync(p), `Missing localized stamp: ${p}`);
-}
-assert.equal(kit.resolveStampAssetPath("zh-TW"), "../letter/stamps/stamp-zh-Hant.png");
-assert.equal(kit.resolveStampAssetPath("pl-PL"), "../letter/stamps/stamp-pl.png");
-assert.equal(kit.resolveStampAssetPath("ar-SA"), "../letter/stamp-black.png");
+assert.equal(fs.existsSync(path.join(assetsDir, "letter/stamp-black.png")), false, "Decorative letter stamp should not exist");
+assert.equal(fs.existsSync(path.join(assetsDir, "letter/stamps")), false, "Localized decorative stamps directory should not exist");
 
 // 5. Strict Pure Monochrome Check across CSS and all SVG assets (every #RRGGBB hex must have max(R,G,B)-min(R,G,B) <= 4!)
 function assertMonochromeText(filePath, content) {
@@ -77,11 +72,21 @@ for (const sub of ["brand", "devices", "icons", "components", "widgets", "letter
   }
 }
 
-// 6. Verify Unified Single-Family App Fonts (QuietSketch-Regular.ttf & QuietSketch-Bold.ttf) exist and are substantial
+// 6. Verify Unified Single-Family App Fonts (QuietSketch-Regular.ttf & QuietSketch-Bold.ttf) and distinct iOS/macOS icons
 const regFontPath = path.join(assetsDir, "fonts/QuietSketch-Regular.ttf");
 const boldFontPath = path.join(assetsDir, "fonts/QuietSketch-Bold.ttf");
 assert.ok(fs.existsSync(regFontPath) && fs.statSync(regFontPath).size > 2_000_000, "Missing or undersized QuietSketch-Regular.ttf");
 assert.ok(fs.existsSync(boldFontPath) && fs.statSync(boldFontPath).size > 2_000_000, "Missing or undersized QuietSketch-Bold.ttf");
+
+const macIcnsPath = path.join(assetsDir, "brand/AppIcon.icns");
+const iosMobileIconPath = path.join(repoRoot, "assets/mobile/ios-AppIcon-1024.png");
+const androidFgPath = path.join(repoRoot, "assets/mobile/android-foreground.png");
+assert.ok(fs.existsSync(macIcnsPath) && fs.statSync(macIcnsPath).size > 30_000, "Missing or undersized brand/AppIcon.icns");
+const icnsBuf = fs.readFileSync(macIcnsPath);
+assert.equal(icnsBuf.subarray(0, 4).toString("ascii"), "icns", "Invalid .icns header");
+assert.ok(icnsBuf.includes(Buffer.from("ic10")), "AppIcon.icns missing 1024x1024 ic10 entry");
+assert.ok(fs.existsSync(iosMobileIconPath) && fs.statSync(iosMobileIconPath).size > 10_000, "Missing mobile iOS 1024x1024 icon");
+assert.ok(fs.existsSync(androidFgPath) && fs.statSync(androidFgPath).size > 2_000, "Missing mobile Android adaptive foreground icon");
 
 console.log(JSON.stringify({
   status: "PASS",
@@ -91,5 +96,4 @@ console.log(JSON.stringify({
   icons: iconIds.length,
   device_silhouettes: devIds.length,
   products_mapped: rawProducts.length,
-  localized_stamps: kit.LOCALIZED_STAMPS.length + 2,
 }, null, 2));

@@ -43,9 +43,13 @@ func (a *boseApp) renderPopoverFooter(cx *core.Scope) core.Node {
 	return core.Dynamic(func(cx *core.Scope) core.Node {
 		st := a.device.Get()
 		p := paletteOf(cx)
-		statusLine := locales.PureLocalShort(cx)
+		statusLine := locales.DisconnectedShort(cx)
 		if st.Ready {
-			statusLine = fmtTransportLine(st)
+			if bat := fmtBatterySummary(cx, st); bat != "" {
+				statusLine = bat
+			} else {
+				statusLine = st.Name
+			}
 		}
 		return core.View{
 			TestID: "macos-popover-footer",
@@ -90,8 +94,17 @@ func (a *boseApp) renderPopoverFooter(cx *core.Scope) core.Node {
 	})
 }
 
-// renderDesktopDualColumn draws Screen 13 ("macOS · 桌面双栏工作台 840x624") when desktop window width >= 700pt.
+// renderDesktopDualColumn draws Screen 13 ("双栏直控工作台") when window width >= 700pt
+// across macOS windows (840x624), iPhone Duo unfolded inner display (951x669), iPad, and Android foldables.
 func (a *boseApp) renderDesktopDualColumn(cx *core.Scope, m layoutMetrics) core.Node {
+	sidebarW := core.Points(288)
+	if w := cx.Env().Window().Width; w > 0 && w < 820 {
+		sidebarW = 260
+	}
+	cardMinH := core.Points(0)
+	if m.Touch {
+		cardMinH = m.MinHit
+	}
 	return core.View{
 		TestID: "desktop-dual-workbench",
 		Style:  core.Style{Direction: core.Row, Width: core.Pct(100), Height: core.Pct(100)},
@@ -99,12 +112,12 @@ func (a *boseApp) renderDesktopDualColumn(cx *core.Scope, m layoutMetrics) core.
 			return core.Style{Background: paletteOf(cx).Canvas}
 		},
 		Children: []core.Node{
-			// Left Sidebar (288pt): Sketch Hero + Paired Headsets Catalog + Letter & Diagnostics actions
+			// Left Sidebar: Sketch Hero + Scrollable Paired Headsets Catalog + Letter & Settings & Diagnostics actions
 			core.View{
 				TestID: "desktop-sidebar",
 				Style: core.Style{
 					Direction:      core.Column,
-					Width:          core.Pt(288),
+					Width:          core.Pt(sidebarW),
 					Height:         core.Pct(100),
 					Padding:        core.Edges{Top: 18, Right: 16, Bottom: 16, Left: 16},
 					Gap:            12,
@@ -115,143 +128,155 @@ func (a *boseApp) renderDesktopDualColumn(cx *core.Scope, m layoutMetrics) core.
 					return core.Style{Background: paletteOf(cx).Subtle}
 				},
 				Children: []core.Node{
-					core.View{
-						Style: core.Style{Direction: core.Column, Gap: 12, Width: core.Pct(100)},
+					core.Scroll{
+						HideIndicator: true,
+						Style:         core.Style{FlexGrow: 1, Width: core.Pct(100)},
 						Children: []core.Node{
-							core.Dynamic(func(cx *core.Scope) core.Node {
-								st := a.device.Get()
-								p := paletteOf(cx)
-								title := st.Name
-								if title == "" {
-									title = locales.AppName(cx)
-								}
-								sub := locales.PureLocalShort(cx)
-								if st.Firmware != "" {
-									fw := st.Firmware
-									if idx := indexPlus(fw); idx > 0 {
-										fw = fw[:idx]
-									}
-									sub = locales.PureLocalTag(cx, fw)
-								}
-								return core.View{
-									Style: core.Style{Direction: core.Column, AlignItems: core.AlignCenter, Gap: 4, Padding: core.Symmetric(4, 0), Width: core.Pct(100)},
-									Children: []core.Node{
-										core.SVGView{
-											SVG:   deviceIllustrationSVG(st.Silhouette, p.Dark),
-											Style: core.Style{Width: core.Pt(176), Height: core.Pt(112)},
-										},
-										core.Text{
-											Content:  title,
-											MaxLines: 1,
-											Style:    core.Style{FontSize: 15, FontWeight: core.FontWeightBold, Color: p.Ink},
-										},
-										core.Text{
-											Content:  sub,
-											MaxLines: 1,
-											Style:    core.Style{FontSize: 11, FontVariant: core.FontTabularNums, Color: p.Secondary},
-										},
-									},
-								}
-							}),
-							core.Text{
-								ContentFunc: func() string { return locales.MacPairedHeader(cx) },
-								Style:       core.Style{FontSize: 11.5, FontWeight: core.FontWeightBold},
-								StyleFunc:   func() core.Style { return core.Style{Color: paletteOf(cx).Secondary} },
-							},
-							core.Dynamic(func(cx *core.Scope) core.Node {
-								peers := a.peers.Get()
-								activeID := a.activePeerID.Get()
-								st := a.device.Get()
-								p := paletteOf(cx)
-								if len(peers) == 0 {
-									return core.Text{
-										ContentFunc: func() string { return locales.EmptyTitle(cx) },
-										Style:       core.Style{FontSize: 12.5, Color: p.Secondary},
-									}
-								}
-								var cards []core.Node
-								for _, pr := range peers {
-									peer := pr
-									sel := peer.ID == activeID && (st.Ready || st.Reconnecting)
-									meta := peer.Transport
-									if sel {
-										meta = fmtTransportLine(st)
-									} else if peer.Sleeping {
-										meta = locales.WaitingWakeSuffix(cx, peer.Transport)
-									}
-									cards = append(cards, base.Button{
-										TestID: "sidebar-peer-" + peer.ID,
-										Label:  peer.Name,
-										OnPress: func(core.PressEvent) {
-											a.route.Set(routeHome)
-											a.selectPeer(peer)
-										},
-										Style: core.Style{
-											Direction:    core.Column,
-											AlignItems:   core.AlignStart,
-											Gap:          2,
-											Padding:      core.Symmetric(9, 12),
-											CornerRadius: 12,
-											BorderWidth:  1,
-											Width:        core.Pct(100),
-										},
-										StyleFunc: func() core.Style {
-											pal := paletteOf(cx)
-											if sel {
-												return core.Style{Background: pal.FillActive, BorderColor: pal.FillActive}
+							core.View{
+								Style: core.Style{Direction: core.Column, Gap: 12, Width: core.Pct(100)},
+								Children: []core.Node{
+									core.Dynamic(func(cx *core.Scope) core.Node {
+										st := a.device.Get()
+										p := paletteOf(cx)
+										title := st.Name
+										if title == "" {
+											title = locales.AppName(cx)
+										}
+										heroKids := []core.Node{
+											core.SVGView{
+												SVG:   deviceIllustrationSVG(st.Silhouette, p.Dark),
+												Style: core.Style{Width: core.Pt(176), Height: core.Pt(112)},
+											},
+											core.Text{
+												Content:  title,
+												MaxLines: 1,
+												Style:    core.Style{FontSize: 15, FontWeight: core.FontWeightBold, Color: p.Ink},
+											},
+										}
+										if st.Ready {
+											if bat := fmtBatterySummary(cx, st); bat != "" {
+												heroKids = append(heroKids, core.Text{
+													Content:  bat,
+													MaxLines: 1,
+													Style:    core.Style{FontSize: 11.5, FontVariant: core.FontTabularNums, Color: p.Secondary},
+												})
 											}
-											return core.Style{Background: pal.Canvas, BorderColor: pal.Hairline}
-										},
-										Children: []core.Node{
-											core.Text{
-												Content:  peer.Name,
-												MaxLines: 1,
-												Style:    core.Style{FontSize: 13, FontWeight: core.FontWeightBold},
+										}
+										return core.View{
+											Style:    core.Style{Direction: core.Column, AlignItems: core.AlignCenter, Gap: 4, Padding: core.Symmetric(4, 0), Width: core.Pct(100)},
+											Children: heroKids,
+										}
+									}),
+									core.Text{
+										ContentFunc: func() string { return locales.MacPairedHeader(cx) },
+										Style:       core.Style{FontSize: 11.5, FontWeight: core.FontWeightBold},
+										StyleFunc:   func() core.Style { return core.Style{Color: paletteOf(cx).Secondary} },
+									},
+									core.Dynamic(func(cx *core.Scope) core.Node {
+										peers := a.peers.Get()
+										activeID := a.activePeerID.Get()
+										connectingID := a.btConnectingID.Get()
+										st := a.device.Get()
+										p := paletteOf(cx)
+										if len(peers) == 0 {
+											return core.Text{
+												ContentFunc: func() string { return locales.EmptyTitle(cx) },
+												Style:       core.Style{FontSize: 12.5, Color: p.Secondary},
+											}
+										}
+										var cards []core.Node
+										for _, pr := range peers {
+											peer := pr
+											sel := peer.ID == activeID && (st.Ready || st.Reconnecting)
+											isConnecting := !st.Ready && peer.ID == connectingID
+											meta := ""
+											if sel {
+												meta = fmtBatterySummary(cx, st)
+											} else if isConnecting {
+												meta = locales.ConnectingHeadphones(cx, peer.Name)
+											} else if peer.Sleeping {
+												meta = locales.SleepingShort(cx)
+											}
+											cardKids := []core.Node{
+												core.Text{
+													Content:  peer.Name,
+													MaxLines: 1,
+													Style:    core.Style{FontSize: 13, FontWeight: core.FontWeightBold},
+													StyleFunc: func() core.Style {
+														pal := paletteOf(cx)
+														if sel {
+															return core.Style{Color: pal.OnFill}
+														}
+														return core.Style{Color: pal.Ink}
+													},
+												},
+											}
+											if meta != "" {
+												cardKids = append(cardKids, core.Text{
+													Content:  meta,
+													MaxLines: 1,
+													Style:    core.Style{FontSize: 11, FontVariant: core.FontTabularNums},
+													StyleFunc: func() core.Style {
+														pal := paletteOf(cx)
+														if sel {
+															return core.Style{Color: pal.OnFill}
+														}
+														return core.Style{Color: pal.Secondary}
+													},
+												})
+											}
+											cards = append(cards, base.Button{
+												TestID: "sidebar-peer-" + peer.ID,
+												Label:  peer.Name,
+												OnPress: func(core.PressEvent) {
+													a.resetToHome()
+													a.selectPeer(peer)
+												},
+												Style: core.Style{
+													Direction:      core.Column,
+													AlignItems:     core.AlignStart,
+													JustifyContent: core.JustifyCenter,
+													MinHeight:      core.Pt(cardMinH),
+													Gap:            2,
+													Padding:        core.Symmetric(9, 12),
+													CornerRadius:   12,
+													BorderWidth:    1,
+													Width:          core.Pct(100),
+												},
 												StyleFunc: func() core.Style {
 													pal := paletteOf(cx)
 													if sel {
-														return core.Style{Color: pal.OnFill}
+														return core.Style{Background: pal.FillActive, BorderColor: pal.FillActive}
 													}
-													return core.Style{Color: pal.Ink}
+													return core.Style{Background: pal.Canvas, BorderColor: pal.Hairline}
 												},
-											},
-											core.Text{
-												Content:  meta,
-												MaxLines: 1,
-												Style:    core.Style{FontSize: 11, FontVariant: core.FontTabularNums},
-												StyleFunc: func() core.Style {
-													pal := paletteOf(cx)
-													if sel {
-														return core.Style{Color: pal.OnFill}
-													}
-													return core.Style{Color: pal.Secondary}
-												},
-											},
-										},
-									})
-								}
-								return core.View{
-									Style:    core.Style{Direction: core.Column, Gap: 7, Width: core.Pct(100)},
-									Children: cards,
-								}
-							}),
+												Children: cardKids,
+											})
+										}
+										return core.View{
+											Style:    core.Style{Direction: core.Column, Gap: 7, Width: core.Pct(100)},
+											Children: cards,
+										}
+									}),
+								},
+							},
 						},
 					},
 					core.Dynamic(func(cx *core.Scope) core.Node {
-						rt := a.route.Get()
+						rt := a.topRoute()
 						return core.View{
 							Style: core.Style{Direction: core.Row, Wrap: core.Wrap, Gap: 6},
 							Children: []core.Node{
 								a.renderSmallChoicePill(cx, "sidebar-btn-letter", func() string { return locales.LetterBtn(cx) }, rt == routeLetter, func() {
-									if a.route.GetUntracked() == routeLetter {
+									if a.topRouteUntracked() == routeLetter {
 										a.dismissLetter()
 									} else {
-										a.route.Set(routeLetter)
+										a.openLetterPage()
 									}
 								}),
 								a.renderSmallChoicePill(cx, "sidebar-btn-settings", func() string { return locales.SettingsBtn(cx) }, rt == routeSettings, func() {
-									if a.route.GetUntracked() == routeSettings {
-										a.route.Set(routeHome)
+									if a.topRouteUntracked() == routeSettings {
+										a.popRoute()
 									} else {
 										a.openSettingsPage()
 									}
@@ -276,7 +301,7 @@ func (a *boseApp) renderDesktopDualColumn(cx *core.Scope, m layoutMetrics) core.
 			},
 			// Right Main Pane: switches cleanly between Direct Control Stream, Settings, and Letter while keeping Sidebar anchored!
 			core.Dynamic(func(cx *core.Scope) core.Node {
-				rt := a.route.Get()
+				rt := a.topRoute()
 				if rt == routeSettings {
 					return core.View{
 						Style:    core.Style{FlexGrow: 1, Height: core.Pct(100)},
@@ -286,7 +311,7 @@ func (a *boseApp) renderDesktopDualColumn(cx *core.Scope, m layoutMetrics) core.
 				if rt == routeLetter {
 					return core.View{
 						Style:    core.Style{FlexGrow: 1, Height: core.Pct(100), AlignItems: core.AlignCenter},
-						Children: []core.Node{a.renderLetterScreen(cx, m)},
+						Children: []core.Node{a.renderLetterScreen(cx, m, true)},
 					}
 				}
 				return core.Scroll{
@@ -298,10 +323,15 @@ func (a *boseApp) renderDesktopDualColumn(cx *core.Scope, m layoutMetrics) core.
 								return a.renderWaitingEmptyBody(cx, m)
 							}
 							return core.View{
-								Style: core.Style{Direction: core.Column, Padding: core.Symmetric(12, 6), Gap: 2, Width: core.Pct(100)},
+								Style: core.Style{Width: core.Pct(100), AlignItems: core.AlignCenter},
 								Children: []core.Node{
-									a.renderDirectControlStream(cx, m, false),
-									a.renderDesktopQuickBar(cx, m, st),
+									core.View{
+										Style: core.Style{Direction: core.Column, Padding: core.Symmetric(12, 6), Gap: 2, Width: core.Pct(100), MaxWidth: core.Pt(dualRightPaneMaxWidth)},
+										Children: []core.Node{
+											a.renderDirectControlStream(cx, m, false),
+											a.renderDesktopQuickBar(cx, m, st),
+										},
+									},
 								},
 							}
 						}),
@@ -322,7 +352,7 @@ func (a *boseApp) renderDesktopQuickBar(cx *core.Scope, m layoutMetrics, st bmap
 	}
 	if st.HasMultipoint {
 		on := st.MultipointEnabled
-		chips = append(chips, a.renderSmallChoicePill(cx, "desk-quick-multipoint", func() string { return locales.SourcesMultipointOn(cx) }, on, func() {
+		chips = append(chips, a.renderSmallChoicePill(cx, "desk-quick-multipoint", func() string { return locales.PrefMultipoint(cx) }, on, func() {
 			a.setMultipointAction(!on)
 		}))
 	}
@@ -339,10 +369,12 @@ func (a *boseApp) renderDesktopQuickBar(cx *core.Scope, m layoutMetrics, st bmap
 			a.chirpSheetOpen.Set(true)
 		}
 	}))
-	residentOn := a.launchAtLogin.Get()
-	chips = append(chips, a.renderSmallChoicePill(cx, "desk-quick-resident", func() string { return locales.MacTrayResident(cx) }, residentOn, func() {
-		a.toggleLaunchAtLogin()
-	}))
+	if isDesktopEnv(cx) {
+		residentOn := a.launchAtLogin.Get()
+		chips = append(chips, a.renderSmallChoicePill(cx, "desk-quick-resident", func() string { return locales.MacTrayResident(cx) }, residentOn, func() {
+			a.toggleLaunchAtLogin()
+		}))
+	}
 
 	allItems := make([]core.Node, 0, len(chips)+1)
 	allItems = append(allItems, core.Text{

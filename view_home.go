@@ -92,27 +92,36 @@ func (a *boseApp) renderPeerTopBar(cx *core.Scope, m layoutMetrics) core.Node {
 						peers := a.peers.Get()
 						st := a.device.Get()
 						activeID := a.activePeerID.Get()
+						connectingID := a.btConnectingID.Get()
+						scanning := a.btScanning.Get()
 						p := paletteOf(cx)
 
 						if len(peers) == 0 {
-							lbl := locales.PureLocalShort(cx)
+							lbl := locales.DisconnectedShort(cx)
 							if st.Ready && st.Name != "" {
 								lbl = st.Name
+							} else if scanning {
+								lbl = locales.SearchingHeadphones(cx)
 							}
-							return a.renderSinglePeerPill(cx, "peer-pill-default", lbl, st.Ready, st.Reconnecting, nil)
+							return a.renderSinglePeerPill(cx, "peer-pill-default", lbl, st.Ready, st.Reconnecting || scanning, func() {
+								a.rescanAction()
+							})
 						}
 						pills := make([]core.Node, 0, len(peers))
 						for _, peer := range peers {
 							pr := peer
 							isSel := pr.ID == activeID && (st.Ready || st.Reconnecting)
+							isConnecting := !st.Ready && pr.ID == connectingID
 							label := pr.Name
-							if !isSel && pr.Sleeping && !st.Ready && len(peers) > 0 && pr.ID == peers[0].ID {
+							if isConnecting {
+								label = locales.ConnectingSuffix(cx, pr.Name)
+							} else if !isSel && pr.Sleeping && !st.Ready && len(peers) > 0 && pr.ID == peers[0].ID {
 								label = locales.WaitingWakeSuffix(cx, pr.Name)
 							} else if pr.ID == activeID && st.Reconnecting {
 								label = locales.ReconnectingSuffix(cx, pr.Name)
 							}
 							_ = p
-							pills = append(pills, a.renderSinglePeerPill(cx, "peer-pill-"+pr.ID, label, isSel, pr.ID == activeID && st.Reconnecting, func() {
+							pills = append(pills, a.renderSinglePeerPill(cx, "peer-pill-"+pr.ID, label, isSel, isConnecting || (pr.ID == activeID && st.Reconnecting), func() {
 								a.selectPeer(pr)
 							}))
 						}
@@ -131,7 +140,7 @@ func (a *boseApp) renderPeerTopBar(cx *core.Scope, m layoutMetrics) core.Node {
 				Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter, Gap: 6, FlexShrink: core.NoShrink},
 				Children: []core.Node{
 					roundAction("btn-open-letter", "nav-letter", func() string { return locales.LetterBtn(cx) }, func() {
-						a.route.Set(routeLetter)
+						a.openLetterPage()
 					}),
 					roundAction("btn-open-settings", "nav-settings", func() string { return locales.SettingsBtn(cx) }, func() {
 						a.openSettingsPage()
@@ -774,11 +783,6 @@ func (a *boseApp) renderDirectAutoTransRow(cx *core.Scope, m layoutMetrics, st b
 }
 
 func (a *boseApp) renderDirectSourcesBlock(cx *core.Scope, m layoutMetrics, st bmap.DeviceState) core.Node {
-	mpSub := locales.SourcesMultipointOn(cx)
-	if st.HasMultipoint && !st.MultipointEnabled {
-		mpSub = locales.SourcesSingleOnly(cx)
-	}
-
 	var srcPills []core.Node
 	for i, src := range st.Sources {
 		s := src
@@ -800,7 +804,7 @@ func (a *boseApp) renderDirectSourcesBlock(cx *core.Scope, m layoutMetrics, st b
 			core.View{
 				Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter, JustifyContent: core.JustifySpaceBetween, Width: core.Pct(100)},
 				Children: []core.Node{
-					a.renderSectionLead(cx, "ctrl-multipoint", func() string { return locales.SourcesTitle(cx) }, mpSub),
+					a.renderSectionLead(cx, "ctrl-multipoint", func() string { return locales.SourcesTitle(cx) }, ""),
 					base.Button{
 						TestID:    "btn-pair-new-source",
 						LabelFunc: func() string { return locales.NewPairingBtn(cx) },
@@ -1330,25 +1334,15 @@ func (a *boseApp) renderModeEditorSheet(cx *core.Scope, m layoutMetrics) core.No
 				return core.View{
 					Style: core.Style{Direction: core.Column, Gap: 14, Padding: core.Symmetric(12, 18)},
 					Children: []core.Node{
-						core.View{
-							Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter, JustifyContent: core.JustifySpaceBetween},
-							Children: []core.Node{
-								core.Text{
-									ContentFunc: func() string {
-										if isNew {
-											return locales.SheetModeNewTitle(cx)
-										}
-										return locales.SheetModeEditTitle(cx, draft.Name)
-									},
-									Style:     core.Style{FontSize: 17, FontWeight: core.FontWeightBold},
-									StyleFunc: func() core.Style { return core.Style{Color: paletteOf(cx).Ink} },
-								},
-								core.Text{
-									ContentFunc: func() string { return locales.SheetModeSlotTag(cx, strconv.Itoa(int(draft.Index))) },
-									Style:       core.Style{FontSize: 11.5},
-									StyleFunc:   func() core.Style { return core.Style{Color: paletteOf(cx).Secondary} },
-								},
+						core.Text{
+							ContentFunc: func() string {
+								if isNew {
+									return locales.SheetModeNewTitle(cx)
+								}
+								return locales.SheetModeEditTitle(cx)
 							},
+							Style:     core.Style{FontSize: 17, FontWeight: core.FontWeightBold},
+							StyleFunc: func() core.Style { return core.Style{Color: paletteOf(cx).Ink} },
 						},
 						core.View{
 							Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter, Gap: 8, Width: core.Pct(100)},
@@ -1364,13 +1358,6 @@ func (a *boseApp) renderModeEditorSheet(cx *core.Scope, m layoutMetrics) core.No
 										a.modeDraft.Set(d)
 									},
 									Style: core.Style{FlexGrow: 1},
-								},
-								core.Text{
-									ContentFunc: func() string {
-										return fmt.Sprintf("%d/32B", len(a.modeDraft.Get().Name))
-									},
-									Style:     core.Style{FontSize: 11, FontVariant: core.FontTabularNums},
-									StyleFunc: func() core.Style { return core.Style{Color: paletteOf(cx).Secondary} },
 								},
 							},
 						},

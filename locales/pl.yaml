@@ -1,29 +1,25 @@
-appName: Bose Connector
+appName: Connector
 letterBtn: List
+letterOpenBtn: Czytaj
 settingsBtn: Ustawienia
 backBtn: Wróć
-pureLocalTag: "Lokalnie · {fw}"
-pureLocalShort: Tylko lokalnie
+searchingHeadphones: Szukanie słuchawek
+disconnectedShort: Niepołączone
+sleepingShort: Uśpione
 waitingWakeSuffix: "{name} · Uśpione"
+connectingSuffix: "{name} · Łączenie"
 reconnectingSuffix: "{name} · Łączenie"
+connectingHeadphones: "Łączenie z {name}"
 
-letterTitle: List do słuchaczy
-letterIntro: To niezależne, w pełni lokalne narzędzie do obsługi słuchawek, a nie oficjalna aplikacja producenta. Nie wymaga konta, nie wysyła danych do chmury i nigdy nie wymusza aktualizacji oprogramowania układowego.
-letterStep1Title: Sparuj raz w systemowym Bluetooth
-letterStep1Desc: Połącz słuchawki w ustawieniach Bluetooth telefonu lub komputera, a następnie otwórz aplikację.
-letterStep2Title: Wszystkie codzienne suwaki na pierwszym ekranie
-letterStep2Desc: Tryby, 10 stopni redukcji hałasu, dźwięk przestrzenny, przełączanie źródeł multipoint oraz korektor w jednym miejscu.
-letterStep3Title: Działanie offline, oryginalny firmware bezpieczny
-letterStep3Desc: Zero logowania i zero połączeń sieciowych, dzięki czemu Twoje ulubione brzmienie i wersja firmware zostają nietknięte.
-letterFreeTitle: Pełna funkcjonalność za darmo, bez subskrypcji
-letterFreeDesc: Jednorazowy zakup na iOS i macOS to dobrowolny napiwek i nie blokuje żadnej funkcji słuchawek.
-letterSign: Niezależne rzemiosło · Lokalny Bluetooth
-letterStartBtn: Załóż słuchawki i zacznij
+letterTitle: Kilka słów na start
+letterBody1: Oficjalna aplikacja otwiera się wolno i ciągle prosi o konto albo aktualizację. Na co dzień chcę po prostu zmienić redukcję hałasu, przełączyć dźwięk na laptopa lub podbić bas, więc napisałem to małe narzędzie.
+letterBody2: Najpierw połącz słuchawki w ustawieniach Bluetooth telefonu lub komputera, a potem otwórz aplikację. Wszystkie codzienne suwaki są od razu na pierwszym ekranie.
+letterBody3: To nie jest oficjalna aplikacja Bose. Działa bez internetu i bez konta, a wszystkie funkcje są darmowe.
+letterStartBtn: Zacznij
 
-emptyTitle: Załóż słuchawki
-emptyBody: Włącz sparowane słuchawki Bose, a pojawią się automatycznie. Chwilowe zaniki sygnału mają 2,5 sekundy bufora bez utraty stanu.
+emptyTitle: Połącz najpierw słuchawki Bose przez Bluetooth
 openBluetoothBtn: Ustawienia Bluetooth
-scanNowBtn: Skanuj w pobliżu
+scanNowBtn: Skanuj ponownie
 
 batteryHours: "{pct}% · ok. {hours} godz."
 batteryPctOnly: "{pct}%"
@@ -60,16 +56,14 @@ spatialDynamic: Ruch
 autoTransTitle: Auto-kontakt po wyjęciu jednej
 
 sourcesTitle: Źródła dźwięku
-sourcesMultipointOn: Multipoint
-sourcesSingleOnly: Jedno urządzenie
 newPairingBtn: "+ Nowe parowanie"
 
 eqTitle: Korektor
 eqBandsSummary: "3 pasma {summary}"
 eqBands5Summary: "5 pasm {summary}"
-eqCollapseBtn: Zwiń
-eqResetBtn: Zero
-eqPresetFlat: Oryginał
+eqCollapseBtn: Ukryj
+eqResetBtn: Resetuj
+eqPresetFlat: Neutralny
 eqPresetBassUp: Podbicie basu
 eqPresetTrebleUp: Więcej góry
 eqPresetVocal: Wokal
@@ -82,37 +76,36 @@ eqBandTreble: Góra
 
 volumeTitle: Głośność
 
-sheetModeEditTitle: "Edytuj scenę · {name}"
-sheetModeNewTitle: Nowa scena odsłuchu
-sheetModeSlotTag: "Slot {slot}"
-sheetModeLoopLabel: Dodaj do pętli przycisku na słuchawce
-sheetModeDeleteBtn: Usuń scenę
-sheetModeSaveBtn: Zapisz i przełącz
+sheetModeEditTitle: Edytuj scenę
+sheetModeNewTitle: Nowa scena
+sheetModeLoopLabel: Dodaj do przycisku na słuchawce
+sheetModeDeleteBtn: Usuń
+sheetModeSaveBtn: Zapisz
 
-settingsTitle: Sprzęt i preferencje
-groupControls: Sterowanie na obudowie
-prefShortcut: Przytrzymanie prawej muszli
-shortcutAnc: Redukcja
-shortcutSpatial: Imersja
-shortcutBattery: Bateria
-shortcutSource: Źródło
+settingsTitle: Ustawienia
+groupControls: Sterowanie i połączenie
+prefShortcut: Skrót
+shortcutAnc: Redukcja hałasu
+shortcutSpatial: Dźwięk przestrzenny
+shortcutBattery: Poziom baterii
+shortcutSource: Zmień urządzenie
 shortcutVpa: Asystent głosowy
 shortcutSpotify: Spotify Tap
-prefTouch: Panel dotykowy
-prefRememberMode: Przywróć ostatni tryb po włączeniu
-prefMultipoint: Podwójne połączenie Multipoint
+prefTouch: Sterowanie dotykowe
+prefRememberMode: Zapamiętaj mój tryb
+prefMultipoint: Połączenie Multipoint
 
-groupWearCall: Czujnik noszenia i rozmowy
-prefAutoPlay: Pauza po zdjęciu · wznów po założeniu
-prefAutoAnswer: Odbierz połączenie po założeniu
-prefConversation: Auto-przejrzystość podczas rozmowy
+groupWearCall: Noszenie i rozmowy
+prefAutoPlay: Auto-odtwarzanie / pauza
+prefAutoAnswer: Odbieraj po założeniu
+prefConversation: Auto-przejrzystość podczas mowy
 prefSidetone: Własny głos
 sidetoneOff: Wył.
 sidetoneLow: Niski
 sidetoneMed: Średni
 sidetoneHigh: Wysoki
 
-groupVoicePower: Głos, zasilanie i szukanie
+groupVoicePower: Głos i zasilanie
 prefVoice: Komunikaty głosowe
 voiceOff: Wył.
 prefStandby: Auto-wyłączanie
@@ -120,32 +113,31 @@ standbyNever: Nigdy
 standby20m: 20 min
 standby1h: 1 godz.
 standby3h: 3 godz.
-prefChirp: Sygnał szukania słuchawek
-chirpTriggerBtn: Odtwórz sygnał
-chirpStopBtn: Zatrzymaj
+prefChirp: Znajdź słuchawki
+chirpTriggerBtn: Odtwórz dźwięk
+chirpStopBtn: Stop
 
-groupAboutDiag: O programie, wsparcie i diagnostyka
+groupAboutDiag: O aplikacji
+prefLanguage: Język
+prefLangSystem: Systemowy
 prefDeviceName: Nazwa słuchawek
-renameSaveBtn: Zmień
-prefSupportTitle: Wesprzyj niezależnego twórcę (wszystko za darmo)
-prefSupportShortTitle: Wesprzyj twórcę
-prefSupportShortSub: Pełne funkcje bez opłat
-prefSupportThanks: Dziękuję za wsparcie niezależnego projektu
-prefSupportBuyBtn: Jednorazowy napiwek
-prefSupportBuyPrice: "Wsparcie · {price}"
+renameSaveBtn: Zapisz
+prefSupportShortTitle: Wesprzyj rozwój
+prefSupportThanks: Dziękuję za wsparcie
+prefSupportBuyBtn: Napiwek
+prefSupportBuyPrice: "{price}"
 prefSupportRestoreBtn: Przywróć
-prefDiagSummary: "{model} · {transport} · {okCount} odpowiedzi ok"
-prefDiagIdleSummary: Brak aktywnej sesji · dziennik lokalny gotowy
-exportDiagBtn: Eksportuj raport
+prefDiagTitle: Dziennik diagnostyczny
+exportDiagBtn: Eksportuj dziennik
 exportDiagDone: Zapisano
 
-chirpConfirmTitle: Najpierw upewnij się, że słuchawki są zdjęte z uszu
-chirpConfirmBody: Słuchawki wyemitują narastający wysoki sygnał ułatwiający znalezienie ich w plecaku lub kanapie. Nigdy nie włączaj na głowie.
+chirpConfirmTitle: Najpierw zdejmij słuchawki
+chirpConfirmBody: Słuchawki odtworzą głośny sygnał dźwiękowy.
 cancelBtn: Anuluj
-chirpConfirmBtn: Zdjęte z uszu, uruchom sygnał
+chirpConfirmBtn: Odtwórz
 
 macPairedHeader: Sparowane słuchawki
-macOpenWindowBtn: "Okno dwukolumnowe ⌘O"
+macOpenWindowBtn: "Otwórz główne okno ⌘O"
 macQuickPrefs: Szybkie opcje
-macTrayResident: Pasek menu
-macQuitMenu: Zakończ Bose Connector
+macTrayResident: Pokaż na pasku menu
+macQuitMenu: Zakończ Connector

@@ -22,7 +22,12 @@ type monoPalette struct {
 	Hairline   core.Color
 }
 
-const unifiedAppFontFamily = "Quiet Sketch"
+const (
+	unifiedAppFontFamily    = "Quiet Sketch"
+	dualWorkbenchBreakpoint = core.Points(700)
+	singleColumnMaxWidth    = core.Points(560)
+	dualRightPaneMaxWidth   = core.Points(760)
+)
 
 func paletteOf(cx *core.Scope) monoPalette {
 	if cx.Dark() {
@@ -70,6 +75,12 @@ func isDesktopEnv(cx *core.Scope) bool {
 
 func isMobileEnv(cx *core.Scope) bool {
 	return mobile.IsAvailable(cx) || !isDesktopEnv(cx)
+}
+
+// isWideDualWorkbench unifies wide viewports (>= 700pt) across macOS windows (840x624),
+// iPhone Duo unfolded inner screen (951x669), iPad full-screen / wide Split View, and Android foldables.
+func isWideDualWorkbench(cx *core.Scope, compactPopover bool) bool {
+	return !compactPopover && cx.Env().Window().Width >= dualWorkbenchBreakpoint
 }
 
 func metricsOf(cx *core.Scope, compactPopover bool) layoutMetrics {
@@ -294,7 +305,7 @@ func renderMonoSlider(cx *core.Scope, cfg monoSliderConfig) core.Node {
 		IndicatorStyle: core.Style{
 			Height:       core.Pt(trackH),
 			CornerRadius: 999,
-			Margin:       core.Edges{Top: (knobSz+4-trackH)/2, Left: knobSz / 2, Right: knobSz / 2},
+			Margin:       core.Edges{Top: (knobSz + 4 - trackH) / 2, Left: knobSz / 2, Right: knobSz / 2},
 		},
 		IndicatorStyleFunc: func() core.Style {
 			return core.Style{Background: paletteOf(cx).Wash}

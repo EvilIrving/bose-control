@@ -31,12 +31,12 @@ jobs:
       - name: Build macOS arm64 bundle
         run: |
           go tool nsgo build -target macos_arm64 -installers=false
-          app="dist/Bose Connector-1.0.0-macos_arm64/Bose Connector.app"
+          app="dist/Connector-1.0.0-macos_arm64/Connector.app"
           test -d "$app"
-          ditto -c -k --keepParent "$app" bose-connector-macos-arm64.zip
+          ditto -c -k --keepParent "$app" connector-macos-arm64.zip
 
       - uses: actions/upload-artifact@v7
         with:
           name: macos-app
-          path: bose-connector-macos-arm64.zip
+          path: connector-macos-arm64.zip
           if-no-files-found: error

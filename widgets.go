@@ -36,8 +36,7 @@ func registerWidgetActionHandler() {
 			return
 		}
 		publishModesWidget(widgetSnapshot{
-			Name:           "Bose Connector",
-			BatteryText:    "Local Direct",
+			Name:           "Connector",
 			ActiveMode:     uint8(idx),
 			QuietTitle:     "Quiet",
 			AwareTitle:     "Aware",
@@ -63,7 +62,7 @@ func (a *boseApp) lastWidgetSnapshot() widgetSnapshot {
 	if name == "" {
 		name = locales.AppName(a.cx)
 	}
-	bat := locales.PureLocalShort(a.cx)
+	bat := ""
 	if st.HasBattery {
 		bat = fmt.Sprintf("%d%%", st.MainBattery)
 	}
@@ -110,31 +109,40 @@ func publishModesWidget(snap widgetSnapshot) {
 	}
 	metaLine := snap.BatteryText
 	if snap.SourcesText != "" {
-		metaLine = snap.BatteryText + " · " + snap.SourcesText
+		if metaLine != "" {
+			metaLine = metaLine + " · " + snap.SourcesText
+		} else {
+			metaLine = snap.SourcesText
+		}
 	}
 
-	smallView := widget.Column{
-		Style: widget.Style{Gap: 6, Padding: core.All(12)},
-		Children: []widget.View{
-			widget.Text{
-				Content: snap.Name,
-				Style:   widget.Style{FontSize: 13, FontWeight: core.FontWeightBold, Color: widget.Primary},
-			},
-			widget.Text{
-				Content: snap.BatteryText,
-				Style:   widget.Style{TextStyle: widget.Caption, Color: widget.Secondary},
-			},
-			widget.Spacer{},
-			widget.Button{
-				Action: fmt.Sprintf("mode:%d", (snap.ActiveMode+1)%3),
-				Children: []widget.View{
-					widget.Text{
-						Content: fmt.Sprintf("● %s · %d", modeLabel, snap.CncLevel),
-						Style:   widget.Style{FontSize: 12, FontWeight: core.FontWeightSemibold, Color: widget.Primary},
-					},
+	smallKids := []widget.View{
+		widget.Text{
+			Content: snap.Name,
+			Style:   widget.Style{FontSize: 13, FontWeight: core.FontWeightBold, Color: widget.Primary},
+		},
+	}
+	if snap.BatteryText != "" {
+		smallKids = append(smallKids, widget.Text{
+			Content: snap.BatteryText,
+			Style:   widget.Style{TextStyle: widget.Caption, Color: widget.Secondary},
+		})
+	}
+	smallKids = append(smallKids,
+		widget.Spacer{},
+		widget.Button{
+			Action: fmt.Sprintf("mode:%d", (snap.ActiveMode+1)%3),
+			Children: []widget.View{
+				widget.Text{
+					Content: fmt.Sprintf("● %s · %d", modeLabel, snap.CncLevel),
+					Style:   widget.Style{FontSize: 12, FontWeight: core.FontWeightSemibold, Color: widget.Primary},
 				},
 			},
 		},
+	)
+	smallView := widget.Column{
+		Style:    widget.Style{Gap: 6, Padding: core.All(12)},
+		Children: smallKids,
 	}
 
 	modeBtn := func(idx uint8, title string) widget.View {
@@ -155,27 +163,32 @@ func publishModesWidget(snap widgetSnapshot) {
 		}
 	}
 
-	medView := widget.Column{
-		Style: widget.Style{Gap: 8, Padding: core.All(14)},
-		Children: []widget.View{
-			widget.Text{
-				Content: snap.Name,
-				Style:   widget.Style{FontSize: 15, FontWeight: core.FontWeightBold, Color: widget.Primary},
-			},
-			widget.Text{
-				Content: metaLine,
-				Style:   widget.Style{TextStyle: widget.Caption, Color: widget.Secondary},
-			},
-			widget.Spacer{},
-			widget.Row{
-				Style: widget.Style{Gap: 10},
-				Children: []widget.View{
-					modeBtn(0, qTitle),
-					modeBtn(1, aTitle),
-					modeBtn(2, iTitle),
-				},
+	medKids := []widget.View{
+		widget.Text{
+			Content: snap.Name,
+			Style:   widget.Style{FontSize: 15, FontWeight: core.FontWeightBold, Color: widget.Primary},
+		},
+	}
+	if metaLine != "" {
+		medKids = append(medKids, widget.Text{
+			Content: metaLine,
+			Style:   widget.Style{TextStyle: widget.Caption, Color: widget.Secondary},
+		})
+	}
+	medKids = append(medKids,
+		widget.Spacer{},
+		widget.Row{
+			Style: widget.Style{Gap: 10},
+			Children: []widget.View{
+				modeBtn(0, qTitle),
+				modeBtn(1, aTitle),
+				modeBtn(2, iTitle),
 			},
 		},
+	)
+	medView := widget.Column{
+		Style:    widget.Style{Gap: 8, Padding: core.All(14)},
+		Children: medKids,
 	}
 
 	_ = widget.Update(widgetKindModes, widget.Entry{
@@ -199,6 +212,22 @@ func modeDisplayLabel(cx *core.Scope, m bmap.ModeSlot) string {
 		return modeImmersionWord(cx)
 	case "cinema", "影院":
 		return modeCinemaWord(cx)
+	case "focus", "专注":
+		return locales.ModeFocus(cx)
+	case "commute", "通勤":
+		return locales.ModeCommute(cx)
+	case "flight", "飞行":
+		return locales.ModeFlight(cx)
+	case "work", "办公":
+		return locales.ModeWork(cx)
+	case "run", "跑步":
+		return locales.ModeRun(cx)
+	case "outdoor", "户外":
+		return locales.ModeOutdoor(cx)
+	case "music", "音乐":
+		return locales.ModeMusic(cx)
+	case "rest", "休息":
+		return locales.ModeRest(cx)
 	default:
 		return raw
 	}

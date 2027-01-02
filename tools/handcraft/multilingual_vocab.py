@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Authoritative multilingual character sets & localized UI/Letter/Widget preview strings
-across 20+ global languages for Bose Connector 1.0.
+across 20+ global languages for Connector for Bose 1.0.
 """
 
 from __future__ import annotations

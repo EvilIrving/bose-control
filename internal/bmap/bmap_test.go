@@ -172,3 +172,72 @@ func TestSimulatedSessionBootstrapAndDirectControls(t *testing.T) {
 		t.Fatalf("expected rich probe + JSONL diagnostics dump, got %d bytes", len(report))
 	}
 }
+
+type flakyBLETestWire struct {
+	sim          *SimulatedHeadset
+	mu           sync.Mutex
+	droppedFirst bool
+	chunkCount   int
+	maxChunkLen  int
+}
+
+func (w *flakyBLETestWire) Kind() string         { return "BLE" }
+func (w *flakyBLETestWire) UseBLESegments() bool { return true }
+func (w *flakyBLETestWire) MaxWritePayload() int { return 180 }
+func (w *flakyBLETestWire) Close() error         { return w.sim.Close() }
+func (w *flakyBLETestWire) SendRaw(chunk []byte) error {
+	w.mu.Lock()
+	w.chunkCount++
+	if len(chunk) > w.maxChunkLen {
+		w.maxChunkLen = len(chunk)
+	}
+	if !w.droppedFirst {
+		w.droppedFirst = true
+		w.mu.Unlock()
+		return nil
+	}
+	w.mu.Unlock()
+	return w.sim.SendRaw(chunk)
+}
+
+func TestBLESessionWakeupRetryAndDynamicMTU(t *testing.T) {
+	sim := NewSimulatedHeadset(SimPresetUltra2)
+	wire := &flakyBLETestWire{sim: sim}
+	sess := NewSession(wire, "Bose Headphones", NewProbeReport(), NewDiagLogger(t.TempDir()), nil)
+	sim.Attach(sess.OnRawChunk)
+	defer sess.Close()
+
+	ctx := context.Background()
+	if err := sess.Bootstrap(ctx); err != nil {
+		t.Fatalf("BLE Bootstrap with first-packet drop failed: %v", err)
+	}
+	st := sess.Snapshot()
+	if !st.Ready || st.ProductID != 0x4082 {
+		t.Fatalf("expected Ready Ultra2 after BLE retry, got %+v", st)
+	}
+
+	wb := true
+	sp := uint8(1)
+	anc := true
+	err := sess.SaveCustomMode(ctx, ModeSlot{
+		Index:       4,
+		PromptID:    7,
+		Editable:    true,
+		Configured:  true,
+		Favorite:    true,
+		Name:        "Commute",
+		CncLevel:    8,
+		SpatialMode: &sp,
+		WindBlock:   &wb,
+		AncToggle:   &anc,
+	}, true)
+	if err != nil {
+		t.Fatalf("SaveCustomMode over dynamic-MTU BLE failed: %v", err)
+	}
+	wire.mu.Lock()
+	maxLen := wire.maxChunkLen
+	wire.mu.Unlock()
+	if maxLen < 40 {
+		t.Fatalf("expected dynamic 180B MTU to send 44B ModeConfig in single >=40B chunk, got maxChunkLen=%d", maxLen)
+	}
+}

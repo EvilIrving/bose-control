@@ -59,20 +59,18 @@ func For(cx *core.Scope) Messages {
 // its method, for code that calls the messages by name, such as a
 // binding that declares them to another language.
 var Parameters = map[string][]string{
-	"PureLocalTag":        {"fw"},
-	"WaitingWakeSuffix":   {"name"},
-	"ReconnectingSuffix":  {"name"},
-	"BatteryHours":        {"pct", "hours"},
-	"BatteryPctOnly":      {"pct"},
-	"EarbudLeft":          {"pct"},
-	"EarbudRight":         {"pct"},
-	"EarbudCase":          {"pct"},
-	"EqBandsSummary":      {"summary"},
-	"EqBands5Summary":     {"summary"},
-	"SheetModeEditTitle":  {"name"},
-	"SheetModeSlotTag":    {"slot"},
-	"PrefSupportBuyPrice": {"price"},
-	"PrefDiagSummary":     {"model", "transport", "okCount"},
+	"WaitingWakeSuffix":    {"name"},
+	"ConnectingSuffix":     {"name"},
+	"ReconnectingSuffix":   {"name"},
+	"ConnectingHeadphones": {"name"},
+	"BatteryHours":         {"pct", "hours"},
+	"BatteryPctOnly":       {"pct"},
+	"EarbudLeft":           {"pct"},
+	"EarbudRight":          {"pct"},
+	"EarbudCase":           {"pct"},
+	"EqBandsSummary":       {"summary"},
+	"EqBands5Summary":      {"summary"},
+	"PrefSupportBuyPrice":  {"price"},
 }
 
 // Translation is a language's messages another package supplies:
@@ -80,21 +78,19 @@ var Parameters = map[string][]string{
 // of the others; a key or a field left out leaves the message to the
 // catalog.
 type Translation struct {
-	Texts               map[string]string
-	PureLocalTag        func(fw string) string
-	WaitingWakeSuffix   func(name string) string
-	ReconnectingSuffix  func(name string) string
-	BatteryHours        func(pct string, hours string) string
-	BatteryPctOnly      func(pct string) string
-	EarbudLeft          func(pct string) string
-	EarbudRight         func(pct string) string
-	EarbudCase          func(pct string) string
-	EqBandsSummary      func(summary string) string
-	EqBands5Summary     func(summary string) string
-	SheetModeEditTitle  func(name string) string
-	SheetModeSlotTag    func(slot string) string
-	PrefSupportBuyPrice func(price string) string
-	PrefDiagSummary     func(model string, transport string, okCount string) string
+	Texts                map[string]string
+	WaitingWakeSuffix    func(name string) string
+	ConnectingSuffix     func(name string) string
+	ReconnectingSuffix   func(name string) string
+	ConnectingHeadphones func(name string) string
+	BatteryHours         func(pct string, hours string) string
+	BatteryPctOnly       func(pct string) string
+	EarbudLeft           func(pct string) string
+	EarbudRight          func(pct string) string
+	EarbudCase           func(pct string) string
+	EqBandsSummary       func(summary string) string
+	EqBands5Summary      func(summary string) string
+	PrefSupportBuyPrice  func(price string) string
 }
 
 var supplyMu sync.Mutex
@@ -105,23 +101,18 @@ var supplied atomic.Pointer[map[string]Translation]
 const (
 	textAppName = iota
 	textLetterBtn
+	textLetterOpenBtn
 	textSettingsBtn
 	textBackBtn
-	textPureLocalShort
+	textSearchingHeadphones
+	textDisconnectedShort
+	textSleepingShort
 	textLetterTitle
-	textLetterIntro
-	textLetterStep1Title
-	textLetterStep1Desc
-	textLetterStep2Title
-	textLetterStep2Desc
-	textLetterStep3Title
-	textLetterStep3Desc
-	textLetterFreeTitle
-	textLetterFreeDesc
-	textLetterSign
+	textLetterBody1
+	textLetterBody2
+	textLetterBody3
 	textLetterStartBtn
 	textEmptyTitle
-	textEmptyBody
 	textOpenBluetoothBtn
 	textScanNowBtn
 	textModeQuiet
@@ -149,8 +140,6 @@ const (
 	textSpatialDynamic
 	textAutoTransTitle
 	textSourcesTitle
-	textSourcesMultipointOn
-	textSourcesSingleOnly
 	textNewPairingBtn
 	textEqTitle
 	textEqCollapseBtn
@@ -166,6 +155,7 @@ const (
 	textEqBandHighMid
 	textEqBandTreble
 	textVolumeTitle
+	textSheetModeEditTitle
 	textSheetModeNewTitle
 	textSheetModeLoopLabel
 	textSheetModeDeleteBtn
@@ -203,15 +193,15 @@ const (
 	textChirpTriggerBtn
 	textChirpStopBtn
 	textGroupAboutDiag
+	textPrefLanguage
+	textPrefLangSystem
 	textPrefDeviceName
 	textRenameSaveBtn
-	textPrefSupportTitle
 	textPrefSupportShortTitle
-	textPrefSupportShortSub
 	textPrefSupportThanks
 	textPrefSupportBuyBtn
 	textPrefSupportRestoreBtn
-	textPrefDiagIdleSummary
+	textPrefDiagTitle
 	textExportDiagBtn
 	textExportDiagDone
 	textChirpConfirmTitle
@@ -231,23 +221,18 @@ const (
 var keyOfText = [numTexts]string{
 	"appName",
 	"letterBtn",
+	"letterOpenBtn",
 	"settingsBtn",
 	"backBtn",
-	"pureLocalShort",
+	"searchingHeadphones",
+	"disconnectedShort",
+	"sleepingShort",
 	"letterTitle",
-	"letterIntro",
-	"letterStep1Title",
-	"letterStep1Desc",
-	"letterStep2Title",
-	"letterStep2Desc",
-	"letterStep3Title",
-	"letterStep3Desc",
-	"letterFreeTitle",
-	"letterFreeDesc",
-	"letterSign",
+	"letterBody1",
+	"letterBody2",
+	"letterBody3",
 	"letterStartBtn",
 	"emptyTitle",
-	"emptyBody",
 	"openBluetoothBtn",
 	"scanNowBtn",
 	"modeQuiet",
@@ -275,8 +260,6 @@ var keyOfText = [numTexts]string{
 	"spatialDynamic",
 	"autoTransTitle",
 	"sourcesTitle",
-	"sourcesMultipointOn",
-	"sourcesSingleOnly",
 	"newPairingBtn",
 	"eqTitle",
 	"eqCollapseBtn",
@@ -292,6 +275,7 @@ var keyOfText = [numTexts]string{
 	"eqBandHighMid",
 	"eqBandTreble",
 	"volumeTitle",
+	"sheetModeEditTitle",
 	"sheetModeNewTitle",
 	"sheetModeLoopLabel",
 	"sheetModeDeleteBtn",
@@ -329,15 +313,15 @@ var keyOfText = [numTexts]string{
 	"chirpTriggerBtn",
 	"chirpStopBtn",
 	"groupAboutDiag",
+	"prefLanguage",
+	"prefLangSystem",
 	"prefDeviceName",
 	"renameSaveBtn",
-	"prefSupportTitle",
 	"prefSupportShortTitle",
-	"prefSupportShortSub",
 	"prefSupportThanks",
 	"prefSupportBuyBtn",
 	"prefSupportRestoreBtn",
-	"prefDiagIdleSummary",
+	"prefDiagTitle",
 	"exportDiagBtn",
 	"exportDiagDone",
 	"chirpConfirmTitle",
@@ -352,133 +336,133 @@ var keyOfText = [numTexts]string{
 }
 
 // textsEn are the messages without arguments in en.
-var textsEn = i18n.NewTexts("Bose ConnectorLetterPreferencesBackPure LocalA Note Before You Put Them OnThis is an independently built local headphone controller, not the manufacturer's official client. It never asks for an account, sends zero telemetry to the cloud, and never pushes or forces firmware updates onto your headphones.Pair once in System BluetoothConnect your headphones in phone or computer Bluetooth first, then open the app to control them immediately.Every daily control stays on the first screenSwitch modes, scrub 10-step noise cancellation, toggle spatial audio, hand off multipoint sources, and tune EQ inline.Offline by design, original firmware preservedZero login and zero network requests so your preferred acoustic firmware stays untouched.All features unlocked, no subscription wallUniversal Purchase on iOS and macOS is an optional patronage tip and never gates any headphone capability.Independent Craft · Local Bluetooth DirectPut On Headphones & StartPut On Your HeadphonesPower on your paired Bose headphones and they will appear automatically. Transient link drops hold a 2.5-second grace window without losing state.Open System BluetoothScan Nearby BoseQuietAwareImmersionCinemaFocusCommuteFlightWorkRunOutdoorMusicRestNoise ControlWind BlockAuto NCOffLowWindHighImmersive AudioOffStillMotionSingle-Bud Auto TransparencyAudio SourcesMultipointSingle Device+ Pair NewEqualizerCollapseZeroOriginalBass BoostTreble BoostVocalBass ReducerBassLow-MidMidHigh-MidTrebleVolumeNew Listening SceneInclude in earcup physical button cycleDelete SceneApply & Switch SceneHardware & PreferencesEarcup ControlsRight Earcup HoldNoise ControlImmersionBatterySwitch SourceVoice AssistantSpotify TapTouch SurfaceRestore Last Mode on BootMultipoint Dual ConnectionWear Detection & CallsPause When Removed · Resume on WearAnswer Call on WearAuto Transparency on SpeechSelf VoiceOffLowMedHighVoice, Power & FindVoice PromptsOffAuto-Off TimerNever20m1h3hFind Headphones ChirpPlay ChirpStop ChirpAbout, Patronage & DiagnosticsHeadphone NameUpdateSupport Independent Craft (All Features Free)Support Indie CraftAll controls freeThank you for supporting independent craftLifetime TipRestoreNo active session · local logs readyExport ReportSavedConfirm headphones are off your ears firstThe headphones will emit an escalating high-pitched locator tone so you can find them in a bag or couch. Never play while worn.CancelNot Worn, Start ChirpPaired HeadphonesDual-Pane Window ⌘OQuick PrefsMenu Bar IconQuit Bose Connector",
+var textsEn = i18n.NewTexts("ConnectorNoteReadSettingsBackSearching for headphonesNot connectedAsleepA Note to YouThe official app takes too long to open and keeps asking for an account or a firmware update. Most days I just want to change noise cancellation, switch to my laptop, or tweak the bass, so I built this small tool.Connect your headphones in your phone or computer's Bluetooth settings first, then open this app. Every everyday control sits right on the first screen.This is not an official Bose app. It works offline without an account, and every feature is free.StartConnect your Bose headphones in BluetoothBluetooth SettingsRescanQuietAwareImmersionCinemaFocusCommuteFlightWorkRunOutdoorMusicRestNoise ControlWind BlockAuto NCOffLowWindHighImmersive AudioOffStillMotionSingle-Bud Auto TransparencyAudio Sources+ Pair NewEqualizerHideResetFlatBass BoostTreble BoostVocalBass ReducerBassLow-MidMidHigh-MidTrebleVolumeEdit SceneNew SceneInclude in earcup button cycleDeleteSaveSettingsControls & ConnectionShortcutNoise ControlImmersive AudioBattery LevelSwitch DeviceVoice AssistantSpotify TapTouch ControlRemember My ModeMultipoint ConnectionWear & CallsAuto Play / PauseAuto Answer CallsAuto Transparency on SpeechSelf VoiceOffLowMedHighVoice & PowerVoice PromptsOffAuto-OffNever20 min1 hr3 hrFind HeadphonesPlay SoundStopAboutLanguageSystemHeadphone NameSaveSupport DevelopmentThank you for your supportTipRestoreDiagnostic LogsExport LogsExportedTake Off Headphones FirstA loud locator tone will play from the headphones.CancelPlayPaired HeadphonesOpen Main Window ⌘OQuick SettingsShow in Menu BarQuit Connector",
 	[]uint16{
-		14, 6, 11, 4, 10, 29, 229, 29, 108, 45, 118, 46, 89, 43, 106, 43,
-		25, 22, 146, 21, 16, 5, 5, 9, 6, 5, 7, 6, 4, 3, 7, 5,
-		4, 13, 10, 7, 3, 3, 4, 4, 15, 3, 5, 6, 28, 13, 10, 13,
-		10, 9, 8, 4, 8, 10, 12, 5, 12, 4, 7, 3, 8, 6, 6, 19,
-		39, 12, 20, 22, 15, 17, 13, 9, 7, 13, 15, 11, 13, 25, 26, 22,
-		36, 19, 27, 10, 3, 3, 3, 4, 19, 13, 3, 14, 5, 3, 2, 2,
-		21, 10, 10, 30, 14, 6, 45, 19, 17, 42, 12, 7, 37, 13, 5, 42,
-		127, 6, 21, 17, 21, 11, 13, 19,
+		9, 4, 4, 8, 4, 24, 13, 6, 13, 213, 152, 97, 5, 41, 18, 6,
+		5, 5, 9, 6, 5, 7, 6, 4, 3, 7, 5, 4, 13, 10, 7, 3,
+		3, 4, 4, 15, 3, 5, 6, 28, 13, 10, 9, 4, 5, 4, 10, 12,
+		5, 12, 4, 7, 3, 8, 6, 6, 10, 9, 30, 6, 4, 8, 21, 8,
+		13, 15, 13, 13, 15, 11, 13, 16, 21, 12, 17, 17, 27, 10, 3, 3,
+		3, 4, 13, 13, 3, 8, 5, 6, 4, 4, 15, 10, 4, 5, 8, 6,
+		14, 4, 19, 26, 3, 7, 15, 11, 8, 25, 50, 6, 4, 17, 21, 14,
+		16, 14,
 	})
 
 // textsDe are the messages without arguments in de.
-var textsDe = i18n.NewTexts("Bose ConnectorBriefEinstellungenZurückRein lokalEin Brief an unsere HörerDies ist ein unabhängig entwickeltes lokales Werkzeug für deine Kopfhörer und keine offizielle Hersteller-App. Kein Konto, keine Cloud-Daten und keinerlei erzwungene Firmware-Updates im Hintergrund.Einmal im System-Bluetooth koppelnVerbinde deine Kopfhörer zuerst in den Bluetooth-Einstellungen, danach erkennt die App sie sofort.Alle täglichen Regler auf dem StartbildschirmModi, 10-stufiges ANC, Raumklang, Multipoint-Quellen und Equalizer direkt ohne Untermenüs steuern.Offline aus Prinzip, originale Firmware bleibtNull Login und null Netzwerkzugriff, damit deine bevorzugte Akustik-Firmware unangetastet bleibt.Alle Funktionen frei, kein Abo-ZwangDer Einmalkauf für iOS und macOS ist ein freiwilliges Trinkgeld und sperrt keinerlei Funktionen.Unabhängige Arbeit · Lokales BluetoothKopfhörer aufsetzen & startenKopfhörer aufsetzenSchalte deine gekoppelten Bose-Kopfhörer ein, um direkt loszulegen. Kurze Funkpausen halten 2,5 Sekunden den Zustand.Bluetooth-EinstellungenIn der Nähe suchenLeiseTransparenzImmersionKinoFokusPendelnFlugBüroLaufenDraußenMusikRuheGeräuschkontrolleWindfilterAuto-ANCAusNiedrigWindHochImmersives AudioAusStatischBewegungEin-Ohr Auto-TransparenzAudioquellenMultipointEinzelgerät+ Neu koppelnEqualizerEinklappenNullOriginalMehr BassMehr HöhenStimmeWeniger BassBassTiefmittenMittenHochmittenHöhenLautstärkeNeue HörszeneIn physische Tastenschleife aufnehmenLöschenSpeichern & wechselnHardware & EinstellungenBedienung am HörerRechte Hörmuschel haltenANCImmersionAkkuansageQuelleSprachassistentSpotify TapTouch-OberflächeLetzten Modus beim Start merkenMultipoint-DoppelverbindungTrageerkennung & AnrufeBeim Abnehmen pausieren · weiter beim TragenAnruf beim Aufsetzen annehmenAuto-Transparenz beim SprechenEigene StimmeAusNiedrigMittelHochSprache, Strom & FindenSprachansagenAusAuto-AbschaltungNie20 Min.1 Std.3 Std.Suchton abspielenSuchtonStoppInfo, Unterstützung & DiagnoseGerätenameÄndernUnabhängige Entwicklung unterstützen (alles frei)Indie-Arbeit stützenAlle Funktionen freiDanke für deine UnterstützungEinmal-TrinkgeldWiederherstellenKeine aktive Sitzung · lokales Protokoll bereitBericht sichernGesichertZuerst prüfen, dass die Hörer abgenommen sindDie Kopfhörer spielen einen ansteigenden Hochton zum Wiederfinden in Taschen oder Sofaritzen. Niemals am Ohr auslösen.AbbrechenNicht am Ohr, Ton startenGekoppelte KopfhörerZweispaltig ⌘OSchnellwahlMenüleisteBose Connector beenden",
+var textsDe = i18n.NewTexts("ConnectorBriefLesenEinstellungenZurückSuche nach KopfhörernNicht verbundenRuhemodusKurz vorabDie offizielle App lädt langsam und fragt ständig nach einem Konto oder Firmware-Updates. Im Alltag will ich nur kurz die Geräuschunterdrückung ändern, zum Laptop wechseln oder den Bass anpassen, also habe ich dieses kleine Werkzeug gebaut.Verbinde deine Kopfhörer zuerst in den Bluetooth-Einstellungen von Telefon oder Computer und öffne dann die App. Alle wichtigen Regler liegen direkt auf der ersten Seite.Dies ist keine offizielle Bose-App. Sie läuft ohne Internet und ohne Konto, und alle Funktionen sind kostenlos.StartenBose-Kopfhörer zuerst per Bluetooth verbindenBluetooth-EinstellungenNeu suchenLeiseTransparenzImmersionKinoFokusPendelnFlugBüroLaufenDraußenMusikRuheGeräuschkontrolleWindfilterAuto-ANCAusNiedrigWindHochImmersives AudioAusStatischBewegungEin-Ohr Auto-TransparenzAudioquellen+ Neu koppelnEqualizerAusblendenResetNeutralMehr BassMehr HöhenStimmeWeniger BassBassTiefmittenMittenHochmittenHöhenLautstärkeSzene bearbeitenNeue SzeneIn Tastenschleife am Hörer aufnehmenLöschenSpeichernEinstellungenSteuerung & VerbindungKurzbefehlGeräuschkontrolleImmersives AudioAkkustandGerät wechselnSprachassistentSpotify TapTouch-SteuerungLetzten Modus merkenMultipoint-VerbindungTragen & AnrufeAuto-Wiedergabe / PauseAnrufe beim Aufsetzen annehmenAuto-Transparenz beim SprechenEigene StimmeAusNiedrigMittelHochSprache & StromSprachansagenAusAuto-AbschaltungNie20 Min.1 Std.3 Std.Kopfhörer findenTon abspielenStoppÜberSpracheSystemKopfhörernameSpeichernEntwicklung unterstützenDanke für deine UnterstützungTrinkgeldWiederherstellenDiagnoseprotokollProtokoll exportierenExportiertKopfhörer zuerst abnehmenÜber die Kopfhörer wird ein lauter Suchton abgespielt.AbbrechenAbspielenGekoppelte KopfhörerHauptfenster öffnen ⌘OSchnellauswahlIn Menüleiste zeigenConnector beenden",
 	[]uint16{
-		14, 5, 13, 7, 10, 26, 201, 34, 99, 46, 99, 46, 97, 36, 97, 40,
-		30, 20, 118, 23, 19, 5, 11, 9, 4, 5, 7, 4, 5, 6, 8, 5,
-		4, 18, 10, 8, 3, 7, 4, 4, 16, 3, 8, 8, 24, 12, 10, 12,
-		13, 9, 10, 4, 8, 9, 11, 6, 12, 4, 10, 6, 10, 6, 11, 14,
-		37, 8, 20, 24, 19, 25, 3, 9, 10, 6, 15, 11, 17, 31, 27, 23,
-		45, 29, 30, 13, 3, 7, 6, 4, 23, 13, 3, 16, 3, 7, 6, 6,
-		17, 7, 5, 31, 11, 7, 51, 21, 20, 31, 16, 16, 48, 15, 9, 47,
-		120, 9, 25, 21, 16, 11, 11, 22,
+		9, 5, 5, 13, 7, 22, 15, 9, 10, 245, 172, 112, 7, 46, 23, 10,
+		5, 11, 9, 4, 5, 7, 4, 5, 6, 8, 5, 4, 18, 10, 8, 3,
+		7, 4, 4, 16, 3, 8, 8, 24, 12, 13, 9, 10, 5, 7, 9, 11,
+		6, 12, 4, 10, 6, 10, 6, 11, 16, 10, 37, 8, 9, 13, 22, 10,
+		18, 16, 9, 15, 15, 11, 15, 20, 21, 15, 23, 30, 30, 13, 3, 7,
+		6, 4, 15, 13, 3, 16, 3, 7, 6, 6, 17, 13, 5, 5, 7, 6,
+		14, 9, 25, 31, 9, 16, 17, 21, 10, 26, 56, 9, 9, 21, 25, 14,
+		21, 17,
 	})
 
 // textsEs are the messages without arguments in es.
-var textsEs = i18n.NewTexts("Bose ConnectorCartaAjustesAtrás100% localCarta para quienes escuchanEsta es una herramienta local e independiente para tus auriculares, no el cliente oficial del fabricante. No pide cuentas, no envía datos a la nube ni fuerza actualizaciones de firmware en segundo plano.Vincula primero en el Bluetooth del sistemaConecta tus auriculares en los ajustes Bluetooth del móvil u ordenador y abre la app para controlarlos al instante.Todo el control diario en la primera pantallaModos, 10 niveles de cancelación, audio inmersivo, cambio multipunto y ecualizador directamente en portada.Sin conexión por diseño, firmware intactoCero inicio de sesión y cero tráfico de red para conservar el sonido original de tu firmware preferido.Todas las funciones gratis, sin suscripcionesLa compra única universal en iOS y macOS es una propina voluntaria y nunca bloquea funciones.Creación independiente · Bluetooth localPonte los auriculares y empiezaPonte los auricularesEnciende tus auriculares Bose vinculados y aparecerán solos. Los microcortes mantienen una ventana de gracia de 2,5 segundos.Ajustes de BluetoothBuscar cercanosSilencioModo alertaInmersiónCineEnfoqueTrayectoVueloOficinaCorrerExteriorMúsicaDescansoControl de ruidoFiltro de vientoANC autoApagadoBajoVientoAltoAudio inmersivoApagadoFijoMovimientoTransparencia auto al quitar unoFuentes de audioMultipuntoUn dispositivo+ Vincular nuevoEcualizadorOcultarCeroOriginalMás gravesMás agudosVozMenos gravesGravesMed-bajosMediosMed-altosAgudosVolumenNueva escena de escuchaIncluir en el ciclo del botón físicoEliminarGuardar y cambiarHardware y preferenciasControles físicosMantener auricular derechoRuidoInmersiónBateríaFuenteAsistente de vozSpotify TapSuperficie táctilRecordar último modo al encenderConexión dual multipuntoDetección de uso y llamadasPausar al quitar · reanudar al ponerResponder llamada al colocárselosTransparencia auto al hablarVoz propiaApagadoBajoMedioAltoVoz, energía y búsquedaAvisos de vozApagadoApagado automáticoNunca20 min1 h3 hPitido para localizar auricularesSonarDetenerInformación, apoyo y diagnósticoNombre del auricularGuardarApoyar desarrollo independiente (todo gratis)Apoyar proyecto indieTodas las funciones libresGracias por apoyar el trabajo independientePropina únicaRestaurarSin sesión activa · registro local listoExportar informeGuardadoConfirma primero que no los llevas puestosEmitirán un tono agudo creciente para localizarlos en una mochila o sofá. No activar nunca sobre los oídos.CancelarNo puestos, iniciar sonidoAuriculares vinculadosVentana doble ⌘OAcceso rápidoBarra de menúsSalir de Bose Connector",
+var textsEs = i18n.NewTexts("ConnectorCartaLeerAjustesAtrásBuscando auricularesSin conexiónEn reposoUna nota rápidaLa aplicación oficial tarda demasiado en abrir y pide iniciar sesión o actualizar a cada rato. En el día a día solo quiero cambiar la cancelación de ruido, pasar el audio al portátil o tocar los graves, así que hice esta pequeña herramienta.Conecta primero los auriculares en los ajustes Bluetooth del teléfono u ordenador y luego abre la app. Todos los controles de uso diario están en la primera pantalla.No es una aplicación oficial de Bose. Funciona sin internet ni cuenta, y todas las funciones son gratuitas.EmpezarConecta primero tus Bose en los ajustes BluetoothAjustes de BluetoothBuscar de nuevoSilencioModo alertaInmersiónCineEnfoqueTrayectoVueloOficinaCorrerExteriorMúsicaDescansoControl de ruidoFiltro de vientoANC autoApagadoBajoVientoAltoAudio inmersivoApagadoFijoMovimientoTransparencia auto al quitar unoFuentes de audio+ Vincular nuevoEcualizadorOcultarRestablecerNeutroMás gravesMás agudosVozMenos gravesGravesMed-bajosMediosMed-altosAgudosVolumenEditar escenaNueva escenaIncluir en el botón de los auricularesEliminarGuardarAjustesControles y conexiónAcceso directoControl de ruidoAudio inmersivoNivel de bateríaCambiar dispositivoAsistente de vozSpotify TapControl táctilRecordar mi modoConexión multipuntoUso y llamadasReproducción / pausa autoResponder al colocárselosTransparencia auto al hablarVoz propiaApagadoBajoMedioAltoVoz y energíaAvisos de vozApagadoApagado automáticoNunca20 min1 h3 hBuscar auricularesReproducir sonidoDetenerInformaciónIdiomaSistemaNombre del auricularGuardarApoyar el desarrolloGracias por tu apoyoApoyarRestaurarRegistro de diagnósticoExportar registroExportadoQuítate primero los auricularesSonará un pitido fuerte en los auriculares para localizarlos.CancelarReproducirAuriculares vinculadosAbrir ventana principal ⌘OAjustes rápidosMostrar en la barra de menúsSalir de Connector",
 	[]uint16{
-		14, 5, 7, 6, 10, 27, 204, 43, 116, 45, 108, 43, 105, 45, 94, 42,
-		31, 21, 126, 20, 15, 8, 11, 10, 4, 7, 8, 5, 7, 6, 8, 7,
-		8, 16, 16, 8, 7, 4, 6, 4, 15, 7, 4, 10, 32, 16, 10, 14,
-		16, 11, 7, 4, 8, 11, 11, 3, 12, 6, 9, 6, 9, 6, 7, 23,
-		38, 8, 17, 23, 18, 26, 5, 10, 8, 6, 16, 11, 18, 33, 25, 28,
-		37, 34, 28, 10, 7, 4, 5, 4, 25, 13, 7, 19, 5, 6, 3, 3,
-		33, 5, 7, 34, 20, 7, 45, 21, 26, 43, 14, 9, 42, 16, 8, 42,
-		110, 8, 26, 22, 18, 14, 15, 23,
+		9, 5, 4, 7, 6, 20, 13, 9, 16, 249, 168, 108, 7, 49, 20, 15,
+		8, 11, 10, 4, 7, 8, 5, 7, 6, 8, 7, 8, 16, 16, 8, 7,
+		4, 6, 4, 15, 7, 4, 10, 32, 16, 16, 11, 7, 11, 6, 11, 11,
+		3, 12, 6, 9, 6, 9, 6, 7, 13, 12, 39, 8, 7, 7, 21, 14,
+		16, 15, 17, 19, 16, 11, 15, 16, 20, 14, 26, 26, 28, 10, 7, 4,
+		5, 4, 14, 13, 7, 19, 5, 6, 3, 3, 18, 17, 7, 12, 6, 7,
+		20, 7, 20, 20, 6, 9, 24, 17, 9, 32, 62, 8, 10, 22, 28, 16,
+		29, 18,
 	})
 
 // textsFr are the messages without arguments in fr.
-var textsFr = i18n.NewTexts("Bose ConnectorLettreRéglagesRetour100% localLettre aux utilisateursCet utilitaire local indépendant pilote votre casque directement sans être l'application officielle du fabricant. Aucun compte, aucun envoi vers le cloud et aucune mise à jour forcée du micrologiciel.Jumeler d'abord dans le Bluetooth systèmeConnectez votre casque dans les réglages Bluetooth du téléphone ou de l'ordinateur, puis ouvrez l'app.Tous les réglages quotidiens dès le premier écranModes, réduction de bruit sur 10 crans, audio immersif, sources multipoint et égaliseur accessibles sur place.Hors ligne par conception, micrologiciel préservéZéro connexion réseau afin de conserver intact le rendu acoustique de votre version actuelle.Toutes les fonctions gratuites, sans abonnementL'achat universel sur iOS et macOS reste un soutien volontaire et ne verrouille aucune commande.Création indépendante · Bluetooth directMettre le casque et commencerMettez votre casqueAllumez votre casque Bose jumelé pour accéder directement aux commandes. Une tolérance de 2,5 secondes absorbe les micro-coupures.Réglages BluetoothRechercher à proximitéSilencieuxTransparenceImmersionCinémaFocusTrajetAvionBureauCourseExtérieurMusiqueReposRéduction de bruitAnti-ventANC autoArrêtFaibleVentFortAudio immersifArrêtFixeMouvementTransparence auto sur une oreilleSources audioMultipointAppareil unique+ JumelerÉgaliseurReplierZéroNeutreBasses +Aigus +VoixBasses -BassesBas-méd.MédiumsHaut-méd.AigusVolumeNouvelle scène d'écouteInclure dans le cycle du bouton physiqueSupprimerEnregistrer et activerMatériel et préférencesCommandes sur le casqueAppui long oreillette droiteRéductionImmersionBatterieSourceAssistant vocalSpotify TapSurface tactileRestaurer le dernier mode à l'allumageDouble connexion multipointDétection de port et appelsPause une fois retiré · reprise au portDécrocher en mettant le casqueTransparence auto pendant la paroleRetour vocalArrêtFaibleMoyenFortVoix, alimentation et localisationGuides vocauxArrêtExtinction autoJamais20 min1 h3 hSignal sonore de rechercheFaire sonnerArrêterÀ propos, soutien et diagnosticNom du casqueRenommerSoutenir la création indépendante (tout est gratuit)Soutenir le projetToutes les commandes libresMerci pour votre soutien indépendantPourboire uniqueRestaurerAucune session active · journal local prêtExporter le rapportExportéVérifiez que le casque n'est pas sur vos oreillesLe casque émettra une tonalité aiguë progressive pour le retrouver dans un sac ou un canapé. Ne jamais lancer sur les oreilles.AnnulerNon porté, lancer le sonCasques jumelésFenêtre double ⌘OAccès rapideBarre des menusQuitter Bose Connector",
+var textsFr = i18n.NewTexts("ConnectorLettreLireRéglagesRetourRecherche du casqueNon connectéEn veilleUn mot avant de commencerL'application officielle met du temps à s'ouvrir et réclame sans cesse un compte ou une mise à jour. Au quotidien, je veux juste régler la réduction de bruit, basculer sur mon ordinateur ou ajuster les basses, alors j'ai écrit ce petit outil.Connectez d'abord le casque dans les réglages Bluetooth du téléphone ou de l'ordinateur, puis ouvrez l'application. Tous les réglages courants sont sur le premier écran.Ce n'est pas une application officielle Bose. Elle fonctionne hors ligne, sans compte, et toutes les fonctions sont gratuites.CommencerConnectez d'abord le casque Bose en BluetoothRéglages BluetoothRechercherSilencieuxTransparenceImmersionCinémaFocusTrajetAvionBureauCourseExtérieurMusiqueReposRéduction de bruitAnti-ventANC autoArrêtFaibleVentFortAudio immersifArrêtFixeMouvementTransparence auto sur une oreilleSources audio+ JumelerÉgaliseurMasquerRéinitialiserNeutreBasses +Aigus +VoixBasses -BassesBas-méd.MédiumsHaut-méd.AigusVolumeModifier la scèneNouvelle scèneInclure dans le bouton du casqueSupprimerEnregistrerRéglagesCommandes et connexionRaccourciRéduction de bruitAudio immersifNiveau de batterieChanger d'appareilAssistant vocalSpotify TapCommandes tactilesMémoriser mon modeConnexion multipointPort et appelsLecture / pause autoRéponse auto en mettant le casqueTransparence auto en parlantRetour vocalArrêtFaibleMoyenFortVoix et alimentationGuides vocauxArrêtExtinction autoJamais20 min1 h3 hLocaliser le casqueFaire sonnerArrêterÀ proposLangueSystèmeNom du casqueEnregistrerSoutenir le développementMerci pour votre soutienSoutenirRestaurerJournaux de diagnosticExporter le journalExportéRetirez d'abord le casqueUne sonnerie aiguë assez forte va retentir dans le casque.AnnulerSonnerCasques jumelésOuvrir la fenêtre ⌘OAccès rapideAfficher dans la barre des menusQuitter Connector",
 	[]uint16{
-		14, 6, 9, 6, 10, 23, 204, 42, 105, 52, 112, 51, 95, 47, 96, 43,
-		29, 19, 133, 19, 24, 10, 12, 9, 7, 5, 6, 5, 6, 6, 10, 7,
-		5, 19, 9, 8, 6, 6, 4, 4, 14, 6, 4, 9, 33, 13, 10, 15,
-		9, 10, 7, 5, 6, 8, 7, 4, 8, 6, 9, 8, 10, 5, 6, 25,
-		40, 9, 22, 26, 23, 28, 10, 9, 8, 6, 15, 11, 15, 39, 27, 28,
-		41, 31, 35, 12, 6, 6, 5, 4, 34, 13, 6, 15, 6, 6, 3, 3,
-		26, 12, 8, 32, 13, 8, 54, 18, 27, 37, 16, 9, 44, 19, 8, 50,
-		131, 7, 25, 16, 20, 13, 15, 22,
+		9, 6, 4, 9, 6, 19, 13, 9, 25, 248, 174, 126, 9, 45, 19, 10,
+		10, 12, 9, 7, 5, 6, 5, 6, 6, 10, 7, 5, 19, 9, 8, 6,
+		6, 4, 4, 14, 6, 4, 9, 33, 13, 9, 10, 7, 14, 6, 8, 7,
+		4, 8, 6, 9, 8, 10, 5, 6, 18, 15, 32, 9, 11, 9, 22, 9,
+		19, 14, 18, 18, 15, 11, 18, 19, 20, 14, 20, 34, 28, 12, 6, 6,
+		5, 4, 20, 13, 6, 15, 6, 6, 3, 3, 19, 12, 8, 9, 6, 8,
+		13, 11, 26, 24, 8, 9, 22, 19, 8, 25, 59, 7, 6, 16, 23, 13,
+		32, 17,
 	})
 
 // textsJa are the messages without arguments in ja.
-var textsJa = i18n.NewTexts("Bose Connector手紙本体と設定戻る完全ローカルリスナーの皆さまへの手紙これは独立開発された完全ローカルのヘッドホン制御ツールであり、メーカー公式アプリではありません。ログイン画面やクラウド送信は一切なく、ファームウェアを勝手に更新することもありません。先にシステム設定でペアリングスマホやパソコンのBluetoothでヘッドホンを接続し、アプリを開くとすぐ使えます。日常の調整はすべて最初の画面でモード、10段階消音、空間オーディオ、マルチポイント切替、イコライザーをその場で操作できます。オフライン動作でお気に入りのFWを維持アカウント不要・通信ゼロ。大切な音響ファームウェアに一切手を加えません。全機能無料・サブスクなしiOSとmacOS共通の買い切りチップは任意の応援用であり、機能を制限しません。独立制作 · ローカルBluetooth直結ヘッドホンをつないで始めるヘッドホンを装着ペアリング済みのBoseヘッドホンの電源を入れると自動で切り替わります。瞬断時も2.5秒間状態を維持します。Bluetooth設定を開く近くの機器を探すクワイエット外音取り込みイマージョンシネマ集中通勤フライト仕事ラン屋外音楽休憩ノイズ制御風切り音低減自動消音オフ弱防風強空間オーディオオフ静止移動片耳外しで自動外音取込接続先切替2台同時接続単一接続+ 新規ペアリングイコライザー閉じるリセット原音低音強調高音強調ボーカル低音抑制低音中低音中音中高音高音音量新しいリスニングシーン本体ボタン長押し切替に含める削除適用して切り替え本体と設定本体操作右イヤーカップ長押し消音切替空間音響残量案内接続先切替音声アシスタントSpotifyタッチコントロール面起動時に前回のモードを復元マルチポイント2台同時接続装着検出と通話外して一時停止・着けて再開装着で自動応答会話時に自動で外音取込通話セルフボイスオフ弱中強音声・電源・探す音声ガイドオフ自動電源オフなし20分1時間3時間ヘッドホンを探す鳴動音音を鳴らす停止情報・応援チップ・通信診断ヘッドホン名変更独立制作を応援（全機能無料）独立制作を応援全機能無料で利用可能独立制作への応援ありがとうございます買い切り応援購入を復元未接続 · ローカル診断ログ待機中診断を書き出す保存済み鳴らす前に耳から外れているか確認カバンやソファの隙間から見つけるため、徐々に大きくなる高音が鳴ります。装着中は絶対にならさないでください。キャンセル外したことを確認して鳴らすペアリング済み機器2カラム画面 ⌘Oクイック設定メニューバー常駐Bose Connectorを終了",
+var textsJa = i18n.NewTexts("Connector手紙読む設定戻るヘッドホンを検索中未接続待機中使い始める前に公式アプリは起動が重く、ログインや本体更新の案内が何度も出ます。普段はノイキャンや接続先を切り替えたり低音を少し調整したいだけなので、この小さなツールを作りました。先にスマホやパソコンのBluetooth設定でヘッドホンをつないでから開いてください。よく使う操作はすべて最初の画面にあります。Boseの公式アプリではありません。通信も登録も不要で、すべての機能を無料で使えます。はじめるBluetooth設定でBoseヘッドホンを接続してくださいBluetooth設定再スキャンクワイエット外音取り込みイマージョンシネマ集中通勤フライト仕事ラン屋外音楽休憩ノイズ制御風切り音低減自動消音オフ弱防風強空間オーディオオフ静止移動片耳外しで自動外音取込接続先切替+ 新規ペアリングイコライザー閉じるリセット原音低音強調高音強調ボーカル低音抑制低音中低音中音中高音高音音量シーンを編集新しいシーン本体ボタン長押しの切替に含める削除保存設定操作と接続ショートカットノイズ制御空間オーディオバッテリー残量接続先切替音声アシスタントSpotifyタッチ操作前回のモードを記憶マルチポイント接続装着と通話自動再生・一時停止装着して自動応答会話時に自動で外音取込セルフボイスオフ弱中強音声と電源音声ガイドオフ自動電源オフなし20分1時間3時間ヘッドホンを探す音を鳴らす停止このアプリについて表示言語システム設定ヘッドホン名保存個人開発を応援応援ありがとうございます応援購入を復元診断ログログを書き出す保存済み先に耳から外してくださいヘッドホンから大きめの探索音が鳴ります。キャンセル鳴らすペアリング済みメイン画面を開く ⌘Oクイック設定メニューバーに表示Connectorを終了",
 	[]uint16{
-		14, 6, 15, 6, 18, 36, 273, 42, 111, 45, 137, 53, 108, 36, 104, 43,
-		39, 24, 148, 24, 24, 18, 18, 18, 9, 6, 6, 12, 6, 6, 6, 6,
-		6, 15, 18, 12, 6, 3, 6, 3, 21, 6, 6, 6, 33, 15, 16, 12,
-		23, 18, 9, 12, 6, 12, 12, 12, 12, 6, 9, 6, 9, 6, 6, 33,
-		42, 6, 24, 15, 12, 30, 12, 12, 12, 15, 24, 7, 30, 39, 37, 21,
-		39, 21, 33, 24, 6, 3, 3, 3, 24, 15, 6, 18, 6, 5, 7, 7,
-		33, 15, 6, 39, 18, 6, 42, 21, 30, 54, 18, 15, 46, 21, 12, 48,
-		159, 15, 39, 27, 21, 18, 24, 23,
+		9, 6, 6, 6, 6, 27, 9, 9, 21, 246, 174, 121, 12, 64, 15, 15,
+		18, 18, 18, 9, 6, 6, 12, 6, 6, 6, 6, 6, 15, 18, 12, 6,
+		3, 6, 3, 21, 6, 6, 6, 33, 15, 23, 18, 9, 12, 6, 12, 12,
+		12, 12, 6, 9, 6, 9, 6, 6, 18, 18, 45, 6, 6, 6, 15, 21,
+		15, 21, 21, 15, 24, 7, 15, 27, 27, 15, 27, 24, 33, 18, 6, 3,
+		3, 3, 15, 15, 6, 18, 6, 5, 7, 7, 24, 15, 6, 27, 12, 18,
+		18, 6, 21, 36, 6, 15, 12, 21, 12, 36, 60, 15, 9, 21, 29, 18,
+		27, 18,
 	})
 
 // textsKo are the messages without arguments in ko.
-var textsKo = i18n.NewTexts("Bose Connector편지기기 및 설정뒤로순수 로컬사용자에게 드리는 편지이 앱은 독립 제작된 순수 로컬 헤드폰 제어 도구이며 제조사 공식 클라이언트가 아닙니다. 로그인 창이나 클라우드 전송이 없고, 헤드폰 펌웨어를 강제로 바꾸지 않습니다.시스템 블루투스에서 먼저 페어링휴대폰이나 컴퓨터 블루투스에 헤드폰을 연결한 뒤 앱을 열면 곧바로 인식됩니다.자주 쓰는 조절은 모두 첫 화면에서모드, 10단계 노이즈 제어, 몰입형 오디오, 멀티포인트 전환과 이퀄라이저를 첫 화면에서 바로 바꿉니다.오프라인 작동으로 원본 펌웨어 유지계정과 네트워크 연결 없이 음향 설정만 깔끔하게 조절하며 원래 펌웨어를 지킵니다.모든 기능 무료 개방, 구독 없음iOS 및 macOS 공용 평생 후원은 자발적 팁일 뿐 어떤 기능도 제한하지 않습니다.독립 제작 · 순수 로컬 블루투스 직결헤드폰 연결하고 시작하기헤드폰 착용페어링된 Bose 헤드폰 전원을 켜면 자동으로 제어 화면이 열립니다. 일시적 끊김에도 2.5초 유예로 상태를 유지합니다.시스템 블루투스 설정 열기주변 기기 스캔조용함주변음 허용몰입형시네마집중출퇴근비행업무달리기야외음악휴식노이즈 제어바람 소리 차단자동 소음 제어끔낮음방풍높음몰입형 오디오끔정지동적한쪽 탈착 시 자동 주변음오디오 소스멀티포인트단일 연결+ 새 페어링이퀄라이저접기초기화원음저음 강조고음 강조보컬저음 감소저음중저음중음중고음고음음량새 청취 장면본체 길게 누르기 순환에 포함장면 삭제적용 및 전환기기 및 설정본체 조작오른쪽 이어컵 길게 누르기소음 제어몰입형배터리 안내기기 전환음성 비서Spotify본체 터치 표면전원 켤 때 이전 모드 복원멀티포인트 두 기기 동시 연결착용 감지 및 통화벗으면 일시정지 · 쓰면 재생착용 시 자동 통화 응답대화 시 자동 주변음 전환통화 내 목소리끔낮음중간높음음성, 전원 및 찾기음성 안내끔자동 전원 꺼짐안 함20분1시간3시간헤드폰 찾기 고주파 신호음신호음 재생신호음 중지정보, 독립 후원 및 진단헤드폰 이름변경독립 제작 후원 (모든 기능 무료)독립 제작 후원모든 기능 무료 제공독립 제작을 응원해 주셔서 고맙습니다평생 후원구매 복원연결 대기 중 · 로컬 로그 준비됨진단 내보내기저장됨재생 전 귀에서 벗었는지 먼저 확인하세요가방이나 소파 틈에서 찾을 수 있도록 점점 커지는 고주파 소리가 울립니다. 착용 중에는 절대 실행하지 마세요.취소미착용 확인, 신호음 시작페어링된 헤드폰2단 메인 창 ⌘O빠른 설정메뉴 막대 상주Bose Connector 종료",
+var textsKo = i18n.NewTexts("Connector편지보기설정뒤로헤드폰 찾는 중연결 안 됨대기 중사용하기 전에공식 앱은 열 때마다 느리고 로그인이나 펌웨어 업데이트 창이 자꾸 뜹니다. 평소엔 노이즈 캔슬링을 바꾸거나 연결 기기를 전환하고 저음만 살짝 조절하고 싶어서 이 작은 도구를 직접 만들었습니다.먼저 휴대폰이나 컴퓨터의 블루투스 설정에서 헤드폰을 연결한 뒤 앱을 여세요. 자주 쓰는 조절 기능은 모두 첫 화면에 있습니다.Bose 공식 앱이 아니며, 인터넷 연결이나 가입 없이 모든 기능을 무료로 쓸 수 있습니다.시작하기블루투스 설정에서 Bose 헤드폰을 먼저 연결하세요블루투스 설정다시 찾기조용함주변음 허용몰입형시네마집중출퇴근비행업무달리기야외음악휴식노이즈 제어바람 소리 차단자동 소음 제어끔낮음방풍높음몰입형 오디오끔정지동적한쪽 탈착 시 자동 주변음오디오 소스+ 새 페어링이퀄라이저접기초기화원음저음 강조고음 강조보컬저음 감소저음중저음중음중고음고음음량장면 편집새 장면본체 버튼 전환 목록에 포함삭제저장설정조작 및 연결단축 기능소음 제어몰입형 오디오배터리 안내기기 전환음성 비서Spotify터치 제어마지막 모드 기억멀티포인트 연결착용 및 통화자동 재생 및 일시정지착용 시 자동 통화 응답대화 시 자동 주변음 전환내 목소리 듣기끔낮음중간높음음성 및 전원음성 안내끔자동 전원 꺼짐안 함20분1시간3시간헤드폰 찾기소리 재생중지정보언어시스템 기본값헤드폰 이름저장개인 개발 후원후원해 주셔서 고맙습니다후원구매 복원진단 로그로그 내보내기저장됨먼저 귀에서 헤드폰을 벗어 주세요헤드폰에서 꽤 큰 찾기 신호음이 울립니다.취소재생페어링된 헤드폰메인 창 열기 ⌘O빠른 설정메뉴 막대에 표시Connector 종료",
 	[]uint16{
-		14, 6, 17, 6, 13, 32, 229, 45, 109, 47, 138, 49, 113, 42, 102, 50,
-		35, 16, 155, 36, 20, 9, 16, 9, 9, 6, 9, 6, 6, 9, 6, 6,
-		6, 16, 20, 20, 3, 6, 6, 6, 19, 3, 6, 6, 34, 16, 15, 13,
-		15, 15, 6, 9, 6, 13, 13, 6, 13, 6, 9, 6, 9, 6, 6, 17,
-		40, 13, 17, 17, 13, 36, 13, 9, 16, 13, 13, 7, 20, 35, 40, 24,
-		39, 31, 34, 20, 3, 6, 6, 6, 25, 13, 3, 20, 7, 5, 7, 7,
-		36, 16, 16, 32, 16, 6, 43, 20, 27, 52, 13, 13, 44, 19, 9, 56,
-		149, 6, 34, 22, 20, 13, 20, 21,
+		9, 6, 6, 6, 6, 20, 14, 10, 19, 265, 172, 115, 12, 66, 19, 13,
+		9, 16, 9, 9, 6, 9, 6, 6, 9, 6, 6, 6, 16, 20, 20, 3,
+		6, 6, 6, 19, 3, 6, 6, 34, 16, 15, 15, 6, 9, 6, 13, 13,
+		6, 13, 6, 9, 6, 9, 6, 6, 13, 10, 37, 6, 6, 6, 17, 13,
+		13, 19, 16, 13, 13, 7, 13, 23, 22, 17, 30, 31, 34, 20, 3, 6,
+		6, 6, 17, 13, 3, 20, 7, 5, 7, 7, 16, 13, 6, 6, 6, 19,
+		16, 6, 20, 35, 6, 13, 13, 19, 9, 46, 57, 6, 6, 22, 22, 13,
+		23, 16,
 	})
 
 // textsPl are the messages without arguments in pl.
-var textsPl = i18n.NewTexts("Bose ConnectorListUstawieniaWróćTylko lokalnieList do słuchaczyTo niezależne, w pełni lokalne narzędzie do obsługi słuchawek, a nie oficjalna aplikacja producenta. Nie wymaga konta, nie wysyła danych do chmury i nigdy nie wymusza aktualizacji oprogramowania układowego.Sparuj raz w systemowym BluetoothPołącz słuchawki w ustawieniach Bluetooth telefonu lub komputera, a następnie otwórz aplikację.Wszystkie codzienne suwaki na pierwszym ekranieTryby, 10 stopni redukcji hałasu, dźwięk przestrzenny, przełączanie źródeł multipoint oraz korektor w jednym miejscu.Działanie offline, oryginalny firmware bezpiecznyZero logowania i zero połączeń sieciowych, dzięki czemu Twoje ulubione brzmienie i wersja firmware zostają nietknięte.Pełna funkcjonalność za darmo, bez subskrypcjiJednorazowy zakup na iOS i macOS to dobrowolny napiwek i nie blokuje żadnej funkcji słuchawek.Niezależne rzemiosło · Lokalny BluetoothZałóż słuchawki i zacznijZałóż słuchawkiWłącz sparowane słuchawki Bose, a pojawią się automatycznie. Chwilowe zaniki sygnału mają 2,5 sekundy bufora bez utraty stanu.Ustawienia BluetoothSkanuj w pobliżuCiszaŚwiadomośćImersjaKinoSkupieniePodróżLotBiuroBiegPlenerMuzykaRelaksRedukcja hałasuFiltr wiatruAuto ANCWył.NiskiWiatrWysokiDźwięk przestrzennyWył.StatycznyRuchAuto-kontakt po wyjęciu jednejŹródła dźwiękuMultipointJedno urządzenie+ Nowe parowanieKorektorZwińZeroOryginałPodbicie basuWięcej góryWokalMniej basuBasNiski śr.ŚrodekWysoki śr.GóraGłośnośćNowa scena odsłuchuDodaj do pętli przycisku na słuchawceUsuń scenęZapisz i przełączSprzęt i preferencjeSterowanie na obudowiePrzytrzymanie prawej muszliRedukcjaImersjaBateriaŹródłoAsystent głosowySpotify TapPanel dotykowyPrzywróć ostatni tryb po włączeniuPodwójne połączenie MultipointCzujnik noszenia i rozmowyPauza po zdjęciu · wznów po założeniuOdbierz połączenie po założeniuAuto-przejrzystość podczas rozmowyWłasny głosWył.NiskiŚredniWysokiGłos, zasilanie i szukanieKomunikaty głosoweWył.Auto-wyłączanieNigdy20 min1 godz.3 godz.Sygnał szukania słuchawekOdtwórz sygnałZatrzymajO programie, wsparcie i diagnostykaNazwa słuchawekZmieńWesprzyj niezależnego twórcę (wszystko za darmo)Wesprzyj twórcęPełne funkcje bez opłatDziękuję za wsparcie niezależnego projektuJednorazowy napiwekPrzywróćBrak aktywnej sesji · dziennik lokalny gotowyEksportuj raportZapisanoNajpierw upewnij się, że słuchawki są zdjęte z uszuSłuchawki wyemitują narastający wysoki sygnał ułatwiający znalezienie ich w plecaku lub kanapie. Nigdy nie włączaj na głowie.AnulujZdjęte z uszu, uruchom sygnałSparowane słuchawkiOkno dwukolumnowe ⌘OSzybkie opcjePasek menuZakończ Bose Connector",
+var textsPl = i18n.NewTexts("ConnectorListCzytajUstawieniaWróćSzukanie słuchawekNiepołączoneUśpioneKilka słów na startOficjalna aplikacja otwiera się wolno i ciągle prosi o konto albo aktualizację. Na co dzień chcę po prostu zmienić redukcję hałasu, przełączyć dźwięk na laptopa lub podbić bas, więc napisałem to małe narzędzie.Najpierw połącz słuchawki w ustawieniach Bluetooth telefonu lub komputera, a potem otwórz aplikację. Wszystkie codzienne suwaki są od razu na pierwszym ekranie.To nie jest oficjalna aplikacja Bose. Działa bez internetu i bez konta, a wszystkie funkcje są darmowe.ZacznijPołącz najpierw słuchawki Bose przez BluetoothUstawienia BluetoothSkanuj ponownieCiszaŚwiadomośćImersjaKinoSkupieniePodróżLotBiuroBiegPlenerMuzykaRelaksRedukcja hałasuFiltr wiatruAuto ANCWył.NiskiWiatrWysokiDźwięk przestrzennyWył.StatycznyRuchAuto-kontakt po wyjęciu jednejŹródła dźwięku+ Nowe parowanieKorektorUkryjResetujNeutralnyPodbicie basuWięcej góryWokalMniej basuBasNiski śr.ŚrodekWysoki śr.GóraGłośnośćEdytuj scenęNowa scenaDodaj do przycisku na słuchawceUsuńZapiszUstawieniaSterowanie i połączenieSkrótRedukcja hałasuDźwięk przestrzennyPoziom bateriiZmień urządzenieAsystent głosowySpotify TapSterowanie dotykoweZapamiętaj mój trybPołączenie MultipointNoszenie i rozmowyAuto-odtwarzanie / pauzaOdbieraj po założeniuAuto-przejrzystość podczas mowyWłasny głosWył.NiskiŚredniWysokiGłos i zasilanieKomunikaty głosoweWył.Auto-wyłączanieNigdy20 min1 godz.3 godz.Znajdź słuchawkiOdtwórz dźwiękStopO aplikacjiJęzykSystemowyNazwa słuchawekZapiszWesprzyj rozwójDziękuję za wsparcieNapiwekPrzywróćDziennik diagnostycznyEksportuj dziennikZapisanoNajpierw zdejmij słuchawkiSłuchawki odtworzą głośny sygnał dźwiękowy.AnulujOdtwórzSparowane słuchawkiOtwórz główne okno ⌘OSzybkie opcjePokaż na pasku menuZakończ Connector",
 	[]uint16{
-		14, 4, 10, 6, 14, 18, 213, 33, 101, 47, 125, 50, 124, 49, 96, 43,
-		29, 19, 133, 20, 17, 5, 13, 7, 4, 9, 8, 3, 5, 4, 6, 6,
-		6, 16, 12, 8, 5, 5, 5, 6, 21, 5, 9, 4, 31, 19, 10, 17,
-		16, 8, 5, 4, 9, 13, 13, 5, 10, 3, 10, 7, 11, 5, 12, 20,
-		39, 12, 19, 21, 22, 27, 8, 7, 7, 9, 17, 11, 14, 38, 33, 26,
-		42, 35, 36, 13, 5, 5, 7, 6, 27, 19, 5, 17, 5, 6, 7, 7,
-		27, 16, 9, 35, 16, 6, 51, 17, 25, 45, 19, 10, 46, 16, 8, 56,
-		134, 6, 31, 20, 22, 13, 10, 23,
+		9, 4, 6, 10, 6, 19, 14, 8, 21, 228, 166, 105, 7, 49, 20, 15,
+		5, 13, 7, 4, 9, 8, 3, 5, 4, 6, 6, 6, 16, 12, 8, 5,
+		5, 5, 6, 21, 5, 9, 4, 31, 19, 16, 8, 5, 7, 9, 13, 13,
+		5, 10, 3, 10, 7, 11, 5, 12, 13, 10, 32, 5, 6, 10, 25, 6,
+		16, 21, 14, 18, 17, 11, 19, 21, 23, 18, 24, 23, 33, 13, 5, 5,
+		7, 6, 17, 19, 5, 17, 5, 6, 7, 7, 18, 17, 4, 11, 6, 9,
+		16, 6, 16, 22, 7, 10, 22, 18, 8, 27, 50, 6, 8, 20, 26, 13,
+		20, 18,
 	})
 
 // textsRu are the messages without arguments in ru.
-var textsRu = i18n.NewTexts("Bose ConnectorПисьмоНастройкиНазадБез облакаПисьмо слушателямЭто независимая локальная утилита для управления наушниками, а не официальный клиент производителя. Никаких аккаунтов, отправки данных в облако и принудительного обновления прошивки.Сначала подключите в Bluetooth системыСопрягите наушники в системных настройках телефона или компьютера, затем откройте приложение.Все ежедневные настройки на первом экранеРежимы, 10 уровней шумоподавления, пространственный звук, источники мультипоинт и эквалайзер сразу под рукой.Полностью офлайн, родная прошивка сохраненаНоль сетевых запросов, чтобы звучание вашей любимой версии прошивки оставалось нетронутым.Все функции бесплатны, без подписокРазовая универсальная покупка на iOS и macOS служит добровольной поддержкой и ничего не блокирует.Независимая разработка · Прямой BluetoothНадеть наушники и начатьНаденьте наушникиВключите сопряжённые наушники Bose, и панель управления откроется сама. Краткие обрывы связи держат паузу 2,5 секунды без сброса.Настройки BluetoothНайти рядомТишинаПрозрачностьПогружениеКиноФокусВ путиПолётОфисБегУлицаМузыкаОтдыхШумоподавлениеЗащита от ветраАвто-ANCВыкл.НизкоеВетерВысокоеПространственный звукВыкл.СтатикаДвижениеАвтопрозрачность при снятии одногоИсточники звукаМультипоинтОдно устройство+ Новая параЭквалайзерСвернутьСбросОригиналБольше басаБольше высокихВокалМеньше басаБасНиж. сер.СерединаВерх. сер.ВысокиеГромкостьНовая сцена прослушиванияВключить в цикл кнопки на чашкеУдалитьСохранить и включитьУстройство и настройкиУправление на корпусеУдержание правой чашкиШумодавПогружениеЗарядИсточникГолосовой помощникSpotify TapСенсорная панельВосстанавливать режим при включенииОдновременная связь с двумя устройствамиДатчик ношения и звонкиПауза при снятии · продолжение на головеАвтоответ при надеванииАвтопрозрачность во время речиСвой голосВыкл.ТихоСреднеГромкоГолос, питание и поискГолосовые подсказкиВыкл.АвтовыключениеНикогда20 мин1 ч3 чЗвуковой поиск наушниковПодать сигналСтопО приложении, поддержка и диагностикаИмя наушниковСохранитьПоддержать независимую разработку (всё бесплатно)Поддержать автораВсе функции открытыСпасибо за поддержку независимого проектаРазовый донатВосстановитьНет активной сессии · локальный журнал готовЭкспорт отчётаСохраненоСначала убедитесь, что наушники сняты с головыНаушники издадут нарастающий высокий сигнал для поиска в рюкзаке или диване. Никогда не включайте на ушах.ОтменаНаушники сняты, включить сигналСопряжённые наушникиДве колонки ⌘OБыстрые опцииСтрока менюЗавершить Bose Connector",
+var textsRu = i18n.NewTexts("ConnectorПисьмоОткрытьНастройкиНазадПоиск наушниковНе подключеноВ ожиданииПара слов перед началомОфициальное приложение долго открывается и постоянно просит войти в аккаунт или обновить прошивку. Обычно мне нужно просто переключить шумоподавление, перевести звук на ноутбук или подправить басы, поэтому я написал эту небольшую утилиту.Сначала подключите наушники в настройках Bluetooth телефона или компьютера, а затем откройте приложение. Все нужные регуляторы сразу на первом экране.Это не официальное приложение Bose. Оно работает без интернета и регистрации, а все функции бесплатны.НачатьСначала подключите наушники Bose в BluetoothНастройки BluetoothИскать сноваТишинаПрозрачностьПогружениеКиноФокусВ путиПолётОфисБегУлицаМузыкаОтдыхШумоподавлениеЗащита от ветраАвто-ANCВыкл.НизкоеВетерВысокоеПространственный звукВыкл.СтатикаДвижениеАвтопрозрачность при снятии одногоИсточники звука+ Новая параЭквалайзерСкрытьСбросНейтральныйБольше басаБольше высокихВокалМеньше басаБасНиж. сер.СерединаВерх. сер.ВысокиеГромкостьИзменить сценуНовая сценаДобавить в цикл кнопки на наушникеУдалитьСохранитьНастройкиУправление и связьБыстрое действиеШумоподавлениеПространственный звукЗаряд батареиСменить устройствоГолосовой помощникSpotify TapСенсорное управлениеЗапоминать последний режимМультипоинтНошение и звонкиАвтопауза и воспроизведениеАвтоответ при надеванииАвтопрозрачность во время речиСвой голосВыкл.ТихоСреднеГромкоГолос и питаниеГолосовые подсказкиВыкл.АвтовыключениеНикогда20 мин1 ч3 чНайти наушникиВключить звукСтопО приложенииЯзыкСистемныйИмя наушниковСохранитьПоддержать разработкуСпасибо за поддержкуПоддержатьВосстановитьЖурнал диагностикиЭкспорт журналаСохраненоСначала снимите наушникиВ наушниках прозвучит громкий поисковый сигнал.ОтменаВключитьСопряжённые наушникиОткрыть главное окно ⌘OБыстрые настройкиПоказывать в строке менюЗавершить Connector",
 	[]uint16{
-		14, 12, 18, 10, 19, 33, 339, 63, 174, 77, 200, 81, 168, 65, 174, 69,
-		45, 33, 231, 28, 21, 12, 24, 20, 8, 10, 11, 10, 8, 6, 10, 12,
-		10, 28, 28, 12, 9, 12, 10, 14, 41, 9, 14, 16, 65, 29, 22, 29,
-		21, 20, 16, 10, 16, 21, 27, 10, 21, 6, 15, 16, 17, 14, 18, 48,
-		57, 14, 38, 42, 40, 42, 14, 20, 10, 16, 35, 11, 31, 67, 76, 43,
-		74, 44, 57, 19, 9, 8, 12, 12, 40, 37, 9, 28, 14, 9, 4, 4,
-		46, 25, 8, 69, 25, 18, 92, 33, 36, 78, 25, 24, 82, 27, 18, 85,
-		195, 12, 58, 39, 26, 25, 21, 33,
+		9, 12, 14, 18, 10, 29, 25, 19, 43, 441, 269, 183, 12, 70, 28, 23,
+		12, 24, 20, 8, 10, 11, 10, 8, 6, 10, 12, 10, 28, 28, 12, 9,
+		12, 10, 14, 41, 9, 14, 16, 65, 29, 21, 20, 12, 10, 22, 21, 27,
+		10, 21, 6, 15, 16, 17, 14, 18, 27, 21, 63, 14, 18, 18, 34, 31,
+		28, 41, 25, 35, 35, 11, 39, 50, 22, 30, 52, 44, 57, 19, 9, 8,
+		12, 12, 28, 37, 9, 28, 14, 9, 4, 4, 27, 25, 8, 23, 8, 18,
+		25, 18, 41, 38, 20, 24, 35, 29, 18, 46, 88, 12, 16, 39, 43, 33,
+		45, 28,
 	})
 
 // textsZhHans are the messages without arguments in zh-Hans.
-var textsZhHans = i18n.NewTexts("Bose Connector信笺硬件与偏好返回纯本地直连致戴上耳机的你这是一款独立编写的纯本地耳机控制工具，并非厂商官方客户端。不弹登录窗，不传云端数据，也不会后台推送或强制改动你的耳机固件。先在系统蓝牙配好耳机耳机连上手机或电脑蓝牙后，打开软件即可自动识别直连。日常调节全部留在首屏模式、十档消噪、沉浸音频、双机音源与均衡器均在首屏原位修改。离线运行，留住满意固件零账号零联网，安安静静调声学参数，不动耳机里的原始固件。全功能免费开放，无订阅墙iOS 与 macOS 通用买断仅作自愿赞助，不限制任何耳机调节能力。独立制作 · 纯本地蓝牙直连连上耳机，直接开始戴上耳机已配对的 Bose 耳机开机连上系统蓝牙后会自动进入直控页。切网或唤醒期间保持 2.5 秒宽限，不闪跳不丢状态。前往系统蓝牙设置扫描附近耳机安静感知外界沉浸影院专注通勤飞行办公跑步户外音乐休息消噪防风噪自动消噪关低防风高沉浸音频关闭静态动态单耳摘下自动通透音源切换双机同连单机连接+ 新配对均衡器收起归零原声低音增强高音增强人声低音减弱低音低中频中音高中频高音音量新建听音场景加入耳机长按实体循环删除场景完成并切换到此场景硬件与偏好机身操控右耳长按切消噪沉浸报电量切音源语音助手Spotify机身触摸表面开机恢复上次模式双机多点同时连接佩戴感应与通话摘下暂停 · 戴上续播戴上自动接听来电对话时自动转通透通话自声关低中高语音、电源与查找语音播报关闲置关机从不20分1小时3小时查找耳机高频鸣叫鸣叫查找停止鸣叫关于、独立赞助与协议诊断耳机名称改名支持独立制作（全功能免费）支持独立制作全功能免费开放感谢你对独立制作的支持买断赞助恢复购买当前未连接 · 本地日志就绪导出诊断已导出播放查找鸣叫前，先确认未戴在耳上耳机将发出渐强高频定位声，便于在沙发缝隙或背包里找回。佩戴状态下切勿触发。取消确认未佩戴，开始鸣叫已配对耳机双栏主窗 ⌘O快捷偏好驻留菜单栏退出 Bose Connector",
+var textsZhHans = i18n.NewTexts("Connector一封信查看设置返回正在搜索耳机未连接待唤醒致用户的一封信官方软件太重了，每次打开都要等半天，还总弹登录和固件更新。我平时只是想切个消噪、换台电脑连，或者调一下低音，就自己写了这个小工具。先在手机或电脑的系统蓝牙里连好耳机，回到这里就能直接调，常用开关都在第一页。这不是 Bose 官方应用，不联网也不用注册，所有功能都免费。开始使用先在系统蓝牙连接 Bose 耳机打开蓝牙设置重新扫描安静感知外界沉浸影院专注通勤飞行办公跑步户外音乐休息消噪防风噪自动消噪关低防风高沉浸音频关闭静态动态单耳摘下自动通透音源切换+ 新配对均衡器收起重置原声低音增强高音增强人声低音减弱低音低中频中音高中频高音音量编辑场景新建场景耳机机身操作可切到此场景删除保存设置操控与连接快捷方式消噪沉浸音频播报电量切换设备语音助手Spotify触摸控制记住我的模式多点连接佩戴与通话自动播放与暂停戴上自动接听说话时自动通透通话耳返关低中高语音与电源语音提示关自动关机从不20 分钟1 小时3 小时查找耳机播放提示音停止关于界面语言跟随系统耳机名称保存支持独立开发感谢支持赞助恢复购买诊断日志导出日志已导出请先摘下耳机耳机将播放较大音量的查找提示音。取消播放已配对耳机打开主窗口 ⌘O快捷设置显示在菜单栏退出 Connector",
 	[]uint16{
-		14, 6, 15, 6, 15, 21, 183, 30, 78, 30, 90, 33, 84, 36, 83, 37,
-		27, 12, 146, 24, 18, 6, 12, 6, 6, 6, 6, 6, 6, 6, 6, 6,
-		6, 6, 9, 12, 3, 3, 6, 3, 12, 6, 6, 6, 24, 12, 12, 12,
-		11, 9, 6, 6, 6, 12, 12, 6, 12, 6, 9, 6, 9, 6, 6, 18,
-		30, 12, 27, 15, 12, 12, 9, 6, 9, 9, 12, 7, 18, 24, 24, 21,
-		28, 24, 24, 12, 3, 3, 3, 3, 24, 12, 3, 12, 6, 5, 7, 7,
-		24, 12, 12, 36, 12, 6, 39, 18, 21, 33, 12, 12, 37, 12, 9, 48,
-		111, 6, 30, 15, 17, 12, 15, 21,
+		9, 9, 6, 6, 6, 18, 9, 9, 21, 195, 114, 81, 12, 36, 18, 12,
+		6, 12, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 9, 12, 3,
+		3, 6, 3, 12, 6, 6, 6, 24, 12, 11, 9, 6, 6, 6, 12, 12,
+		6, 12, 6, 9, 6, 9, 6, 6, 12, 12, 36, 6, 6, 6, 15, 12,
+		6, 12, 12, 12, 12, 7, 12, 18, 12, 15, 21, 18, 21, 12, 3, 3,
+		3, 3, 15, 12, 3, 12, 6, 9, 8, 8, 12, 15, 6, 6, 12, 12,
+		12, 6, 18, 12, 6, 12, 12, 12, 9, 18, 48, 6, 6, 15, 20, 12,
+		18, 16,
 	})
 
 // textsZhHant are the messages without arguments in zh-Hant.
-var textsZhHant = i18n.NewTexts("Bose Connector信箋硬體與偏好返回純本地直連致戴上耳機的你這是一款獨立編寫的純本地耳機控制工具，並非廠商官方用戶端。不彈登入視窗，不傳雲端資料，也不會在背景推送或強制改動你的耳機韌體。先在系統藍牙配好耳機耳機連上手機或電腦藍牙後，打開軟體即可自動連線直控。日常調節全部留在首頁模式、十檔消噪、沉浸音訊、雙機音源與等化器均在首頁原位修改。離線執行，留住滿意韌體零帳號零聯網，安安靜靜調整聲學參數，不動耳機裡的原始韌體。全功能免費開放，無訂閱牆iOS 與 macOS 通用買斷僅作自願贊助，不限制任何耳機調節能力。獨立製作 · 純本地藍牙直連連上耳機，直接開始戴上耳機已配對的 Bose 耳機開機連上系統藍牙後會自動進入直控頁。切網或喚醒期間保持 2.5 秒寬限，不閃跳不丟狀態。前往系統藍牙設定掃描附近耳機安靜感知外界沉浸劇院專注通勤飛行工作跑步戶外音樂休息消噪防風噪自動消噪關低防風高沉浸音訊關閉靜態動態單耳摘下自動通透音源切換雙機同連單機連線+ 新配對等化器收起歸零原聲低音增強高音增強人聲低音減弱低音低中頻中音高中頻高音音量新增聽音場景加入耳機實體按鍵循環刪除場景完成並切換到此場景硬體與偏好機身操控右耳長按切消噪沉浸報電量切音源語音助理Spotify機身觸控表面開機恢復上次模式雙機多點同時連線佩戴感測與通話摘下暫停 · 戴上續播戴上自動接聽來電對話時自動轉通透通話自聲關低中高語音、電源與尋找語音提示關閒置關機永不20分1小時3小時尋找耳機高頻鳴叫鳴叫尋找停止鳴叫關於、獨立贊助與協定診斷耳機名稱改名支持獨立製作（全功能免費）支持獨立製作全功能免費開放謝謝你對獨立製作的支持買斷贊助恢復購買目前未連線 · 本地日誌就緒匯出診斷已匯出播放尋找鳴叫前，先確認未戴在耳上耳機將發出漸強高頻定位聲，便於在沙發縫隙或背包裡找回。佩戴狀態下切勿觸發。取消確認未佩戴，開始鳴叫已配對耳機雙欄主窗 ⌘O快捷偏好駐留選單列結束 Bose Connector",
+var textsZhHant = i18n.NewTexts("Connector一封信查看設定返回正在搜尋耳機未連線待喚醒致使用者的一封信官方軟體太重了，每次打開都要等半天，還總彈登入和韌體更新。我平時只是想切個消噪、換台電腦連，或者調一下低音，就自己寫了這個小工具。先在手機或電腦的系統藍牙裡連好耳機，回到這裡就能直接調，常用開關都在第一頁。這不是 Bose 官方應用，不聯網也不用註冊，所有功能都免費。開始使用先在系統藍牙連接 Bose 耳機打開藍牙設定重新掃描安靜感知外界沉浸劇院專注通勤飛行工作跑步戶外音樂休息消噪防風噪自動消噪關低防風高沉浸音訊關閉靜態動態單耳摘下自動通透音源切換+ 新配對等化器收起重置原聲低音增強高音增強人聲低音減弱低音低中頻中音高中頻高音音量編輯場景新增場景耳機機身操作可切到此場景刪除儲存設定操控與連線快捷方式消噪沉浸音訊播報電量切換裝置語音助理Spotify觸控控制記住我的模式多點連線佩戴與通話自動播放與暫停戴上自動接聽說話時自動通透通話耳返關低中高語音與電源語音提示關自動關機永不20 分鐘1 小時3 小時尋找耳機播放提示音停止關於介面語言跟隨系統耳機名稱儲存支持獨立開發謝謝你的支持贊助恢復購買診斷日誌匯出日誌已匯出請先摘下耳機耳機將播放較大音量的尋找提示音。取消播放已配對耳機打開主視窗 ⌘O快捷設定顯示在選單列結束 Connector",
 	[]uint16{
-		14, 6, 15, 6, 15, 21, 189, 30, 78, 30, 90, 33, 87, 36, 83, 37,
-		27, 12, 146, 24, 18, 6, 12, 6, 6, 6, 6, 6, 6, 6, 6, 6,
-		6, 6, 9, 12, 3, 3, 6, 3, 12, 6, 6, 6, 24, 12, 12, 12,
-		11, 9, 6, 6, 6, 12, 12, 6, 12, 6, 9, 6, 9, 6, 6, 18,
-		30, 12, 27, 15, 12, 12, 9, 6, 9, 9, 12, 7, 18, 24, 24, 21,
-		28, 24, 24, 12, 3, 3, 3, 3, 24, 12, 3, 12, 6, 5, 7, 7,
-		24, 12, 12, 36, 12, 6, 39, 18, 21, 33, 12, 12, 37, 12, 9, 48,
-		111, 6, 30, 15, 17, 12, 15, 21,
+		9, 9, 6, 6, 6, 18, 9, 9, 24, 195, 114, 81, 12, 36, 18, 12,
+		6, 12, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 9, 12, 3,
+		3, 6, 3, 12, 6, 6, 6, 24, 12, 11, 9, 6, 6, 6, 12, 12,
+		6, 12, 6, 9, 6, 9, 6, 6, 12, 12, 36, 6, 6, 6, 15, 12,
+		6, 12, 12, 12, 12, 7, 12, 18, 12, 15, 21, 18, 21, 12, 3, 3,
+		3, 3, 15, 12, 3, 12, 6, 9, 8, 8, 12, 15, 6, 6, 12, 12,
+		12, 6, 18, 18, 6, 12, 12, 12, 9, 18, 48, 6, 6, 15, 20, 12,
+		18, 16,
 	})
 
 // texts returns the messages without arguments in lang, nil for a
@@ -567,9 +551,10 @@ func textFor(cx *core.Scope, i int) string {
 // Register the catalog's message schema for runtime partial merges.
 func init() {
 	Catalog.Define(keyOfText[:],
-		i18n.MessageSpec{Key: "pureLocalTag", Params: []i18n.Param{{Name: "fw", Kind: i18n.ParamString}}},
 		i18n.MessageSpec{Key: "waitingWakeSuffix", Params: []i18n.Param{{Name: "name", Kind: i18n.ParamString}}},
+		i18n.MessageSpec{Key: "connectingSuffix", Params: []i18n.Param{{Name: "name", Kind: i18n.ParamString}}},
 		i18n.MessageSpec{Key: "reconnectingSuffix", Params: []i18n.Param{{Name: "name", Kind: i18n.ParamString}}},
+		i18n.MessageSpec{Key: "connectingHeadphones", Params: []i18n.Param{{Name: "name", Kind: i18n.ParamString}}},
 		i18n.MessageSpec{Key: "batteryHours", Params: []i18n.Param{{Name: "pct", Kind: i18n.ParamString}, {Name: "hours", Kind: i18n.ParamString}}},
 		i18n.MessageSpec{Key: "batteryPctOnly", Params: []i18n.Param{{Name: "pct", Kind: i18n.ParamString}}},
 		i18n.MessageSpec{Key: "earbudLeft", Params: []i18n.Param{{Name: "pct", Kind: i18n.ParamString}}},
@@ -577,10 +562,7 @@ func init() {
 		i18n.MessageSpec{Key: "earbudCase", Params: []i18n.Param{{Name: "pct", Kind: i18n.ParamString}}},
 		i18n.MessageSpec{Key: "eqBandsSummary", Params: []i18n.Param{{Name: "summary", Kind: i18n.ParamString}}},
 		i18n.MessageSpec{Key: "eqBands5Summary", Params: []i18n.Param{{Name: "summary", Kind: i18n.ParamString}}},
-		i18n.MessageSpec{Key: "sheetModeEditTitle", Params: []i18n.Param{{Name: "name", Kind: i18n.ParamString}}},
-		i18n.MessageSpec{Key: "sheetModeSlotTag", Params: []i18n.Param{{Name: "slot", Kind: i18n.ParamString}}},
 		i18n.MessageSpec{Key: "prefSupportBuyPrice", Params: []i18n.Param{{Name: "price", Kind: i18n.ParamString}}},
-		i18n.MessageSpec{Key: "prefDiagSummary", Params: []i18n.Param{{Name: "model", Kind: i18n.ParamString}, {Name: "transport", Kind: i18n.ParamString}, {Name: "okCount", Kind: i18n.ParamString}}},
 	)
 }
 
@@ -614,14 +596,17 @@ func Supply(lang string, t Translation) {
 		maps.Copy(next, *old)
 	}
 	s := next[lang]
-	if t.PureLocalTag != nil {
-		s.PureLocalTag = t.PureLocalTag
-	}
 	if t.WaitingWakeSuffix != nil {
 		s.WaitingWakeSuffix = t.WaitingWakeSuffix
 	}
+	if t.ConnectingSuffix != nil {
+		s.ConnectingSuffix = t.ConnectingSuffix
+	}
 	if t.ReconnectingSuffix != nil {
 		s.ReconnectingSuffix = t.ReconnectingSuffix
+	}
+	if t.ConnectingHeadphones != nil {
+		s.ConnectingHeadphones = t.ConnectingHeadphones
 	}
 	if t.BatteryHours != nil {
 		s.BatteryHours = t.BatteryHours
@@ -644,17 +629,8 @@ func Supply(lang string, t Translation) {
 	if t.EqBands5Summary != nil {
 		s.EqBands5Summary = t.EqBands5Summary
 	}
-	if t.SheetModeEditTitle != nil {
-		s.SheetModeEditTitle = t.SheetModeEditTitle
-	}
-	if t.SheetModeSlotTag != nil {
-		s.SheetModeSlotTag = t.SheetModeSlotTag
-	}
 	if t.PrefSupportBuyPrice != nil {
 		s.PrefSupportBuyPrice = t.PrefSupportBuyPrice
-	}
-	if t.PrefDiagSummary != nil {
-		s.PrefDiagSummary = t.PrefDiagSummary
 	}
 	next[lang] = s
 	supplied.Store(&next)
@@ -670,21 +646,28 @@ func (msgs Messages) arg(s string) string {
 	return s
 }
 
-// AppName says "Bose Connector"
+// AppName says "Connector"
 // in the language the app shows under cx.
 func AppName(cx *core.Scope) string { return textFor(cx, textAppName) }
 
 // AppName is the package's AppName in the language of msgs.
 func (msgs Messages) AppName() string { return msgs.text(textAppName) }
 
-// LetterBtn says "Letter"
+// LetterBtn says "Note"
 // in the language the app shows under cx.
 func LetterBtn(cx *core.Scope) string { return textFor(cx, textLetterBtn) }
 
 // LetterBtn is the package's LetterBtn in the language of msgs.
 func (msgs Messages) LetterBtn() string { return msgs.text(textLetterBtn) }
 
-// SettingsBtn says "Preferences"
+// LetterOpenBtn says "Read"
+// in the language the app shows under cx.
+func LetterOpenBtn(cx *core.Scope) string { return textFor(cx, textLetterOpenBtn) }
+
+// LetterOpenBtn is the package's LetterOpenBtn in the language of msgs.
+func (msgs Messages) LetterOpenBtn() string { return msgs.text(textLetterOpenBtn) }
+
+// SettingsBtn says "Settings"
 // in the language the app shows under cx.
 func SettingsBtn(cx *core.Scope) string { return textFor(cx, textSettingsBtn) }
 
@@ -698,73 +681,28 @@ func BackBtn(cx *core.Scope) string { return textFor(cx, textBackBtn) }
 // BackBtn is the package's BackBtn in the language of msgs.
 func (msgs Messages) BackBtn() string { return msgs.text(textBackBtn) }
 
-// PureLocalTag says "Local · {fw}"
+// SearchingHeadphones says "Searching for headphones"
 // in the language the app shows under cx.
-func PureLocalTag(cx *core.Scope, fw string) string { return For(cx).PureLocalTag(fw) }
+func SearchingHeadphones(cx *core.Scope) string { return textFor(cx, textSearchingHeadphones) }
 
-// PureLocalTag is the package's PureLocalTag in the language of msgs.
-func (msgs Messages) PureLocalTag(fw string) string {
-	if i18n.IsPseudo(msgs.lang) {
-		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.PureLocalTag(fw))
-	}
-	s := supplied.Load()
-	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if lang != "" {
-			if msgs.overlay != nil {
-				if t, ok := msgs.overlay.Format(lang, msgs.hc, "pureLocalTag", fw); ok {
-					return t
-				}
-			}
-			if s != nil {
-				if f := (*s)[lang].PureLocalTag; f != nil {
-					return f(fw)
-				}
-			}
-		} else {
-			if msgs.overlay != nil {
-				if t, ok := msgs.overlay.Format(Source, msgs.hc, "pureLocalTag", fw); ok {
-					return t
-				}
-			}
-			if s != nil {
-				if f := (*s)[Source].PureLocalTag; f != nil {
-					return f(fw)
-				}
-			}
-		}
-		switch lang {
-		case "", "en":
-			return "Local · " + msgs.arg(fw)
-		case "de":
-			return "Lokal · " + fw
-		case "es":
-			return "Local · " + fw
-		case "fr":
-			return "Local · " + fw
-		case "ja":
-			return "ローカル · " + fw
-		case "ko":
-			return "로컬 · " + fw
-		case "pl":
-			return "Lokalnie · " + fw
-		case "ru":
-			return "Локально · " + fw
-		case "zh-Hans":
-			return "纯本地 · " + fw
-		case "zh-Hant":
-			return "純本地 · " + fw
-		}
-	}
-}
+// SearchingHeadphones is the package's SearchingHeadphones in the language of msgs.
+func (msgs Messages) SearchingHeadphones() string { return msgs.text(textSearchingHeadphones) }
 
-// PureLocalShort says "Pure Local"
+// DisconnectedShort says "Not connected"
 // in the language the app shows under cx.
-func PureLocalShort(cx *core.Scope) string { return textFor(cx, textPureLocalShort) }
+func DisconnectedShort(cx *core.Scope) string { return textFor(cx, textDisconnectedShort) }
 
-// PureLocalShort is the package's PureLocalShort in the language of msgs.
-func (msgs Messages) PureLocalShort() string { return msgs.text(textPureLocalShort) }
+// DisconnectedShort is the package's DisconnectedShort in the language of msgs.
+func (msgs Messages) DisconnectedShort() string { return msgs.text(textDisconnectedShort) }
 
-// WaitingWakeSuffix says "{name} · Sleeping"
+// SleepingShort says "Asleep"
+// in the language the app shows under cx.
+func SleepingShort(cx *core.Scope) string { return textFor(cx, textSleepingShort) }
+
+// SleepingShort is the package's SleepingShort in the language of msgs.
+func (msgs Messages) SleepingShort() string { return msgs.text(textSleepingShort) }
+
+// WaitingWakeSuffix says "{name} · Asleep"
 // in the language the app shows under cx.
 func WaitingWakeSuffix(cx *core.Scope, name string) string { return For(cx).WaitingWakeSuffix(name) }
 
@@ -800,7 +738,7 @@ func (msgs Messages) WaitingWakeSuffix(name string) string {
 		}
 		switch lang {
 		case "", "en":
-			return msgs.arg(name) + " · Sleeping"
+			return msgs.arg(name) + " · Asleep"
 		case "de":
 			return name + " · Ruhemodus"
 		case "es":
@@ -819,6 +757,65 @@ func (msgs Messages) WaitingWakeSuffix(name string) string {
 			return name + " · 待唤醒"
 		case "zh-Hant":
 			return name + " · 待喚醒"
+		}
+	}
+}
+
+// ConnectingSuffix says "{name} · Connecting"
+// in the language the app shows under cx.
+func ConnectingSuffix(cx *core.Scope, name string) string { return For(cx).ConnectingSuffix(name) }
+
+// ConnectingSuffix is the package's ConnectingSuffix in the language of msgs.
+func (msgs Messages) ConnectingSuffix(name string) string {
+	if i18n.IsPseudo(msgs.lang) {
+		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.ConnectingSuffix(name))
+	}
+	s := supplied.Load()
+	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "connectingSuffix", name); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].ConnectingSuffix; f != nil {
+					return f(name)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "connectingSuffix", name); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].ConnectingSuffix; f != nil {
+					return f(name)
+				}
+			}
+		}
+		switch lang {
+		case "", "en":
+			return msgs.arg(name) + " · Connecting"
+		case "de":
+			return name + " · Verbinde"
+		case "es":
+			return name + " · Conectando"
+		case "fr":
+			return name + " · Connexion"
+		case "ja":
+			return name + " · 接続中"
+		case "ko":
+			return name + " · 연결 중"
+		case "pl":
+			return name + " · Łączenie"
+		case "ru":
+			return name + " · Подключение"
+		case "zh-Hans":
+			return name + " · 连接中"
+		case "zh-Hant":
+			return name + " · 連線中"
 		}
 	}
 }
@@ -882,119 +879,124 @@ func (msgs Messages) ReconnectingSuffix(name string) string {
 	}
 }
 
-// LetterTitle says "A Note Before You Put Them On"
+// ConnectingHeadphones says "Connecting to {name}"
+// in the language the app shows under cx.
+func ConnectingHeadphones(cx *core.Scope, name string) string {
+	return For(cx).ConnectingHeadphones(name)
+}
+
+// ConnectingHeadphones is the package's ConnectingHeadphones in the language of msgs.
+func (msgs Messages) ConnectingHeadphones(name string) string {
+	if i18n.IsPseudo(msgs.lang) {
+		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.ConnectingHeadphones(name))
+	}
+	s := supplied.Load()
+	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "connectingHeadphones", name); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].ConnectingHeadphones; f != nil {
+					return f(name)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "connectingHeadphones", name); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].ConnectingHeadphones; f != nil {
+					return f(name)
+				}
+			}
+		}
+		switch lang {
+		case "", "en":
+			return "Connecting to " + msgs.arg(name)
+		case "de":
+			return "Verbinde mit " + name
+		case "es":
+			return "Conectando con " + name
+		case "fr":
+			return "Connexion à " + name
+		case "ja":
+			return name + " に接続中"
+		case "ko":
+			return name + " 연결 중"
+		case "pl":
+			return "Łączenie z " + name
+		case "ru":
+			return "Подключение к " + name
+		case "zh-Hans":
+			return "正在连接 " + name
+		case "zh-Hant":
+			return "正在連接 " + name
+		}
+	}
+}
+
+// LetterTitle says "A Note to You"
 // in the language the app shows under cx.
 func LetterTitle(cx *core.Scope) string { return textFor(cx, textLetterTitle) }
 
 // LetterTitle is the package's LetterTitle in the language of msgs.
 func (msgs Messages) LetterTitle() string { return msgs.text(textLetterTitle) }
 
-// LetterIntro says "This is an independently built local headphone controller, not the manufacturer's official client. It never asks for an account, sends zero telemetry to the cloud, and never pushes or forces firmware updates onto your headphones."
+// LetterBody1 says "The official app takes too long to open and keeps asking for an account or a firmware update. Most days I just want to change noise cancellation, switch to my laptop, or tweak the bass, so I built this small tool."
 // in the language the app shows under cx.
-func LetterIntro(cx *core.Scope) string { return textFor(cx, textLetterIntro) }
+func LetterBody1(cx *core.Scope) string { return textFor(cx, textLetterBody1) }
 
-// LetterIntro is the package's LetterIntro in the language of msgs.
-func (msgs Messages) LetterIntro() string { return msgs.text(textLetterIntro) }
+// LetterBody1 is the package's LetterBody1 in the language of msgs.
+func (msgs Messages) LetterBody1() string { return msgs.text(textLetterBody1) }
 
-// LetterStep1Title says "Pair once in System Bluetooth"
+// LetterBody2 says "Connect your headphones in your phone or computer's Bluetooth settings first, then open this app. Every everyday control sits right on the first screen."
 // in the language the app shows under cx.
-func LetterStep1Title(cx *core.Scope) string { return textFor(cx, textLetterStep1Title) }
+func LetterBody2(cx *core.Scope) string { return textFor(cx, textLetterBody2) }
 
-// LetterStep1Title is the package's LetterStep1Title in the language of msgs.
-func (msgs Messages) LetterStep1Title() string { return msgs.text(textLetterStep1Title) }
+// LetterBody2 is the package's LetterBody2 in the language of msgs.
+func (msgs Messages) LetterBody2() string { return msgs.text(textLetterBody2) }
 
-// LetterStep1Desc says "Connect your headphones in phone or computer Bluetooth first, then open the app to control them immediately."
+// LetterBody3 says "This is not an official Bose app. It works offline without an account, and every feature is free."
 // in the language the app shows under cx.
-func LetterStep1Desc(cx *core.Scope) string { return textFor(cx, textLetterStep1Desc) }
+func LetterBody3(cx *core.Scope) string { return textFor(cx, textLetterBody3) }
 
-// LetterStep1Desc is the package's LetterStep1Desc in the language of msgs.
-func (msgs Messages) LetterStep1Desc() string { return msgs.text(textLetterStep1Desc) }
+// LetterBody3 is the package's LetterBody3 in the language of msgs.
+func (msgs Messages) LetterBody3() string { return msgs.text(textLetterBody3) }
 
-// LetterStep2Title says "Every daily control stays on the first screen"
-// in the language the app shows under cx.
-func LetterStep2Title(cx *core.Scope) string { return textFor(cx, textLetterStep2Title) }
-
-// LetterStep2Title is the package's LetterStep2Title in the language of msgs.
-func (msgs Messages) LetterStep2Title() string { return msgs.text(textLetterStep2Title) }
-
-// LetterStep2Desc says "Switch modes, scrub 10-step noise cancellation, toggle spatial audio, hand off multipoint sources, and tune EQ inline."
-// in the language the app shows under cx.
-func LetterStep2Desc(cx *core.Scope) string { return textFor(cx, textLetterStep2Desc) }
-
-// LetterStep2Desc is the package's LetterStep2Desc in the language of msgs.
-func (msgs Messages) LetterStep2Desc() string { return msgs.text(textLetterStep2Desc) }
-
-// LetterStep3Title says "Offline by design, original firmware preserved"
-// in the language the app shows under cx.
-func LetterStep3Title(cx *core.Scope) string { return textFor(cx, textLetterStep3Title) }
-
-// LetterStep3Title is the package's LetterStep3Title in the language of msgs.
-func (msgs Messages) LetterStep3Title() string { return msgs.text(textLetterStep3Title) }
-
-// LetterStep3Desc says "Zero login and zero network requests so your preferred acoustic firmware stays untouched."
-// in the language the app shows under cx.
-func LetterStep3Desc(cx *core.Scope) string { return textFor(cx, textLetterStep3Desc) }
-
-// LetterStep3Desc is the package's LetterStep3Desc in the language of msgs.
-func (msgs Messages) LetterStep3Desc() string { return msgs.text(textLetterStep3Desc) }
-
-// LetterFreeTitle says "All features unlocked, no subscription wall"
-// in the language the app shows under cx.
-func LetterFreeTitle(cx *core.Scope) string { return textFor(cx, textLetterFreeTitle) }
-
-// LetterFreeTitle is the package's LetterFreeTitle in the language of msgs.
-func (msgs Messages) LetterFreeTitle() string { return msgs.text(textLetterFreeTitle) }
-
-// LetterFreeDesc says "Universal Purchase on iOS and macOS is an optional patronage tip and never gates any headphone capability."
-// in the language the app shows under cx.
-func LetterFreeDesc(cx *core.Scope) string { return textFor(cx, textLetterFreeDesc) }
-
-// LetterFreeDesc is the package's LetterFreeDesc in the language of msgs.
-func (msgs Messages) LetterFreeDesc() string { return msgs.text(textLetterFreeDesc) }
-
-// LetterSign says "Independent Craft · Local Bluetooth Direct"
-// in the language the app shows under cx.
-func LetterSign(cx *core.Scope) string { return textFor(cx, textLetterSign) }
-
-// LetterSign is the package's LetterSign in the language of msgs.
-func (msgs Messages) LetterSign() string { return msgs.text(textLetterSign) }
-
-// LetterStartBtn says "Put On Headphones & Start"
+// LetterStartBtn says "Start"
 // in the language the app shows under cx.
 func LetterStartBtn(cx *core.Scope) string { return textFor(cx, textLetterStartBtn) }
 
 // LetterStartBtn is the package's LetterStartBtn in the language of msgs.
 func (msgs Messages) LetterStartBtn() string { return msgs.text(textLetterStartBtn) }
 
-// EmptyTitle says "Put On Your Headphones"
+// EmptyTitle says "Connect your Bose headphones in Bluetooth"
 // in the language the app shows under cx.
 func EmptyTitle(cx *core.Scope) string { return textFor(cx, textEmptyTitle) }
 
 // EmptyTitle is the package's EmptyTitle in the language of msgs.
 func (msgs Messages) EmptyTitle() string { return msgs.text(textEmptyTitle) }
 
-// EmptyBody says "Power on your paired Bose headphones and they will appear automatically. Transient link drops hold a 2.5-second grace window without losing state."
-// in the language the app shows under cx.
-func EmptyBody(cx *core.Scope) string { return textFor(cx, textEmptyBody) }
-
-// EmptyBody is the package's EmptyBody in the language of msgs.
-func (msgs Messages) EmptyBody() string { return msgs.text(textEmptyBody) }
-
-// OpenBluetoothBtn says "Open System Bluetooth"
+// OpenBluetoothBtn says "Bluetooth Settings"
 // in the language the app shows under cx.
 func OpenBluetoothBtn(cx *core.Scope) string { return textFor(cx, textOpenBluetoothBtn) }
 
 // OpenBluetoothBtn is the package's OpenBluetoothBtn in the language of msgs.
 func (msgs Messages) OpenBluetoothBtn() string { return msgs.text(textOpenBluetoothBtn) }
 
-// ScanNowBtn says "Scan Nearby Bose"
+// ScanNowBtn says "Rescan"
 // in the language the app shows under cx.
 func ScanNowBtn(cx *core.Scope) string { return textFor(cx, textScanNowBtn) }
 
 // ScanNowBtn is the package's ScanNowBtn in the language of msgs.
 func (msgs Messages) ScanNowBtn() string { return msgs.text(textScanNowBtn) }
 
-// BatteryHours says "{pct}% · ~{hours}h left"
+// BatteryHours says "{pct}% · ~{hours}h"
 // in the language the app shows under cx.
 func BatteryHours(cx *core.Scope, pct string, hours string) string {
 	return For(cx).BatteryHours(pct, hours)
@@ -1032,25 +1034,25 @@ func (msgs Messages) BatteryHours(pct string, hours string) string {
 		}
 		switch lang {
 		case "", "en":
-			return msgs.arg(pct) + "% · ~" + msgs.arg(hours) + "h left"
+			return msgs.arg(pct) + "% · ~" + msgs.arg(hours) + "h"
 		case "de":
 			return pct + "% · ca. " + hours + " Std."
 		case "es":
-			return pct + "% · ~" + hours + " h restantes"
+			return pct + "% · ~" + hours + " h"
 		case "fr":
-			return pct + "% · ~" + hours + " h restantes"
+			return pct + "% · ~" + hours + " h"
 		case "ja":
-			return pct + "% · 残り約" + hours + "時間"
+			return pct + "% · 約" + hours + "時間"
 		case "ko":
-			return pct + "% · 약 " + hours + "시간 남음"
+			return pct + "% · 약 " + hours + "시간"
 		case "pl":
 			return pct + "% · ok. " + hours + " godz."
 		case "ru":
-			return pct + "% · ~" + hours + " ч работы"
+			return pct + "% · ~" + hours + " ч"
 		case "zh-Hans":
-			return pct + "% · 续航约 " + hours + " 小时"
+			return pct + "% · 约 " + hours + " 小时"
 		case "zh-Hant":
-			return pct + "% · 續航約 " + hours + " 小時"
+			return pct + "% · 約 " + hours + " 小時"
 		}
 	}
 }
@@ -1466,20 +1468,6 @@ func SourcesTitle(cx *core.Scope) string { return textFor(cx, textSourcesTitle) 
 // SourcesTitle is the package's SourcesTitle in the language of msgs.
 func (msgs Messages) SourcesTitle() string { return msgs.text(textSourcesTitle) }
 
-// SourcesMultipointOn says "Multipoint"
-// in the language the app shows under cx.
-func SourcesMultipointOn(cx *core.Scope) string { return textFor(cx, textSourcesMultipointOn) }
-
-// SourcesMultipointOn is the package's SourcesMultipointOn in the language of msgs.
-func (msgs Messages) SourcesMultipointOn() string { return msgs.text(textSourcesMultipointOn) }
-
-// SourcesSingleOnly says "Single Device"
-// in the language the app shows under cx.
-func SourcesSingleOnly(cx *core.Scope) string { return textFor(cx, textSourcesSingleOnly) }
-
-// SourcesSingleOnly is the package's SourcesSingleOnly in the language of msgs.
-func (msgs Messages) SourcesSingleOnly() string { return msgs.text(textSourcesSingleOnly) }
-
 // NewPairingBtn says "+ Pair New"
 // in the language the app shows under cx.
 func NewPairingBtn(cx *core.Scope) string { return textFor(cx, textNewPairingBtn) }
@@ -1603,7 +1591,7 @@ func (msgs Messages) EqBands5Summary(summary string) string {
 		case "pl":
 			return "5 pasm " + summary
 		case "ru":
-			return "5 полос " + summary
+			return "5 полосы " + summary
 		case "zh-Hans":
 			return "五频 " + summary
 		case "zh-Hant":
@@ -1612,21 +1600,21 @@ func (msgs Messages) EqBands5Summary(summary string) string {
 	}
 }
 
-// EqCollapseBtn says "Collapse"
+// EqCollapseBtn says "Hide"
 // in the language the app shows under cx.
 func EqCollapseBtn(cx *core.Scope) string { return textFor(cx, textEqCollapseBtn) }
 
 // EqCollapseBtn is the package's EqCollapseBtn in the language of msgs.
 func (msgs Messages) EqCollapseBtn() string { return msgs.text(textEqCollapseBtn) }
 
-// EqResetBtn says "Zero"
+// EqResetBtn says "Reset"
 // in the language the app shows under cx.
 func EqResetBtn(cx *core.Scope) string { return textFor(cx, textEqResetBtn) }
 
 // EqResetBtn is the package's EqResetBtn in the language of msgs.
 func (msgs Messages) EqResetBtn() string { return msgs.text(textEqResetBtn) }
 
-// EqPresetFlat says "Original"
+// EqPresetFlat says "Flat"
 // in the language the app shows under cx.
 func EqPresetFlat(cx *core.Scope) string { return textFor(cx, textEqPresetFlat) }
 
@@ -1703,167 +1691,56 @@ func VolumeTitle(cx *core.Scope) string { return textFor(cx, textVolumeTitle) }
 // VolumeTitle is the package's VolumeTitle in the language of msgs.
 func (msgs Messages) VolumeTitle() string { return msgs.text(textVolumeTitle) }
 
-// SheetModeEditTitle says "Edit Scene · {name}"
+// SheetModeEditTitle says "Edit Scene"
 // in the language the app shows under cx.
-func SheetModeEditTitle(cx *core.Scope, name string) string { return For(cx).SheetModeEditTitle(name) }
+func SheetModeEditTitle(cx *core.Scope) string { return textFor(cx, textSheetModeEditTitle) }
 
 // SheetModeEditTitle is the package's SheetModeEditTitle in the language of msgs.
-func (msgs Messages) SheetModeEditTitle(name string) string {
-	if i18n.IsPseudo(msgs.lang) {
-		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.SheetModeEditTitle(name))
-	}
-	s := supplied.Load()
-	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if lang != "" {
-			if msgs.overlay != nil {
-				if t, ok := msgs.overlay.Format(lang, msgs.hc, "sheetModeEditTitle", name); ok {
-					return t
-				}
-			}
-			if s != nil {
-				if f := (*s)[lang].SheetModeEditTitle; f != nil {
-					return f(name)
-				}
-			}
-		} else {
-			if msgs.overlay != nil {
-				if t, ok := msgs.overlay.Format(Source, msgs.hc, "sheetModeEditTitle", name); ok {
-					return t
-				}
-			}
-			if s != nil {
-				if f := (*s)[Source].SheetModeEditTitle; f != nil {
-					return f(name)
-				}
-			}
-		}
-		switch lang {
-		case "", "en":
-			return "Edit Scene · " + msgs.arg(name)
-		case "de":
-			return "Szene bearbeiten · " + name
-		case "es":
-			return "Editar escena · " + name
-		case "fr":
-			return "Modifier la scène · " + name
-		case "ja":
-			return "シーン編集 · " + name
-		case "ko":
-			return "장면 편집 · " + name
-		case "pl":
-			return "Edytuj scenę · " + name
-		case "ru":
-			return "Сцена · " + name
-		case "zh-Hans":
-			return "编辑场景 · " + name
-		case "zh-Hant":
-			return "編輯場景 · " + name
-		}
-	}
-}
+func (msgs Messages) SheetModeEditTitle() string { return msgs.text(textSheetModeEditTitle) }
 
-// SheetModeNewTitle says "New Listening Scene"
+// SheetModeNewTitle says "New Scene"
 // in the language the app shows under cx.
 func SheetModeNewTitle(cx *core.Scope) string { return textFor(cx, textSheetModeNewTitle) }
 
 // SheetModeNewTitle is the package's SheetModeNewTitle in the language of msgs.
 func (msgs Messages) SheetModeNewTitle() string { return msgs.text(textSheetModeNewTitle) }
 
-// SheetModeSlotTag says "Slot {slot}"
-// in the language the app shows under cx.
-func SheetModeSlotTag(cx *core.Scope, slot string) string { return For(cx).SheetModeSlotTag(slot) }
-
-// SheetModeSlotTag is the package's SheetModeSlotTag in the language of msgs.
-func (msgs Messages) SheetModeSlotTag(slot string) string {
-	if i18n.IsPseudo(msgs.lang) {
-		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.SheetModeSlotTag(slot))
-	}
-	s := supplied.Load()
-	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if lang != "" {
-			if msgs.overlay != nil {
-				if t, ok := msgs.overlay.Format(lang, msgs.hc, "sheetModeSlotTag", slot); ok {
-					return t
-				}
-			}
-			if s != nil {
-				if f := (*s)[lang].SheetModeSlotTag; f != nil {
-					return f(slot)
-				}
-			}
-		} else {
-			if msgs.overlay != nil {
-				if t, ok := msgs.overlay.Format(Source, msgs.hc, "sheetModeSlotTag", slot); ok {
-					return t
-				}
-			}
-			if s != nil {
-				if f := (*s)[Source].SheetModeSlotTag; f != nil {
-					return f(slot)
-				}
-			}
-		}
-		switch lang {
-		case "", "en":
-			return "Slot " + msgs.arg(slot)
-		case "de":
-			return "Platz " + slot
-		case "es":
-			return "Ranura " + slot
-		case "fr":
-			return "Emplacement " + slot
-		case "ja":
-			return "スロット " + slot
-		case "ko":
-			return "슬롯 " + slot
-		case "pl":
-			return "Slot " + slot
-		case "ru":
-			return "Слот " + slot
-		case "zh-Hans":
-			return "槽位 " + slot
-		case "zh-Hant":
-			return "槽位 " + slot
-		}
-	}
-}
-
-// SheetModeLoopLabel says "Include in earcup physical button cycle"
+// SheetModeLoopLabel says "Include in earcup button cycle"
 // in the language the app shows under cx.
 func SheetModeLoopLabel(cx *core.Scope) string { return textFor(cx, textSheetModeLoopLabel) }
 
 // SheetModeLoopLabel is the package's SheetModeLoopLabel in the language of msgs.
 func (msgs Messages) SheetModeLoopLabel() string { return msgs.text(textSheetModeLoopLabel) }
 
-// SheetModeDeleteBtn says "Delete Scene"
+// SheetModeDeleteBtn says "Delete"
 // in the language the app shows under cx.
 func SheetModeDeleteBtn(cx *core.Scope) string { return textFor(cx, textSheetModeDeleteBtn) }
 
 // SheetModeDeleteBtn is the package's SheetModeDeleteBtn in the language of msgs.
 func (msgs Messages) SheetModeDeleteBtn() string { return msgs.text(textSheetModeDeleteBtn) }
 
-// SheetModeSaveBtn says "Apply & Switch Scene"
+// SheetModeSaveBtn says "Save"
 // in the language the app shows under cx.
 func SheetModeSaveBtn(cx *core.Scope) string { return textFor(cx, textSheetModeSaveBtn) }
 
 // SheetModeSaveBtn is the package's SheetModeSaveBtn in the language of msgs.
 func (msgs Messages) SheetModeSaveBtn() string { return msgs.text(textSheetModeSaveBtn) }
 
-// SettingsTitle says "Hardware & Preferences"
+// SettingsTitle says "Settings"
 // in the language the app shows under cx.
 func SettingsTitle(cx *core.Scope) string { return textFor(cx, textSettingsTitle) }
 
 // SettingsTitle is the package's SettingsTitle in the language of msgs.
 func (msgs Messages) SettingsTitle() string { return msgs.text(textSettingsTitle) }
 
-// GroupControls says "Earcup Controls"
+// GroupControls says "Controls & Connection"
 // in the language the app shows under cx.
 func GroupControls(cx *core.Scope) string { return textFor(cx, textGroupControls) }
 
 // GroupControls is the package's GroupControls in the language of msgs.
 func (msgs Messages) GroupControls() string { return msgs.text(textGroupControls) }
 
-// PrefShortcut says "Right Earcup Hold"
+// PrefShortcut says "Shortcut"
 // in the language the app shows under cx.
 func PrefShortcut(cx *core.Scope) string { return textFor(cx, textPrefShortcut) }
 
@@ -1877,21 +1754,21 @@ func ShortcutAnc(cx *core.Scope) string { return textFor(cx, textShortcutAnc) }
 // ShortcutAnc is the package's ShortcutAnc in the language of msgs.
 func (msgs Messages) ShortcutAnc() string { return msgs.text(textShortcutAnc) }
 
-// ShortcutSpatial says "Immersion"
+// ShortcutSpatial says "Immersive Audio"
 // in the language the app shows under cx.
 func ShortcutSpatial(cx *core.Scope) string { return textFor(cx, textShortcutSpatial) }
 
 // ShortcutSpatial is the package's ShortcutSpatial in the language of msgs.
 func (msgs Messages) ShortcutSpatial() string { return msgs.text(textShortcutSpatial) }
 
-// ShortcutBattery says "Battery"
+// ShortcutBattery says "Battery Level"
 // in the language the app shows under cx.
 func ShortcutBattery(cx *core.Scope) string { return textFor(cx, textShortcutBattery) }
 
 // ShortcutBattery is the package's ShortcutBattery in the language of msgs.
 func (msgs Messages) ShortcutBattery() string { return msgs.text(textShortcutBattery) }
 
-// ShortcutSource says "Switch Source"
+// ShortcutSource says "Switch Device"
 // in the language the app shows under cx.
 func ShortcutSource(cx *core.Scope) string { return textFor(cx, textShortcutSource) }
 
@@ -1912,42 +1789,42 @@ func ShortcutSpotify(cx *core.Scope) string { return textFor(cx, textShortcutSpo
 // ShortcutSpotify is the package's ShortcutSpotify in the language of msgs.
 func (msgs Messages) ShortcutSpotify() string { return msgs.text(textShortcutSpotify) }
 
-// PrefTouch says "Touch Surface"
+// PrefTouch says "Touch Control"
 // in the language the app shows under cx.
 func PrefTouch(cx *core.Scope) string { return textFor(cx, textPrefTouch) }
 
 // PrefTouch is the package's PrefTouch in the language of msgs.
 func (msgs Messages) PrefTouch() string { return msgs.text(textPrefTouch) }
 
-// PrefRememberMode says "Restore Last Mode on Boot"
+// PrefRememberMode says "Remember My Mode"
 // in the language the app shows under cx.
 func PrefRememberMode(cx *core.Scope) string { return textFor(cx, textPrefRememberMode) }
 
 // PrefRememberMode is the package's PrefRememberMode in the language of msgs.
 func (msgs Messages) PrefRememberMode() string { return msgs.text(textPrefRememberMode) }
 
-// PrefMultipoint says "Multipoint Dual Connection"
+// PrefMultipoint says "Multipoint Connection"
 // in the language the app shows under cx.
 func PrefMultipoint(cx *core.Scope) string { return textFor(cx, textPrefMultipoint) }
 
 // PrefMultipoint is the package's PrefMultipoint in the language of msgs.
 func (msgs Messages) PrefMultipoint() string { return msgs.text(textPrefMultipoint) }
 
-// GroupWearCall says "Wear Detection & Calls"
+// GroupWearCall says "Wear & Calls"
 // in the language the app shows under cx.
 func GroupWearCall(cx *core.Scope) string { return textFor(cx, textGroupWearCall) }
 
 // GroupWearCall is the package's GroupWearCall in the language of msgs.
 func (msgs Messages) GroupWearCall() string { return msgs.text(textGroupWearCall) }
 
-// PrefAutoPlay says "Pause When Removed · Resume on Wear"
+// PrefAutoPlay says "Auto Play / Pause"
 // in the language the app shows under cx.
 func PrefAutoPlay(cx *core.Scope) string { return textFor(cx, textPrefAutoPlay) }
 
 // PrefAutoPlay is the package's PrefAutoPlay in the language of msgs.
 func (msgs Messages) PrefAutoPlay() string { return msgs.text(textPrefAutoPlay) }
 
-// PrefAutoAnswer says "Answer Call on Wear"
+// PrefAutoAnswer says "Auto Answer Calls"
 // in the language the app shows under cx.
 func PrefAutoAnswer(cx *core.Scope) string { return textFor(cx, textPrefAutoAnswer) }
 
@@ -1996,7 +1873,7 @@ func SidetoneHigh(cx *core.Scope) string { return textFor(cx, textSidetoneHigh) 
 // SidetoneHigh is the package's SidetoneHigh in the language of msgs.
 func (msgs Messages) SidetoneHigh() string { return msgs.text(textSidetoneHigh) }
 
-// GroupVoicePower says "Voice, Power & Find"
+// GroupVoicePower says "Voice & Power"
 // in the language the app shows under cx.
 func GroupVoicePower(cx *core.Scope) string { return textFor(cx, textGroupVoicePower) }
 
@@ -2017,7 +1894,7 @@ func VoiceOff(cx *core.Scope) string { return textFor(cx, textVoiceOff) }
 // VoiceOff is the package's VoiceOff in the language of msgs.
 func (msgs Messages) VoiceOff() string { return msgs.text(textVoiceOff) }
 
-// PrefStandby says "Auto-Off Timer"
+// PrefStandby says "Auto-Off"
 // in the language the app shows under cx.
 func PrefStandby(cx *core.Scope) string { return textFor(cx, textPrefStandby) }
 
@@ -2031,54 +1908,68 @@ func StandbyNever(cx *core.Scope) string { return textFor(cx, textStandbyNever) 
 // StandbyNever is the package's StandbyNever in the language of msgs.
 func (msgs Messages) StandbyNever() string { return msgs.text(textStandbyNever) }
 
-// Standby20m says "20m"
+// Standby20m says "20 min"
 // in the language the app shows under cx.
 func Standby20m(cx *core.Scope) string { return textFor(cx, textStandby20m) }
 
 // Standby20m is the package's Standby20m in the language of msgs.
 func (msgs Messages) Standby20m() string { return msgs.text(textStandby20m) }
 
-// Standby1h says "1h"
+// Standby1h says "1 hr"
 // in the language the app shows under cx.
 func Standby1h(cx *core.Scope) string { return textFor(cx, textStandby1h) }
 
 // Standby1h is the package's Standby1h in the language of msgs.
 func (msgs Messages) Standby1h() string { return msgs.text(textStandby1h) }
 
-// Standby3h says "3h"
+// Standby3h says "3 hr"
 // in the language the app shows under cx.
 func Standby3h(cx *core.Scope) string { return textFor(cx, textStandby3h) }
 
 // Standby3h is the package's Standby3h in the language of msgs.
 func (msgs Messages) Standby3h() string { return msgs.text(textStandby3h) }
 
-// PrefChirp says "Find Headphones Chirp"
+// PrefChirp says "Find Headphones"
 // in the language the app shows under cx.
 func PrefChirp(cx *core.Scope) string { return textFor(cx, textPrefChirp) }
 
 // PrefChirp is the package's PrefChirp in the language of msgs.
 func (msgs Messages) PrefChirp() string { return msgs.text(textPrefChirp) }
 
-// ChirpTriggerBtn says "Play Chirp"
+// ChirpTriggerBtn says "Play Sound"
 // in the language the app shows under cx.
 func ChirpTriggerBtn(cx *core.Scope) string { return textFor(cx, textChirpTriggerBtn) }
 
 // ChirpTriggerBtn is the package's ChirpTriggerBtn in the language of msgs.
 func (msgs Messages) ChirpTriggerBtn() string { return msgs.text(textChirpTriggerBtn) }
 
-// ChirpStopBtn says "Stop Chirp"
+// ChirpStopBtn says "Stop"
 // in the language the app shows under cx.
 func ChirpStopBtn(cx *core.Scope) string { return textFor(cx, textChirpStopBtn) }
 
 // ChirpStopBtn is the package's ChirpStopBtn in the language of msgs.
 func (msgs Messages) ChirpStopBtn() string { return msgs.text(textChirpStopBtn) }
 
-// GroupAboutDiag says "About, Patronage & Diagnostics"
+// GroupAboutDiag says "About"
 // in the language the app shows under cx.
 func GroupAboutDiag(cx *core.Scope) string { return textFor(cx, textGroupAboutDiag) }
 
 // GroupAboutDiag is the package's GroupAboutDiag in the language of msgs.
 func (msgs Messages) GroupAboutDiag() string { return msgs.text(textGroupAboutDiag) }
+
+// PrefLanguage says "Language"
+// in the language the app shows under cx.
+func PrefLanguage(cx *core.Scope) string { return textFor(cx, textPrefLanguage) }
+
+// PrefLanguage is the package's PrefLanguage in the language of msgs.
+func (msgs Messages) PrefLanguage() string { return msgs.text(textPrefLanguage) }
+
+// PrefLangSystem says "System"
+// in the language the app shows under cx.
+func PrefLangSystem(cx *core.Scope) string { return textFor(cx, textPrefLangSystem) }
+
+// PrefLangSystem is the package's PrefLangSystem in the language of msgs.
+func (msgs Messages) PrefLangSystem() string { return msgs.text(textPrefLangSystem) }
 
 // PrefDeviceName says "Headphone Name"
 // in the language the app shows under cx.
@@ -2087,49 +1978,35 @@ func PrefDeviceName(cx *core.Scope) string { return textFor(cx, textPrefDeviceNa
 // PrefDeviceName is the package's PrefDeviceName in the language of msgs.
 func (msgs Messages) PrefDeviceName() string { return msgs.text(textPrefDeviceName) }
 
-// RenameSaveBtn says "Update"
+// RenameSaveBtn says "Save"
 // in the language the app shows under cx.
 func RenameSaveBtn(cx *core.Scope) string { return textFor(cx, textRenameSaveBtn) }
 
 // RenameSaveBtn is the package's RenameSaveBtn in the language of msgs.
 func (msgs Messages) RenameSaveBtn() string { return msgs.text(textRenameSaveBtn) }
 
-// PrefSupportTitle says "Support Independent Craft (All Features Free)"
-// in the language the app shows under cx.
-func PrefSupportTitle(cx *core.Scope) string { return textFor(cx, textPrefSupportTitle) }
-
-// PrefSupportTitle is the package's PrefSupportTitle in the language of msgs.
-func (msgs Messages) PrefSupportTitle() string { return msgs.text(textPrefSupportTitle) }
-
-// PrefSupportShortTitle says "Support Indie Craft"
+// PrefSupportShortTitle says "Support Development"
 // in the language the app shows under cx.
 func PrefSupportShortTitle(cx *core.Scope) string { return textFor(cx, textPrefSupportShortTitle) }
 
 // PrefSupportShortTitle is the package's PrefSupportShortTitle in the language of msgs.
 func (msgs Messages) PrefSupportShortTitle() string { return msgs.text(textPrefSupportShortTitle) }
 
-// PrefSupportShortSub says "All controls free"
-// in the language the app shows under cx.
-func PrefSupportShortSub(cx *core.Scope) string { return textFor(cx, textPrefSupportShortSub) }
-
-// PrefSupportShortSub is the package's PrefSupportShortSub in the language of msgs.
-func (msgs Messages) PrefSupportShortSub() string { return msgs.text(textPrefSupportShortSub) }
-
-// PrefSupportThanks says "Thank you for supporting independent craft"
+// PrefSupportThanks says "Thank you for your support"
 // in the language the app shows under cx.
 func PrefSupportThanks(cx *core.Scope) string { return textFor(cx, textPrefSupportThanks) }
 
 // PrefSupportThanks is the package's PrefSupportThanks in the language of msgs.
 func (msgs Messages) PrefSupportThanks() string { return msgs.text(textPrefSupportThanks) }
 
-// PrefSupportBuyBtn says "Lifetime Tip"
+// PrefSupportBuyBtn says "Tip"
 // in the language the app shows under cx.
 func PrefSupportBuyBtn(cx *core.Scope) string { return textFor(cx, textPrefSupportBuyBtn) }
 
 // PrefSupportBuyBtn is the package's PrefSupportBuyBtn in the language of msgs.
 func (msgs Messages) PrefSupportBuyBtn() string { return msgs.text(textPrefSupportBuyBtn) }
 
-// PrefSupportBuyPrice says "Tip · {price}"
+// PrefSupportBuyPrice says "{price}"
 // in the language the app shows under cx.
 func PrefSupportBuyPrice(cx *core.Scope, price string) string {
 	return For(cx).PrefSupportBuyPrice(price)
@@ -2167,25 +2044,25 @@ func (msgs Messages) PrefSupportBuyPrice(price string) string {
 		}
 		switch lang {
 		case "", "en":
-			return "Tip · " + msgs.arg(price)
+			return msgs.arg(price)
 		case "de":
-			return "Trinkgeld · " + price
+			return price
 		case "es":
-			return "Apoyo · " + price
+			return price
 		case "fr":
-			return "Soutien · " + price
+			return price
 		case "ja":
-			return "応援 · " + price
+			return price
 		case "ko":
-			return "후원 · " + price
+			return price
 		case "pl":
-			return "Wsparcie · " + price
+			return price
 		case "ru":
-			return "Поддержка · " + price
+			return price
 		case "zh-Hans":
-			return "赞助 · " + price
+			return price
 		case "zh-Hant":
-			return "贊助 · " + price
+			return price
 		}
 	}
 }
@@ -2197,96 +2074,35 @@ func PrefSupportRestoreBtn(cx *core.Scope) string { return textFor(cx, textPrefS
 // PrefSupportRestoreBtn is the package's PrefSupportRestoreBtn in the language of msgs.
 func (msgs Messages) PrefSupportRestoreBtn() string { return msgs.text(textPrefSupportRestoreBtn) }
 
-// PrefDiagSummary says "{model} · {transport} · {okCount} probes ready"
+// PrefDiagTitle says "Diagnostic Logs"
 // in the language the app shows under cx.
-func PrefDiagSummary(cx *core.Scope, model string, transport string, okCount string) string {
-	return For(cx).PrefDiagSummary(model, transport, okCount)
-}
+func PrefDiagTitle(cx *core.Scope) string { return textFor(cx, textPrefDiagTitle) }
 
-// PrefDiagSummary is the package's PrefDiagSummary in the language of msgs.
-func (msgs Messages) PrefDiagSummary(model string, transport string, okCount string) string {
-	if i18n.IsPseudo(msgs.lang) {
-		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.PrefDiagSummary(model, transport, okCount))
-	}
-	s := supplied.Load()
-	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if lang != "" {
-			if msgs.overlay != nil {
-				if t, ok := msgs.overlay.Format(lang, msgs.hc, "prefDiagSummary", model, transport, okCount); ok {
-					return t
-				}
-			}
-			if s != nil {
-				if f := (*s)[lang].PrefDiagSummary; f != nil {
-					return f(model, transport, okCount)
-				}
-			}
-		} else {
-			if msgs.overlay != nil {
-				if t, ok := msgs.overlay.Format(Source, msgs.hc, "prefDiagSummary", model, transport, okCount); ok {
-					return t
-				}
-			}
-			if s != nil {
-				if f := (*s)[Source].PrefDiagSummary; f != nil {
-					return f(model, transport, okCount)
-				}
-			}
-		}
-		switch lang {
-		case "", "en":
-			return msgs.arg(model) + " · " + msgs.arg(transport) + " · " + msgs.arg(okCount) + " probes ready"
-		case "de":
-			return model + " · " + transport + " · " + okCount + " Antworten ok"
-		case "es":
-			return model + " · " + transport + " · " + okCount + " respuestas ok"
-		case "fr":
-			return model + " · " + transport + " · " + okCount + " sondes actives"
-		case "ja":
-			return model + " · " + transport + " · " + okCount + "項目応答正常"
-		case "ko":
-			return model + " · " + transport + " · " + okCount + "개 응답 정상"
-		case "pl":
-			return model + " · " + transport + " · " + okCount + " odpowiedzi ok"
-		case "ru":
-			return model + " · " + transport + " · " + okCount + " ответов в норме"
-		case "zh-Hans":
-			return model + " · " + transport + " · " + okCount + " 项回包正常"
-		case "zh-Hant":
-			return model + " · " + transport + " · " + okCount + " 項回包正常"
-		}
-	}
-}
+// PrefDiagTitle is the package's PrefDiagTitle in the language of msgs.
+func (msgs Messages) PrefDiagTitle() string { return msgs.text(textPrefDiagTitle) }
 
-// PrefDiagIdleSummary says "No active session · local logs ready"
-// in the language the app shows under cx.
-func PrefDiagIdleSummary(cx *core.Scope) string { return textFor(cx, textPrefDiagIdleSummary) }
-
-// PrefDiagIdleSummary is the package's PrefDiagIdleSummary in the language of msgs.
-func (msgs Messages) PrefDiagIdleSummary() string { return msgs.text(textPrefDiagIdleSummary) }
-
-// ExportDiagBtn says "Export Report"
+// ExportDiagBtn says "Export Logs"
 // in the language the app shows under cx.
 func ExportDiagBtn(cx *core.Scope) string { return textFor(cx, textExportDiagBtn) }
 
 // ExportDiagBtn is the package's ExportDiagBtn in the language of msgs.
 func (msgs Messages) ExportDiagBtn() string { return msgs.text(textExportDiagBtn) }
 
-// ExportDiagDone says "Saved"
+// ExportDiagDone says "Exported"
 // in the language the app shows under cx.
 func ExportDiagDone(cx *core.Scope) string { return textFor(cx, textExportDiagDone) }
 
 // ExportDiagDone is the package's ExportDiagDone in the language of msgs.
 func (msgs Messages) ExportDiagDone() string { return msgs.text(textExportDiagDone) }
 
-// ChirpConfirmTitle says "Confirm headphones are off your ears first"
+// ChirpConfirmTitle says "Take Off Headphones First"
 // in the language the app shows under cx.
 func ChirpConfirmTitle(cx *core.Scope) string { return textFor(cx, textChirpConfirmTitle) }
 
 // ChirpConfirmTitle is the package's ChirpConfirmTitle in the language of msgs.
 func (msgs Messages) ChirpConfirmTitle() string { return msgs.text(textChirpConfirmTitle) }
 
-// ChirpConfirmBody says "The headphones will emit an escalating high-pitched locator tone so you can find them in a bag or couch. Never play while worn."
+// ChirpConfirmBody says "A loud locator tone will play from the headphones."
 // in the language the app shows under cx.
 func ChirpConfirmBody(cx *core.Scope) string { return textFor(cx, textChirpConfirmBody) }
 
@@ -2300,7 +2116,7 @@ func CancelBtn(cx *core.Scope) string { return textFor(cx, textCancelBtn) }
 // CancelBtn is the package's CancelBtn in the language of msgs.
 func (msgs Messages) CancelBtn() string { return msgs.text(textCancelBtn) }
 
-// ChirpConfirmBtn says "Not Worn, Start Chirp"
+// ChirpConfirmBtn says "Play"
 // in the language the app shows under cx.
 func ChirpConfirmBtn(cx *core.Scope) string { return textFor(cx, textChirpConfirmBtn) }
 
@@ -2314,28 +2130,28 @@ func MacPairedHeader(cx *core.Scope) string { return textFor(cx, textMacPairedHe
 // MacPairedHeader is the package's MacPairedHeader in the language of msgs.
 func (msgs Messages) MacPairedHeader() string { return msgs.text(textMacPairedHeader) }
 
-// MacOpenWindowBtn says "Dual-Pane Window ⌘O"
+// MacOpenWindowBtn says "Open Main Window ⌘O"
 // in the language the app shows under cx.
 func MacOpenWindowBtn(cx *core.Scope) string { return textFor(cx, textMacOpenWindowBtn) }
 
 // MacOpenWindowBtn is the package's MacOpenWindowBtn in the language of msgs.
 func (msgs Messages) MacOpenWindowBtn() string { return msgs.text(textMacOpenWindowBtn) }
 
-// MacQuickPrefs says "Quick Prefs"
+// MacQuickPrefs says "Quick Settings"
 // in the language the app shows under cx.
 func MacQuickPrefs(cx *core.Scope) string { return textFor(cx, textMacQuickPrefs) }
 
 // MacQuickPrefs is the package's MacQuickPrefs in the language of msgs.
 func (msgs Messages) MacQuickPrefs() string { return msgs.text(textMacQuickPrefs) }
 
-// MacTrayResident says "Menu Bar Icon"
+// MacTrayResident says "Show in Menu Bar"
 // in the language the app shows under cx.
 func MacTrayResident(cx *core.Scope) string { return textFor(cx, textMacTrayResident) }
 
 // MacTrayResident is the package's MacTrayResident in the language of msgs.
 func (msgs Messages) MacTrayResident() string { return msgs.text(textMacTrayResident) }
 
-// MacQuitMenu says "Quit Bose Connector"
+// MacQuitMenu says "Quit Connector"
 // in the language the app shows under cx.
 func MacQuitMenu(cx *core.Scope) string { return textFor(cx, textMacQuitMenu) }
 

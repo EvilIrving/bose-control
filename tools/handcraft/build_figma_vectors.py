@@ -66,7 +66,7 @@ def main() -> None:
     specs = {
         "wm-letter-title": ("致戴上耳机的你", "pencil", 44.0, 8101),
         "wm-empty-title": ("戴上耳机", "ink", 40.0, 8102),
-        "wm-brand-title": ("Bose Connector", "ink", 36.0, 8103),
+        "wm-brand-title": ("Connector for Bose", "ink", 36.0, 8103),
         "wm-store-1": ("戴上就安静", "ink", 64.0, 8201),
         "wm-store-2": ("纯本地直连", "ink", 64.0, 8202),
         "wm-store-3": ("桌面与菜单栏秒切", "ink", 56.0, 8203),

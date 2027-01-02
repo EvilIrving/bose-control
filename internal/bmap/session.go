@@ -10,13 +10,16 @@ import (
 )
 
 const (
-	MaxInFlight     = 4
-	IdentifyTimeout = 700 * time.Millisecond
-	FastReadTimeout = 500 * time.Millisecond
-	RetryTimeout    = 1000 * time.Millisecond
-	DetailTimeout   = 2000 * time.Millisecond
-	WriteTimeout    = 2000 * time.Millisecond
-	GraceWindow     = 2500 * time.Millisecond // AirSend v5 2.5s transient drop grace window
+	MaxInFlight        = 4
+	IdentifyTimeout    = 700 * time.Millisecond
+	FastReadTimeout    = 500 * time.Millisecond
+	bleWakeTimeout     = 1200 * time.Millisecond
+	bleIdentifyTimeout = 1600 * time.Millisecond
+	bleFastReadTimeout = 1400 * time.Millisecond
+	RetryTimeout       = 1000 * time.Millisecond
+	DetailTimeout      = 2000 * time.Millisecond
+	WriteTimeout       = 2000 * time.Millisecond
+	GraceWindow        = 2500 * time.Millisecond // AirSend v5 2.5s transient drop grace window
 )
 
 type LinkWire interface {
@@ -24,6 +27,10 @@ type LinkWire interface {
 	UseBLESegments() bool
 	SendRaw(chunk []byte) error
 	Close() error
+}
+
+type sizedLinkWire interface {
+	MaxWritePayload() int
 }
 
 // DeviceState is an immutable UI snapshot emitted whenever the headphone reports or confirms state changes.
@@ -279,7 +286,11 @@ func (s *Session) transmit(req *pendingReq) {
 	}
 	var chunks [][]byte
 	if wire.UseBLESegments() {
-		chunks = Segment(req.raw, 19)
+		maxSeg := 19
+		if sw, ok := wire.(sizedLinkWire); ok && sw.MaxWritePayload() > 19 {
+			maxSeg = sw.MaxWritePayload()
+		}
+		chunks = Segment(req.raw, maxSeg)
 	} else {
 		chunks = [][]byte{req.raw}
 	}
@@ -429,22 +440,44 @@ func (s *Session) Snapshot() DeviceState {
 // Stage 1: Identify [0.3] Product ID + [2.2] Battery + [1.2] Name in parallel (<= 700ms).
 // Stage 2: Load profile-supported daily controls in parallel, then fetch slow hardware details & paired source names in background.
 func (s *Session) Bootstrap(ctx context.Context) error {
-	// Stage 1: Send [0.1] BMAP Version (wakes QC35/QC45 too!), [0.3] ProductID, [2.2] Battery, [1.2] Name
-	var wg1 sync.WaitGroup
-	for _, item := range []struct {
+	s.mu.Lock()
+	isBLE := s.wire != nil && s.wire.Kind() == "BLE"
+	s.mu.Unlock()
+
+	idTimeout := IdentifyTimeout
+	fastTimeout := FastReadTimeout
+	if isBLE {
+		idTimeout = bleIdentifyTimeout
+		fastTimeout = bleFastReadTimeout
+		// Official BLE session handshake: wake the headset BMAP processor with [0.1] BMAP Version first
+		// (with 1 fast retry on BLE ATT startup lag) before bursting concurrent queries.
+		if _, err := s.Request(ctx, Get(FBlockProductInfo, FuncBmapVersion), "bmapVersion", bleWakeTimeout); err != nil && ctx.Err() == nil {
+			_, _ = s.Request(ctx, Get(FBlockProductInfo, FuncBmapVersion), "bmapVersionRetry", bleIdentifyTimeout)
+		}
+	}
+
+	// Stage 1: Identify [0.3] ProductID, [2.2] Battery, [1.2] Name (and [0.1] BMAP Version on SPP)
+	stage1Items := []struct {
 		pkt   []byte
 		label string
 	}{
-		{Get(FBlockProductInfo, FuncBmapVersion), "bmapVersion"},
 		{Get(FBlockProductInfo, FuncProductIDVariant), "productId"},
 		{Get(FBlockStatus, FuncBatteryLevel), "battery"},
 		{Get(FBlockSettings, FuncProductName), "productName"},
-	} {
+	}
+	if !isBLE {
+		stage1Items = append([]struct {
+			pkt   []byte
+			label string
+		}{{Get(FBlockProductInfo, FuncBmapVersion), "bmapVersion"}}, stage1Items...)
+	}
+	var wg1 sync.WaitGroup
+	for _, item := range stage1Items {
 		it := item
 		wg1.Add(1)
 		go func() {
 			defer wg1.Done()
-			_, _ = s.Request(ctx, it.pkt, it.label, IdentifyTimeout)
+			_, _ = s.Request(ctx, it.pkt, it.label, idTimeout)
 		}()
 	}
 	wg1.Wait()
@@ -493,7 +526,7 @@ func (s *Session) Bootstrap(ctx context.Context) error {
 		wg2.Add(1)
 		go func() {
 			defer wg2.Done()
-			_, _ = s.Request(ctx, spec.pkt, spec.label, FastReadTimeout)
+			_, _ = s.Request(ctx, spec.pkt, spec.label, fastTimeout)
 		}()
 	}
 	wg2.Wait()
@@ -506,7 +539,7 @@ func (s *Session) Bootstrap(ctx context.Context) error {
 			if ctx.Err() != nil {
 				break
 			}
-			_, err := s.Request(ctx, Get(FBlockAudioModes, FuncModeConfig, idx), fmt.Sprintf("modeSlot_%d", idx), FastReadTimeout)
+			_, err := s.Request(ctx, Get(FBlockAudioModes, FuncModeConfig, idx), fmt.Sprintf("modeSlot_%d", idx), fastTimeout)
 			if err != nil {
 				var pe *PacketError
 				if errors.As(err, &pe) && (pe.Code == 3 || pe.Code == 4 || pe.Code == 5) {
@@ -559,6 +592,11 @@ func (s *Session) applyPacketToState(pkt Packet) {
 	switch pkt.FBlock {
 	case FBlockProductInfo:
 		switch pkt.Func {
+		case FuncBmapVersion:
+			if len(pkt.Payload) > 0 && !s.state.Ready {
+				s.state.Ready = true
+				changed = true
+			}
 		case FuncProductIDVariant:
 			if pid, v, ok := ParseProductID(pkt.Payload); ok {
 				s.state.ProductID = pid

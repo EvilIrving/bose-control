@@ -76,6 +76,9 @@ func (d *androidBTDriver) Start() {
 }
 
 func (d *androidBTDriver) RefreshPeers() {
+	if d.cb.OnScanState != nil {
+		d.cb.OnScanState(true)
+	}
 	d.command("refreshPeers", "")
 }
 
@@ -83,7 +86,30 @@ func (d *androidBTDriver) Connect(peer PeerHeadset) {
 	d.mu.Lock()
 	d.active = peer.ID
 	d.mu.Unlock()
+	if d.cb.OnConnecting != nil {
+		d.cb.OnConnecting(peer)
+	}
 	d.command("connectAddress", peer.Address)
+}
+
+func (d *androidBTDriver) UpdatePeerName(peerID string, name string) {
+	clean := bmap.NormalizeAdvertisingName(name)
+	if clean == "" {
+		return
+	}
+	d.mu.Lock()
+	changed := false
+	for i := range d.peers {
+		if d.peers[i].ID == peerID && d.peers[i].Name != clean {
+			d.peers[i].Name = clean
+			changed = true
+		}
+	}
+	snap := append([]PeerHeadset(nil), d.peers...)
+	d.mu.Unlock()
+	if changed && d.cb.OnPeersChanged != nil {
+		d.cb.OnPeersChanged(snap)
+	}
 }
 
 func (d *androidBTDriver) Disconnect() {
@@ -153,6 +179,9 @@ func (d *androidBTDriver) handleJavaEvent(msg string) {
 		}
 
 	case "OPEN":
+		if d.cb.OnScanState != nil {
+			d.cb.OnScanState(false)
+		}
 		if len(parts) < 4 {
 			return
 		}
@@ -217,6 +246,9 @@ func (d *androidBTDriver) handleJavaEvent(msg string) {
 		}
 
 	case "ERR":
+		if d.cb.OnScanState != nil {
+			d.cb.OnScanState(false)
+		}
 		if len(parts) >= 3 && d.cb.OnError != nil {
 			d.cb.OnError(parts[1], parts[2])
 		}

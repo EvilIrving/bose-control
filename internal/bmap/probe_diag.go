@@ -83,7 +83,7 @@ func (r *ProbeReport) FormatSummary(modelName, profileID, transportKind string) 
 	entries := r.Snapshot()
 	okN, errN, toN, skN := r.Counts()
 	var b strings.Builder
-	fmt.Fprintf(&b, "=== Bose Connector 1.0 Capability Probe Report ===\n")
+	fmt.Fprintf(&b, "=== Connector for Bose 1.0 Capability Probe Report ===\n")
 	fmt.Fprintf(&b, "Generated: %s\n", time.Now().Format(time.RFC3339))
 	fmt.Fprintf(&b, "Model: %s (profile=%s, transport=%s)\n", modelName, profileID, transportKind)
 	fmt.Fprintf(&b, "Summary: ok=%d error=%d timeout=%d skipped=%d\n\n", okN, errN, toN, skN)

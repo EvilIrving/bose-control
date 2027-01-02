@@ -1,11 +1,7 @@
 package main
 
 import (
-	"bytes"
 	"embed"
-	"image"
-	"image/color"
-	"image/png"
 	"path/filepath"
 	"strings"
 	"sync"
@@ -24,17 +20,8 @@ var handdrawnIconsFS embed.FS
 //go:embed assets/handdrawn/devices/*.svg
 var handdrawnDevicesFS embed.FS
 
-//go:embed assets/handdrawn/letter/*.svg
+//go:embed assets/handdrawn/letter/letter-empty-resting.svg
 var handdrawnLetterFS embed.FS
-
-//go:embed assets/handdrawn/letter/stamp-black.png
-var stampBlackPNG []byte
-
-//go:embed assets/handdrawn/letter/stamp-white.png
-var stampWhitePNG []byte
-
-//go:embed assets/handdrawn/letter/stamps/*.png
-var handdrawnStampsFS embed.FS
 
 //go:embed assets/handdrawn/brand/MenuBarTemplate.svg
 var menuBarTemplateSVG []byte
@@ -47,10 +34,6 @@ var (
 	letterLightSVG map[string]*core.SVG
 	letterDarkSVG  map[string]*core.SVG
 	trayIconSVG    *core.SVG
-
-	stampCacheMu   sync.Mutex
-	stampInkCache  map[string][]byte
-	stampDarkCache map[string][]byte
 )
 
 var darkSVGReplacer = strings.NewReplacer(
@@ -127,23 +110,14 @@ func ensureHanddrawnAssets() {
 			}
 		}
 
-		letterLightSVG = make(map[string]*core.SVG, 4)
-		letterDarkSVG = make(map[string]*core.SVG, 4)
-		for _, name := range []string{
-			"letter-step1-bluetooth",
-			"letter-step2-direct-tune",
-			"letter-step3-pure-local",
-			"letter-empty-resting",
-		} {
-			raw, err := handdrawnLetterFS.ReadFile("assets/handdrawn/letter/" + name + ".svg")
-			if err != nil {
-				continue
-			}
+		letterLightSVG = make(map[string]*core.SVG, 1)
+		letterDarkSVG = make(map[string]*core.SVG, 1)
+		if raw, err := handdrawnLetterFS.ReadFile("assets/handdrawn/letter/letter-empty-resting.svg"); err == nil {
 			if lsvg, err := core.ParseSVG(raw); err == nil {
-				letterLightSVG[name] = lsvg
+				letterLightSVG["letter-empty-resting"] = lsvg
 			}
 			if dsvg, err := core.ParseSVG([]byte(darkSVGReplacer.Replace(string(raw)))); err == nil {
-				letterDarkSVG[name] = dsvg
+				letterDarkSVG["letter-empty-resting"] = dsvg
 			}
 		}
 
@@ -153,142 +127,7 @@ func ensureHanddrawnAssets() {
 				trayIconSVG = svg
 			}
 		}
-		stampInkCache = make(map[string][]byte, 10)
-		stampDarkCache = make(map[string][]byte, 10)
 	})
-}
-
-func darkenStampToObsidian(srcPNG []byte) []byte {
-	if len(srcPNG) == 0 {
-		return srcPNG
-	}
-	img, err := png.Decode(bytes.NewReader(srcPNG))
-	if err != nil {
-		return srcPNG
-	}
-	b := img.Bounds()
-	out := image.NewNRGBA(b)
-	for y := b.Min.Y; y < b.Max.Y; y++ {
-		for x := b.Min.X; x < b.Max.X; x++ {
-			c := color.NRGBAModel.Convert(img.At(x, y)).(color.NRGBA)
-			if c.A == 0 {
-				continue
-			}
-			lum := (int(c.R)*299 + int(c.G)*587 + int(c.B)*114) / 1000
-			ink := 255 - lum
-			boosted := min(255, ink*145/100)
-			alpha := uint8((int(c.A) * boosted) / 255)
-			if alpha < 16 && c.A > 180 && lum < 225 {
-				alpha = uint8(min(255, int(c.A)*75/100))
-			}
-			out.SetNRGBA(x, y, color.NRGBA{R: 0x11, G: 0x11, B: 0x11, A: alpha})
-		}
-	}
-	var buf bytes.Buffer
-	if err := png.Encode(&buf, out); err != nil {
-		return srcPNG
-	}
-	return buf.Bytes()
-}
-
-func invertStampToChalk(srcPNG, fallback []byte) []byte {
-	if len(srcPNG) == 0 {
-		return fallback
-	}
-	img, err := png.Decode(bytes.NewReader(srcPNG))
-	if err != nil {
-		return fallback
-	}
-	b := img.Bounds()
-	out := image.NewNRGBA(b)
-	for y := b.Min.Y; y < b.Max.Y; y++ {
-		for x := b.Min.X; x < b.Max.X; x++ {
-			c := color.NRGBAModel.Convert(img.At(x, y)).(color.NRGBA)
-			if c.A == 0 {
-				continue
-			}
-			// Convert dark Xuan-ink strokes to crisp #F5F5F5 chalk white while keeping textured alpha
-			lum := (int(c.R)*299 + int(c.G)*587 + int(c.B)*114) / 1000
-			inkDensity := uint8(255 - lum)
-			alpha := uint8((int(c.A) * int(inkDensity)) / 255)
-			if alpha < 12 && c.A > 180 && lum < 220 {
-				alpha = c.A
-			}
-			out.SetNRGBA(x, y, color.NRGBA{R: 0xF5, G: 0xF5, B: 0xF5, A: alpha})
-		}
-	}
-	var buf bytes.Buffer
-	if err := png.Encode(&buf, out); err != nil {
-		return fallback
-	}
-	return buf.Bytes()
-}
-
-func resolveStampLocaleTag(loc string) string {
-	low := strings.ToLower(strings.ReplaceAll(strings.TrimSpace(loc), "_", "-"))
-	switch {
-	case strings.HasPrefix(low, "zh-hant"), strings.HasPrefix(low, "zh-tw"), strings.HasPrefix(low, "zh-hk"), strings.HasPrefix(low, "zh-mo"):
-		return "zh-Hant"
-	case strings.HasPrefix(low, "zh"):
-		return "zh-Hans"
-	case strings.HasPrefix(low, "ja"):
-		return "ja"
-	case strings.HasPrefix(low, "ko"):
-		return "ko"
-	case strings.HasPrefix(low, "de"):
-		return "de"
-	case strings.HasPrefix(low, "fr"):
-		return "fr"
-	case strings.HasPrefix(low, "es"):
-		return "es"
-	case strings.HasPrefix(low, "pl"):
-		return "pl"
-	case strings.HasPrefix(low, "ru"), strings.HasPrefix(low, "uk"), strings.HasPrefix(low, "be"):
-		return "ru"
-	default:
-		return "en"
-	}
-}
-
-func localizedStampPNG(cx *core.Scope, dark bool) []byte {
-	ensureHanddrawnAssets()
-	loc := ""
-	if cx != nil {
-		loc = cx.Env().Locale()
-	}
-	tag := resolveStampLocaleTag(loc)
-
-	stampCacheMu.Lock()
-	defer stampCacheMu.Unlock()
-
-	if dark {
-		if b, ok := stampDarkCache[tag]; ok && len(b) > 0 {
-			return b
-		}
-	} else {
-		if b, ok := stampInkCache[tag]; ok && len(b) > 0 {
-			return b
-		}
-	}
-
-	raw, err := handdrawnStampsFS.ReadFile("assets/handdrawn/letter/stamps/stamp-" + tag + ".png")
-	if err != nil || len(raw) == 0 {
-		raw, _ = handdrawnStampsFS.ReadFile("assets/handdrawn/letter/stamps/stamp-en.png")
-	}
-	if len(raw) > 0 {
-		ink := darkenStampToObsidian(raw)
-		chalk := invertStampToChalk(raw, stampWhitePNG)
-		stampInkCache[tag] = ink
-		stampDarkCache[tag] = chalk
-		if dark {
-			return chalk
-		}
-		return ink
-	}
-	if dark {
-		return stampWhitePNG
-	}
-	return stampBlackPNG
 }
 
 func handIcon(name string) *core.SVG {

@@ -4,82 +4,159 @@ import (
 	"github.com/nsgo-dev/nsgo/base"
 	"github.com/nsgo-dev/nsgo/core"
 
+	"cain.com/bosecontrol/internal/bmap"
 	"cain.com/bosecontrol/locales"
 )
 
-// renderLetterScreen draws Screen 01 ("给用户的一封信"): white paper monochrome hand-drawn stationery,
-// 3 step illustrations + free-forever card + Xuan-black physical stamp + bottom ink CTA.
-func (a *boseApp) renderLetterScreen(cx *core.Scope, m layoutMetrics) core.Node {
+// renderLetterScreen draws the plain white-paper intro note: three short conversational paragraphs,
+// zero step cards, zero subtitles, zero stamp, with a top-left back button and swipe-back support.
+func (a *boseApp) renderLetterScreen(cx *core.Scope, m layoutMetrics, showBack bool) core.Node {
+	btnSz := core.Points(38)
+	if m.Touch {
+		btnSz = m.MinHit - 2
+	}
+
+	var leftBack core.Node
+	if showBack {
+		leftBack = base.Button{
+			TestID:    "btn-letter-back",
+			LabelFunc: func() string { return locales.BackBtn(cx) },
+			OnPress:   func(core.PressEvent) { a.dismissLetter() },
+			Style: core.Style{
+				Width:          core.Pt(btnSz),
+				Height:         core.Pt(btnSz),
+				CornerRadius:   999,
+				AlignItems:     core.AlignCenter,
+				JustifyContent: core.JustifyCenter,
+			},
+			StyleFunc: func() core.Style { return core.Style{Background: paletteOf(cx).Subtle} },
+			Children: []core.Node{
+				handIconNode("nav-back", 17, func() core.Color { return paletteOf(cx).Ink }),
+			},
+		}
+	} else {
+		leftBack = core.View{Style: core.Style{Width: core.Pt(1)}}
+	}
+
+	topBar := core.View{
+		Style: core.Style{Width: core.Pct(100), AlignItems: core.AlignCenter},
+		Children: []core.Node{
+			core.View{
+				Style: core.Style{
+					Direction:      core.Row,
+					AlignItems:     core.AlignCenter,
+					JustifyContent: core.JustifySpaceBetween,
+					Padding:        core.Symmetric(8, m.PadH),
+					Width:          core.Pct(100),
+					MaxWidth:       core.Pt(singleColumnMaxWidth),
+				},
+				Children: []core.Node{
+					leftBack,
+					base.Button{
+						TestID:    "btn-letter-lang",
+						LabelFunc: func() string { return resolvedLanguageDisplayLabel(cx) },
+						OnPress: func(core.PressEvent) {
+							a.letterLangOpen.Set(!a.letterLangOpen.GetUntracked())
+						},
+						Style: core.Style{
+							Direction:    core.Row,
+							AlignItems:   core.AlignCenter,
+							Gap:          5,
+							Padding:      core.Symmetric(6, 11),
+							CornerRadius: 999,
+							BorderWidth:  1,
+						},
+						StyleFunc: func() core.Style {
+							p := paletteOf(cx)
+							return core.Style{Background: p.Subtle, BorderColor: p.Hairline}
+						},
+						Children: []core.Node{
+							handIconNode("nav-language", 14, func() core.Color { return paletteOf(cx).Ink }),
+							core.Text{
+								ContentFunc: func() string { return resolvedLanguageDisplayLabel(cx) },
+								Style:       core.Style{FontSize: 12, FontWeight: core.FontWeightMedium},
+								StyleFunc:   func() core.Style { return core.Style{Color: paletteOf(cx).Ink} },
+							},
+						},
+					},
+				},
+			},
+			core.Dynamic(func(cx *core.Scope) core.Node {
+				if !a.letterLangOpen.Get() {
+					return nil
+				}
+				curLoc := a.appLocale.Get()
+				chips := make([]core.Node, 0, len(supportedAppLanguages)+1)
+				chips = append(chips, a.renderSmallChoicePill(cx, "letter-lang-system", func() string { return locales.PrefLangSystem(cx) }, curLoc == "", func() {
+					a.setAppLocale("")
+				}))
+				for _, item := range supportedAppLanguages {
+					opt := item
+					chips = append(chips, a.renderSmallChoicePill(cx, "letter-lang-"+opt.Code, func() string { return opt.Label }, curLoc == opt.Code, func() {
+						a.setAppLocale(opt.Code)
+					}))
+				}
+				return core.View{
+					TestID: "letter-lang-picker",
+					Style: core.Style{
+						Direction: core.Row,
+						Wrap:      core.Wrap,
+						Gap:       6,
+						Padding:   core.Edges{Top: 2, Right: m.PadH, Bottom: 8, Left: m.PadH},
+						Width:     core.Pct(100),
+						MaxWidth:  core.Pt(singleColumnMaxWidth),
+					},
+					Children: chips,
+				}
+			}),
+		},
+	}
+
+	para := func(fn func() string) core.Node {
+		return core.Text{
+			ContentFunc: fn,
+			Style:       core.Style{FontSize: 15, LineHeight: 24},
+			StyleFunc:   func() core.Style { return core.Style{Color: paletteOf(cx).Ink} },
+		}
+	}
+
 	return core.View{
 		TestID: "screen-letter",
-		Style:  core.Style{Direction: core.Column, Width: core.Pct(100), Height: core.Pct(100)},
+		Style:  core.Style{Direction: core.Column, AlignItems: core.AlignCenter, Width: core.Pct(100), Height: core.Pct(100)},
 		StyleFunc: func() core.Style {
 			return core.Style{Background: paletteOf(cx).Canvas}
 		},
 		Children: []core.Node{
+			topBar,
 			core.Scroll{
 				HideIndicator: true,
 				Style:         core.Style{FlexGrow: 1, Width: core.Pct(100)},
 				Children: []core.Node{
 					core.View{
-						Style: core.Style{
-							Direction: core.Column,
-							Padding:   core.Edges{Top: 20, Right: 22, Bottom: 16, Left: 22},
-							Gap:       13,
-							MaxWidth:  core.Pt(520),
-						},
+						Style: core.Style{Width: core.Pct(100), AlignItems: core.AlignCenter},
 						Children: []core.Node{
-							core.Text{
-								TestID:      "letter-title",
-								ContentFunc: func() string { return locales.LetterTitle(cx) },
-								Style: core.Style{
-									FontFamily: a.sketchFont,
-									FontSize:   26,
-									FontWeight: core.FontWeightBold,
-								},
-								StyleFunc: func() core.Style { return core.Style{Color: paletteOf(cx).Ink} },
-							},
-							core.Text{
-								ContentFunc: func() string { return locales.LetterIntro(cx) },
-								Style:       core.Style{FontSize: 13, LineHeight: 20},
-								StyleFunc:   func() core.Style { return core.Style{Color: paletteOf(cx).Secondary} },
-							},
-							a.renderLetterIllustrationCard(cx, "letter-step1-bluetooth",
-								func() string { return locales.LetterStep1Title(cx) },
-								func() string { return locales.LetterStep1Desc(cx) }),
-							a.renderLetterIllustrationCard(cx, "letter-step2-direct-tune",
-								func() string { return locales.LetterStep2Title(cx) },
-								func() string { return locales.LetterStep2Desc(cx) }),
-							a.renderLetterIllustrationCard(cx, "letter-step3-pure-local",
-								func() string { return locales.LetterStep3Title(cx) },
-								func() string { return locales.LetterStep3Desc(cx) }),
-							a.renderLetterFreeCard(cx),
 							core.View{
 								Style: core.Style{
-									Direction:      core.Row,
-									AlignItems:     core.AlignCenter,
-									JustifyContent: core.JustifySpaceBetween,
-									Padding:        core.Edges{Top: 6, Bottom: 2},
+									Direction: core.Column,
+									Padding:   core.Edges{Top: 14, Right: 24, Bottom: 20, Left: 24},
+									Gap:       16,
+									Width:     core.Pct(100),
+									MaxWidth:  core.Pt(480),
 								},
 								Children: []core.Node{
 									core.Text{
-										ContentFunc: func() string { return locales.LetterSign(cx) },
-										Style:       core.Style{FontSize: 12.5, FontWeight: core.FontWeightMedium},
-										StyleFunc:   func() core.Style { return core.Style{Color: paletteOf(cx).Secondary} },
+										TestID:      "letter-title",
+										ContentFunc: func() string { return locales.LetterTitle(cx) },
+										Style: core.Style{
+											FontFamily: a.sketchFont,
+											FontSize:   23,
+											FontWeight: core.FontWeightBold,
+										},
+										StyleFunc: func() core.Style { return core.Style{Color: paletteOf(cx).Ink} },
 									},
-									core.Dynamic(func(cx *core.Scope) core.Node {
-										p := paletteOf(cx)
-										stampBytes := localizedStampPNG(cx, p.Dark)
-										return core.Image{
-											TestID: "letter-stamp",
-											Source: core.ImageSource{Data: stampBytes},
-											Style: core.Style{
-												Width:     core.Pt(98),
-												Height:    core.Pt(98),
-												Transform: core.Transform{Rotate: -4},
-											},
-										}
-									}),
+									para(func() string { return locales.LetterBody1(cx) }),
+									para(func() string { return locales.LetterBody2(cx) }),
+									para(func() string { return locales.LetterBody3(cx) }),
 								},
 							},
 						},
@@ -87,7 +164,7 @@ func (a *boseApp) renderLetterScreen(cx *core.Scope, m layoutMetrics) core.Node 
 				},
 			},
 			core.View{
-				Style: core.Style{Padding: core.Edges{Top: 8, Right: 22, Bottom: 18, Left: 22}},
+				Style: core.Style{Padding: core.Edges{Top: 8, Right: 24, Bottom: 20, Left: 24}, MaxWidth: core.Pt(480), Width: core.Pct(100)},
 				Children: []core.Node{
 					base.Button{
 						TestID:    "btn-letter-start",
@@ -119,204 +196,133 @@ func (a *boseApp) renderLetterScreen(cx *core.Scope, m layoutMetrics) core.Node 
 	}
 }
 
-func (a *boseApp) renderLetterIllustrationCard(cx *core.Scope, artName string, titleFn, descFn func() string) core.Node {
-	return core.View{
-		Style: core.Style{
-			Direction:    core.Row,
-			AlignItems:   core.AlignCenter,
-			Gap:          12,
-			Padding:      core.Symmetric(12, 12),
-			CornerRadius: 14,
-			BorderCurve:  core.BorderCurveContinuous,
-			BorderWidth:  1,
-		},
-		StyleFunc: func() core.Style {
-			p := paletteOf(cx)
-			return core.Style{Background: p.Subtle, BorderColor: p.Hairline}
-		},
-		Children: []core.Node{
-			core.SVGView{
-				SVGFunc: func() *core.SVG {
-					return letterIllustrationSVG(artName, paletteOf(cx).Dark)
-				},
-				Style: core.Style{Width: core.Pt(88), Height: core.Pt(56), FlexShrink: core.NoShrink},
-			},
-			core.View{
-				Style: core.Style{Direction: core.Column, Gap: 3, FlexGrow: 1, FlexShrink: core.Shrink(1), MinWidth: core.Pt(0)},
-				Children: []core.Node{
-					core.Text{
-						ContentFunc: titleFn,
-						Style:       core.Style{FontSize: 13.5, FontWeight: core.FontWeightBold},
-						StyleFunc:   func() core.Style { return core.Style{Color: paletteOf(cx).Ink} },
-					},
-					core.Text{
-						ContentFunc: descFn,
-						Style:       core.Style{FontSize: 11.5, LineHeight: 16.5},
-						StyleFunc:   func() core.Style { return core.Style{Color: paletteOf(cx).Secondary} },
-					},
-				},
-			},
-		},
-	}
-}
-
-func (a *boseApp) renderLetterFreeCard(cx *core.Scope) core.Node {
-	return core.View{
-		Style: core.Style{
-			Direction:    core.Row,
-			AlignItems:   core.AlignCenter,
-			Gap:          12,
-			Padding:      core.Symmetric(12, 12),
-			CornerRadius: 14,
-			BorderCurve:  core.BorderCurveContinuous,
-			BorderWidth:  1,
-		},
-		StyleFunc: func() core.Style {
-			p := paletteOf(cx)
-			return core.Style{Background: p.Subtle, BorderColor: p.Hairline}
-		},
-		Children: []core.Node{
-			core.View{
-				Style: core.Style{
-					Width:          core.Pt(88),
-					Height:         core.Pt(52),
-					CornerRadius:   10,
-					BorderWidth:    1,
-					Direction:      core.Row,
-					AlignItems:     core.AlignCenter,
-					JustifyContent: core.JustifyCenter,
-					Gap:            5,
-					FlexShrink:     core.NoShrink,
-				},
-				StyleFunc: func() core.Style {
-					p := paletteOf(cx)
-					return core.Style{Background: p.Canvas, BorderColor: p.Hairline}
-				},
-				Children: []core.Node{
-					handIconNode("status-offline-shield", 22, func() core.Color { return paletteOf(cx).Ink }),
-					core.Text{
-						Content:   "FREE",
-						Style:     core.Style{FontFamily: a.sketchFont, FontSize: 13, FontWeight: core.FontWeightBold},
-						StyleFunc: func() core.Style { return core.Style{Color: paletteOf(cx).Ink} },
-					},
-				},
-			},
-			core.View{
-				Style: core.Style{Direction: core.Column, Gap: 3, FlexGrow: 1, FlexShrink: core.Shrink(1), MinWidth: core.Pt(0)},
-				Children: []core.Node{
-					core.Text{
-						ContentFunc: func() string { return locales.LetterFreeTitle(cx) },
-						Style:       core.Style{FontSize: 13.5, FontWeight: core.FontWeightBold},
-						StyleFunc:   func() core.Style { return core.Style{Color: paletteOf(cx).Ink} },
-					},
-					core.Text{
-						ContentFunc: func() string { return locales.LetterFreeDesc(cx) },
-						Style:       core.Style{FontSize: 11.5, LineHeight: 16.5},
-						StyleFunc:   func() core.Style { return core.Style{Color: paletteOf(cx).Secondary} },
-					},
-				},
-			},
-		},
-	}
-}
-
-// renderWaitingEmptyBody draws Screen 02 ("等待连接与重连宽限") underneath the consistent PeerTopBar.
+// renderWaitingEmptyBody draws the unconnected or connecting state underneath PeerTopBar:
+// live scanning / connecting feedback when discovering a headset, or a single self-explanatory resting prompt.
 func (a *boseApp) renderWaitingEmptyBody(cx *core.Scope, m layoutMetrics) core.Node {
-	return core.View{
-		TestID: "screen-waiting",
-		Style: core.Style{
-			Direction:      core.Column,
-			FlexGrow:       1,
-			Width:          core.Pct(100),
-			AlignItems:     core.AlignCenter,
-			JustifyContent: core.JustifyCenter,
-			Padding:        core.Symmetric(24, 28),
-			Gap:            16,
-		},
-		Children: []core.Node{
-			core.SVGView{
+	return core.Dynamic(func(cx *core.Scope) core.Node {
+		connectingID := a.btConnectingID.Get()
+		connectingName := a.btConnectingName.Get()
+		scanning := a.btScanning.Get()
+		isConnecting := connectingID != ""
+		if isConnecting && connectingName == "" {
+			connectingName = locales.AppName(cx)
+		}
+
+		var illustration core.Node
+		if isConnecting {
+			sil, _ := bmap.InferSilhouetteByName(connectingName)
+			illustration = core.SVGView{
+				SVGFunc: func() *core.SVG {
+					return deviceIllustrationSVG(sil, paletteOf(cx).Dark)
+				},
+				Style: core.Style{Width: core.Pt(188), Height: core.Pt(120)},
+			}
+		} else {
+			illustration = core.SVGView{
 				SVGFunc: func() *core.SVG {
 					return letterIllustrationSVG("letter-empty-resting", paletteOf(cx).Dark)
 				},
-				Style: core.Style{Width: core.Pt(236), Height: core.Pt(144)},
-			},
-			core.Text{
-				ContentFunc: func() string { return locales.EmptyTitle(cx) },
-				Style: core.Style{
-					FontFamily: a.sketchFont,
-					FontSize:   25,
-					FontWeight: core.FontWeightBold,
-					TextAlign:  core.TextAlignCenter,
+				Style: core.Style{Width: core.Pt(204), Height: core.Pt(124)},
+			}
+		}
+
+		titleFn := func() string {
+			if isConnecting {
+				return locales.ConnectingHeadphones(cx, connectingName)
+			}
+			if scanning {
+				return locales.SearchingHeadphones(cx)
+			}
+			return locales.EmptyTitle(cx)
+		}
+
+		var actions []core.Node
+		if !isConnecting {
+			actions = append(actions, base.Button{
+				TestID:    "btn-open-system-bt",
+				LabelFunc: func() string { return locales.OpenBluetoothBtn(cx) },
+				OnPress: func(core.PressEvent) {
+					if a.bt != nil {
+						a.bt.OpenSystemBluetoothSettings()
+					}
 				},
-				StyleFunc: func() core.Style { return core.Style{Color: paletteOf(cx).Ink} },
-			},
-			core.Text{
-				ContentFunc: func() string { return locales.EmptyBody(cx) },
 				Style: core.Style{
-					FontSize:   13,
-					LineHeight: 20,
-					TextAlign:  core.TextAlignCenter,
-					MaxWidth:   core.Pt(310),
+					MinHeight:      core.Pt(max(44, m.MinHit)),
+					Padding:        core.Symmetric(10, 20),
+					CornerRadius:   999,
+					AlignItems:     core.AlignCenter,
+					JustifyContent: core.JustifyCenter,
 				},
-				StyleFunc: func() core.Style { return core.Style{Color: paletteOf(cx).Secondary} },
-			},
-			core.View{
-				Style: core.Style{Direction: core.Row, Gap: 10, AlignItems: core.AlignCenter},
+				StyleFunc: func() core.Style { return core.Style{Background: paletteOf(cx).FillActive} },
 				Children: []core.Node{
-					base.Button{
-						TestID:    "btn-open-system-bt",
-						LabelFunc: func() string { return locales.OpenBluetoothBtn(cx) },
-						OnPress: func(core.PressEvent) {
-							if a.bt != nil {
-								a.bt.OpenSystemBluetoothSettings()
-							}
-						},
-						Style: core.Style{
-							MinHeight:      core.Pt(max(44, m.MinHit)),
-							Padding:        core.Symmetric(10, 20),
-							CornerRadius:   999,
-							AlignItems:     core.AlignCenter,
-							JustifyContent: core.JustifyCenter,
-						},
-						StyleFunc: func() core.Style { return core.Style{Background: paletteOf(cx).FillActive} },
-						Children: []core.Node{
-							core.Text{
-								ContentFunc: func() string { return locales.OpenBluetoothBtn(cx) },
-								Style:       core.Style{FontSize: 13.5, FontWeight: core.FontWeightBold},
-								StyleFunc:   func() core.Style { return core.Style{Color: paletteOf(cx).OnFill} },
-							},
-						},
-					},
-					base.Button{
-						TestID:    "btn-scan-now",
-						LabelFunc: func() string { return locales.ScanNowBtn(cx) },
-						OnPress: func(core.PressEvent) {
-							if a.bt != nil {
-								a.bt.RefreshPeers()
-							}
-						},
-						Style: core.Style{
-							MinHeight:      core.Pt(max(44, m.MinHit)),
-							Padding:        core.Symmetric(10, 16),
-							CornerRadius:   999,
-							BorderWidth:    1,
-							AlignItems:     core.AlignCenter,
-							JustifyContent: core.JustifyCenter,
-						},
-						StyleFunc: func() core.Style {
-							p := paletteOf(cx)
-							return core.Style{Background: p.Subtle, BorderColor: p.Hairline}
-						},
-						Children: []core.Node{
-							core.Text{
-								ContentFunc: func() string { return locales.ScanNowBtn(cx) },
-								Style:       core.Style{FontSize: 13, FontWeight: core.FontWeightMedium},
-								StyleFunc:   func() core.Style { return core.Style{Color: paletteOf(cx).Ink} },
-							},
-						},
+					core.Text{
+						ContentFunc: func() string { return locales.OpenBluetoothBtn(cx) },
+						Style:       core.Style{FontSize: 13.5, FontWeight: core.FontWeightBold},
+						StyleFunc:   func() core.Style { return core.Style{Color: paletteOf(cx).OnFill} },
 					},
 				},
+			})
+		}
+		actions = append(actions, base.Button{
+			TestID:    "btn-scan-now",
+			LabelFunc: func() string { return locales.ScanNowBtn(cx) },
+			OnPress: func(core.PressEvent) {
+				a.rescanAction()
 			},
-		},
-	}
+			Style: core.Style{
+				MinHeight:      core.Pt(max(44, m.MinHit)),
+				Padding:        core.Symmetric(10, 16),
+				CornerRadius:   999,
+				BorderWidth:    1,
+				AlignItems:     core.AlignCenter,
+				JustifyContent: core.JustifyCenter,
+			},
+			StyleFunc: func() core.Style {
+				p := paletteOf(cx)
+				if scanning {
+					return core.Style{Background: p.Subtle, BorderColor: p.BorderInk}
+				}
+				return core.Style{Background: p.Subtle, BorderColor: p.Hairline}
+			},
+			Children: []core.Node{
+				core.Text{
+					ContentFunc: func() string { return locales.ScanNowBtn(cx) },
+					Style:       core.Style{FontSize: 13, FontWeight: core.FontWeightMedium},
+					StyleFunc:   func() core.Style { return core.Style{Color: paletteOf(cx).Ink} },
+				},
+			},
+		})
+
+		return core.View{
+			TestID: "screen-waiting",
+			Style: core.Style{
+				Direction:      core.Column,
+				FlexGrow:       1,
+				Width:          core.Pct(100),
+				AlignItems:     core.AlignCenter,
+				JustifyContent: core.JustifyCenter,
+				Padding:        core.Symmetric(24, 28),
+				Gap:            18,
+			},
+			Children: []core.Node{
+				illustration,
+				core.Text{
+					TestID:      "waiting-status-title",
+					ContentFunc: titleFn,
+					Style: core.Style{
+						FontFamily: a.sketchFont,
+						FontSize:   16,
+						FontWeight: core.FontWeightBold,
+						TextAlign:  core.TextAlignCenter,
+						MaxWidth:   core.Pt(300),
+					},
+					StyleFunc: func() core.Style { return core.Style{Color: paletteOf(cx).Ink} },
+				},
+				core.View{
+					Style:    core.Style{Direction: core.Row, Gap: 10, AlignItems: core.AlignCenter},
+					Children: actions,
+				},
+			},
+		}
+	})
 }
