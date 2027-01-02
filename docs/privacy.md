@@ -28,7 +28,7 @@ Connector for Bose 是一款不设账号、不联网的本地蓝牙耳机控制�
 
 ## 联系方式
 
-政策更新会直接同步至本页面。如有疑问，可在 GitHub 提交 Issue：
+政策更新会直接同步至本页面。如有疑问，可发邮件至 `jescain2024@gmail.com` 或在 GitHub 提交 Issue：
 <https://github.com/EvilIrving/bose-control/issues>
 
 ---
@@ -63,5 +63,5 @@ Diagnostic logs contain headphone model info and packet bytes. They are never up
 
 ## Contact
 
-Updates to this policy are published in this file. For questions, open an issue at:
+Updates to this policy are published in this file. For questions, email `jescain2024@gmail.com` or open an issue at:
 <https://github.com/EvilIrving/bose-control/issues>

@@ -16,6 +16,7 @@ icon:
     monochrome: assets/mobile/android-foreground.png
 
 macos:
+  category: public.app-category.utilities
   dmg_icon: assets/handdrawn/brand/AppIcon.icns
 
 launch_screen:
