@@ -1,0 +1,760 @@
+{
+  "products": [
+    {
+      "name": "Isaac",
+      "bleValue": 0,
+      "productId": 16394,
+      "originalName": "Bose AE2 SoundLink",
+      "productIdHex": "0x400A"
+    },
+    {
+      "name": "Stetson",
+      "bleValue": -1,
+      "productId": 16405,
+      "originalName": "Bose Hearphones",
+      "productIdHex": "0x4015"
+    },
+    {
+      "name": "Wolfcastle",
+      "bleValue": 1,
+      "productId": 16396,
+      "originalName": "Bose QuietComfort 35",
+      "productIdHex": "0x400C"
+    },
+    {
+      "name": "Ice",
+      "bleValue": 2,
+      "productId": 16402,
+      "originalName": "Bose SoundSport",
+      "productIdHex": "0x4012"
+    },
+    {
+      "name": "Foreman",
+      "bleValue": 5,
+      "productId": 16397,
+      "originalName": "Bose SoundLink Color II",
+      "productIdHex": "0x400D"
+    },
+    {
+      "name": "Powder",
+      "bleValue": 4,
+      "productId": 16404,
+      "originalName": "Bose QuietControl 30",
+      "productIdHex": "0x4014"
+    },
+    {
+      "name": "Flurry",
+      "bleValue": 3,
+      "productId": 16403,
+      "originalName": "Bose SoundSport Pulse",
+      "productIdHex": "0x4013"
+    },
+    {
+      "name": "Harvey",
+      "bleValue": 7,
+      "productId": 16401,
+      "originalName": "Bose Revolve+ Soundlink",
+      "productIdHex": "0x4011"
+    },
+    {
+      "name": "Folgers",
+      "bleValue": 6,
+      "productId": 16400,
+      "originalName": "Bose Revolve Soundlink",
+      "productIdHex": "0x4010"
+    },
+    {
+      "name": "Kleos",
+      "bleValue": 8,
+      "productId": 16407,
+      "originalName": "Bose SoundWear",
+      "productIdHex": "0x4017"
+    },
+    {
+      "name": "Levi",
+      "bleValue": 10,
+      "productId": 16408,
+      "originalName": "Bose SoundSport Free",
+      "productIdHex": "0x4018"
+    },
+    {
+      "name": "LeviSlave",
+      "bleValue": 11,
+      "productId": 16409,
+      "originalName": "Bose SoundSport Free",
+      "productIdHex": "0x4019"
+    },
+    {
+      "name": "Minnow",
+      "bleValue": 12,
+      "productId": 16418,
+      "originalName": "Bose SoundLink Micro",
+      "productIdHex": "0x4022"
+    },
+    {
+      "name": "Baywolf",
+      "bleValue": 9,
+      "productId": 16416,
+      "originalName": "Bose QuietComfort 35 Series 2",
+      "productIdHex": "0x4020"
+    },
+    {
+      "name": "Atlas",
+      "bleValue": 13,
+      "productId": 16417,
+      "originalName": "Bose Aviation Headset",
+      "productIdHex": "0x4021"
+    },
+    {
+      "name": "Bb2",
+      "bleValue": 14,
+      "productId": 6258,
+      "originalName": "Bosebuild 2",
+      "productIdHex": "0x1872"
+    },
+    {
+      "name": "Goodyear",
+      "bleValue": 15,
+      "productId": 16420,
+      "originalName": "Bose NC 700 Headphones",
+      "productIdHex": "0x4024"
+    },
+    {
+      "name": "Rio",
+      "bleValue": -1,
+      "productId": 16421,
+      "originalName": "Rio",
+      "productIdHex": "0x4025"
+    },
+    {
+      "name": "Eddie",
+      "bleValue": 16,
+      "productId": 16422,
+      "originalName": "Bose Home Speaker 500",
+      "productIdHex": "0x4026"
+    },
+    {
+      "name": "Professor",
+      "bleValue": 17,
+      "productId": 16423,
+      "originalName": "Bose Soundbar 500",
+      "productIdHex": "0x4027"
+    },
+    {
+      "name": "GingerCheevers",
+      "bleValue": 18,
+      "productId": 16424,
+      "originalName": "Bose Soundbar 700",
+      "productIdHex": "0x4028"
+    },
+    {
+      "name": "SanDiego",
+      "bleValue": 41,
+      "productId": 16445,
+      "originalName": "Bose Soundbar 300",
+      "productIdHex": "0x403D"
+    },
+    {
+      "name": "Exeter",
+      "bleValue": 42,
+      "productId": 16446,
+      "originalName": "Bose Music Amplifier",
+      "productIdHex": "0x403E"
+    },
+    {
+      "name": "Woobie",
+      "bleValue": 19,
+      "productId": 16425,
+      "originalName": "Woobie",
+      "productIdHex": "0x4029"
+    },
+    {
+      "name": "Flipper",
+      "bleValue": 20,
+      "productId": 16426,
+      "originalName": "Bose Home Speaker 300",
+      "productIdHex": "0x402A"
+    },
+    {
+      "name": "Chibi",
+      "bleValue": 21,
+      "productId": 41489,
+      "originalName": "Chibi",
+      "productIdHex": "0xA211"
+    },
+    {
+      "name": "Celine",
+      "bleValue": 22,
+      "productId": 16428,
+      "originalName": "Bose Frames",
+      "productIdHex": "0x402C"
+    },
+    {
+      "name": "CelineIi",
+      "bleValue": 32,
+      "productId": 16460,
+      "originalName": "Bose Frames",
+      "productIdHex": "0x404C"
+    },
+    {
+      "name": "Taylor",
+      "bleValue": 23,
+      "productId": 16435,
+      "originalName": "Bose Portable Home Speaker",
+      "productIdHex": "0x4033"
+    },
+    {
+      "name": "EddieClub",
+      "bleValue": 24,
+      "productId": 16433,
+      "originalName": "Bose Home Speaker 450",
+      "productIdHex": "0x4031"
+    },
+    {
+      "name": "Angus",
+      "bleValue": 51,
+      "productId": 2381,
+      "originalName": "Bose Smart Soundbar 900",
+      "productIdHex": "0x094D"
+    },
+    {
+      "name": "AngusChina",
+      "bleValue": 62,
+      "productId": 6259,
+      "originalName": "Bose Soundbar 850",
+      "productIdHex": "0x1873"
+    },
+    {
+      "name": "Duran",
+      "bleValue": 55,
+      "productId": 16441,
+      "originalName": "Bose QC 45",
+      "productIdHex": "0x4039"
+    },
+    {
+      "name": "Zakim",
+      "bleValue": 60,
+      "productId": 2380,
+      "originalName": "Bose Zakim",
+      "productIdHex": "0x094C"
+    },
+    {
+      "name": "Malcolm",
+      "bleValue": 61,
+      "productId": 2382,
+      "originalName": "Bose Smart Soundbar 600",
+      "productIdHex": "0x094E"
+    },
+    {
+      "name": "MalcolmClub",
+      "bleValue": 64,
+      "productId": 6261,
+      "originalName": "Bose Soundbar 550",
+      "productIdHex": "0x1875"
+    },
+    {
+      "name": "MalcolmChina",
+      "bleValue": 63,
+      "productId": 6260,
+      "originalName": "Bose Soundbar 550",
+      "productIdHex": "0x1874"
+    },
+    {
+      "name": "Stevie",
+      "bleValue": 68,
+      "productId": 16489,
+      "originalName": "Bose Smart Ultra Soundbar",
+      "productIdHex": "0x4069"
+    },
+    {
+      "name": "StevieClub",
+      "bleValue": 70,
+      "productId": 16496,
+      "originalName": "Stevie Club",
+      "productIdHex": "0x4070"
+    },
+    {
+      "name": "StevieChina",
+      "bleValue": 69,
+      "productId": 16497,
+      "originalName": "Bose Ultra Soundbar",
+      "productIdHex": "0x4071"
+    },
+    {
+      "name": "Prince",
+      "bleValue": 71,
+      "productId": 16501,
+      "originalName": "Bose QuietComfort Headphones",
+      "productIdHex": "0x4075"
+    },
+    {
+      "name": "LamarrSb",
+      "bleValue": 72,
+      "productId": 16512,
+      "originalName": "Lamarr Smart Soundbar",
+      "productIdHex": "0x4080"
+    },
+    {
+      "name": "LamarrSs",
+      "bleValue": 73,
+      "productId": 16503,
+      "originalName": "Lamarr Smart Speaker",
+      "productIdHex": "0x4077"
+    },
+    {
+      "name": "Luca",
+      "bleValue": 74,
+      "productId": 16504,
+      "originalName": "Bose LS Ultra Soundbar",
+      "productIdHex": "0x4078"
+    },
+    {
+      "name": "LucaChina",
+      "bleValue": 78,
+      "productId": 16529,
+      "originalName": "Bose LS Ultra Soundbar",
+      "productIdHex": "0x4091"
+    },
+    {
+      "name": "Donnie",
+      "bleValue": 75,
+      "productId": 16505,
+      "originalName": "Bose LS Ultra Speaker",
+      "productIdHex": "0x4079"
+    },
+    {
+      "name": "DonnieChina",
+      "bleValue": 79,
+      "productId": 16530,
+      "originalName": "Bose LS Ultra Speaker",
+      "productIdHex": "0x4092"
+    },
+    {
+      "name": "Paulie",
+      "bleValue": 77,
+      "productId": 16519,
+      "originalName": "Bose LS Ultra Subwoofer",
+      "productIdHex": "0x4087"
+    },
+    {
+      "name": "PaulieChina",
+      "bleValue": 80,
+      "productId": 16531,
+      "originalName": "Bose LS Ultra Subwoofer",
+      "productIdHex": "0x4093"
+    },
+    {
+      "name": "Abasi",
+      "bleValue": 81,
+      "productId": 16532,
+      "originalName": "Bose Abasi",
+      "productIdHex": "0x4094"
+    },
+    {
+      "name": "AbasiChina",
+      "bleValue": 82,
+      "productId": 16533,
+      "originalName": "Bose Abasi China",
+      "productIdHex": "0x4095"
+    },
+    {
+      "name": "AbasiClub",
+      "bleValue": 83,
+      "productId": 16534,
+      "originalName": "Bose Abasi Club",
+      "productIdHex": "0x4096"
+    },
+    {
+      "name": "RevelLeft",
+      "bleValue": 26,
+      "productId": 16429,
+      "originalName": "Bose Sport Earbuds",
+      "productIdHex": "0x402D"
+    },
+    {
+      "name": "RevelRight",
+      "bleValue": 25,
+      "productId": 16429,
+      "originalName": "Bose Sport Earbuds",
+      "productIdHex": "0x402D"
+    },
+    {
+      "name": "RevelCase",
+      "bleValue": 27,
+      "productId": 16430,
+      "originalName": "Bose Sport Earbuds",
+      "productIdHex": "0x402E"
+    },
+    {
+      "name": "LandoLeft",
+      "bleValue": 29,
+      "productId": 16431,
+      "originalName": "Bose QuietComfort Earbuds",
+      "productIdHex": "0x402F"
+    },
+    {
+      "name": "LandoRight",
+      "bleValue": 28,
+      "productId": 16431,
+      "originalName": "Bose QuietComfort Earbuds",
+      "productIdHex": "0x402F"
+    },
+    {
+      "name": "LandoCase",
+      "bleValue": 30,
+      "productId": 16432,
+      "originalName": "Bose QuietComfort Earbuds",
+      "productIdHex": "0x4030"
+    },
+    {
+      "name": "GwenLeftHook",
+      "bleValue": 34,
+      "productId": 16442,
+      "originalName": "Bose Sport Open Earbuds",
+      "productIdHex": "0x403A"
+    },
+    {
+      "name": "GwenRightHook",
+      "bleValue": 33,
+      "productId": 16442,
+      "originalName": "Bose Sport Open Earbuds",
+      "productIdHex": "0x403A"
+    },
+    {
+      "name": "Olivia",
+      "bleValue": 44,
+      "productId": 16480,
+      "originalName": "Bose Frames",
+      "productIdHex": "0x4060"
+    },
+    {
+      "name": "Vedder",
+      "bleValue": 45,
+      "productId": 16481,
+      "originalName": "Bose Frames",
+      "productIdHex": "0x4061"
+    },
+    {
+      "name": "Grandprix",
+      "bleValue": 36,
+      "productId": 41728,
+      "originalName": "Bose L1 Pro",
+      "productIdHex": "0xA300"
+    },
+    {
+      "name": "Babyyoda",
+      "bleValue": 56,
+      "productId": 41491,
+      "originalName": "Bose S1 Pro+",
+      "productIdHex": "0xA213"
+    },
+    {
+      "name": "BeanieDev",
+      "bleValue": -1,
+      "productId": 16427,
+      "originalName": "Bose Hearphones II",
+      "productIdHex": "0x402B"
+    },
+    {
+      "name": "BudliteDev",
+      "bleValue": -1,
+      "productId": 16436,
+      "originalName": "Bose Budlite",
+      "productIdHex": "0x4034"
+    },
+    {
+      "name": "IndyRight",
+      "bleValue": 49,
+      "productId": 16439,
+      "originalName": "Bose SoundControl Hearing Aids",
+      "productIdHex": "0x4037"
+    },
+    {
+      "name": "IndyLeft",
+      "bleValue": 50,
+      "productId": 16439,
+      "originalName": "Bose SoundControl Hearing Aids",
+      "productIdHex": "0x4037"
+    },
+    {
+      "name": "LeviCase",
+      "bleValue": null,
+      "productId": 16410,
+      "originalName": "Levi Case",
+      "productIdHex": "0x401A"
+    },
+    {
+      "name": "Moonraker",
+      "bleValue": null,
+      "productId": 16392,
+      "originalName": "SoundLink (UNLISTED; DEV ONLY)",
+      "productIdHex": "0x4008"
+    },
+    {
+      "name": "Champ",
+      "bleValue": null,
+      "productId": 16390,
+      "originalName": "SoundLink Color (UNLISTED; DEV ONLY)",
+      "productIdHex": "0x4006"
+    },
+    {
+      "name": "Kcup",
+      "bleValue": null,
+      "productId": 16393,
+      "originalName": "SoundLink Mini II (UNLISTED; DEV ONLY)",
+      "productIdHex": "0x4009"
+    },
+    {
+      "name": "Bb1",
+      "bleValue": null,
+      "productId": 6249,
+      "originalName": "BOSEbuild (UNLISTED; DEV ONLY)",
+      "productIdHex": "0x1869"
+    },
+    {
+      "name": "Smalls",
+      "bleValue": 101,
+      "productId": 16484,
+      "originalName": "Bose QC Earbuds II",
+      "productIdHex": "0x4064"
+    },
+    {
+      "name": "SmallsCase",
+      "bleValue": null,
+      "productId": 16485,
+      "originalName": "Bose QC Earbuds II Case",
+      "productIdHex": "0x4065"
+    },
+    {
+      "name": "Lonestarr",
+      "bleValue": 103,
+      "productId": 16486,
+      "originalName": "Bose QC Ultra Headphones",
+      "productIdHex": "0x4066"
+    },
+    {
+      "name": "Edelman",
+      "bleValue": 105,
+      "productId": 2383,
+      "originalName": "Bose SoundLink Max",
+      "productIdHex": "0x094F"
+    },
+    {
+      "name": "Mathers",
+      "bleValue": 107,
+      "productId": 48225,
+      "originalName": "Bose SoundLink Flex 2",
+      "productIdHex": "0xBC61"
+    },
+    {
+      "name": "Stan",
+      "bleValue": 115,
+      "productId": 48227,
+      "originalName": "Bose SL Flex SE 2",
+      "productIdHex": "0xBC63"
+    },
+    {
+      "name": "Serena",
+      "bleValue": 102,
+      "productId": 16488,
+      "originalName": "Bose Ultra Open Earbuds",
+      "productIdHex": "0x4068"
+    },
+    {
+      "name": "SerenaCase",
+      "bleValue": null,
+      "productId": 16487,
+      "originalName": "Bose Ultra Open Earbuds Case",
+      "productIdHex": "0x4067"
+    },
+    {
+      "name": "Scotty",
+      "bleValue": 104,
+      "productId": 16498,
+      "originalName": "Bose QC Ultra Earbuds",
+      "productIdHex": "0x4072"
+    },
+    {
+      "name": "ScottyChargingCase",
+      "bleValue": null,
+      "productId": 16499,
+      "originalName": "Bose QC Ultra Earbuds Case",
+      "productIdHex": "0x4073"
+    },
+    {
+      "name": "Edith",
+      "bleValue": 108,
+      "productId": 16482,
+      "originalName": "Bose QC Ultra 2 Earbuds",
+      "productIdHex": "0x4062"
+    },
+    {
+      "name": "EdithChargingCase",
+      "bleValue": null,
+      "productId": 16483,
+      "originalName": "Bose QC Ultra 2 Earbuds Case",
+      "productIdHex": "0x4063"
+    },
+    {
+      "name": "Leo",
+      "bleValue": 117,
+      "productId": 16436,
+      "originalName": "Bose Leo",
+      "productIdHex": "0x4034"
+    },
+    {
+      "name": "LeoChargingCase",
+      "bleValue": null,
+      "productId": 16437,
+      "originalName": "Bose Leo Earbuds Case",
+      "productIdHex": "0x4035"
+    },
+    {
+      "name": "Hawkeye",
+      "bleValue": 118,
+      "productId": 16434,
+      "originalName": "Bose Hawkeye",
+      "productIdHex": "0x4032"
+    },
+    {
+      "name": "MichaelCheung",
+      "bleValue": 119,
+      "productId": 16444,
+      "originalName": "Bose MichaelCheung",
+      "productIdHex": "0x403C"
+    },
+    {
+      "name": "KarenMok",
+      "bleValue": 120,
+      "productId": 16438,
+      "originalName": "Bose KarenMok",
+      "productIdHex": "0x4036"
+    },
+    {
+      "name": "Topaz",
+      "bleValue": 121,
+      "productId": 16450,
+      "originalName": "Bose Topaz",
+      "productIdHex": "0x4042"
+    },
+    {
+      "name": "Emerald",
+      "bleValue": 124,
+      "productId": 16451,
+      "originalName": "Bose Emerald",
+      "productIdHex": "0x4043"
+    },
+    {
+      "name": "Opal",
+      "bleValue": 122,
+      "productId": 16461,
+      "originalName": "Bose Opal",
+      "productIdHex": "0x404D"
+    },
+    {
+      "name": "Sapphire",
+      "bleValue": 125,
+      "productId": 16462,
+      "originalName": "Bose Sapphire",
+      "productIdHex": "0x404E"
+    },
+    {
+      "name": "Quartz",
+      "bleValue": 126,
+      "productId": 16463,
+      "originalName": "Bose Quartz",
+      "productIdHex": "0x404F"
+    },
+    {
+      "name": "Clyde",
+      "bleValue": 127,
+      "productId": 16643,
+      "originalName": "Bose Clyde",
+      "productIdHex": "0x4103"
+    },
+    {
+      "name": "Gracie",
+      "bleValue": 128,
+      "productId": 16644,
+      "originalName": "Bose Gracie",
+      "productIdHex": "0x4104"
+    },
+    {
+      "name": "Brussels",
+      "bleValue": 223,
+      "productId": 35,
+      "originalName": "Bose QuietComfort Earbuds",
+      "productIdHex": "0x0023"
+    },
+    {
+      "name": "Troy",
+      "bleValue": 110,
+      "productId": 16517,
+      "originalName": "Bose SL Plus",
+      "productIdHex": "0x4085"
+    },
+    {
+      "name": "Billie",
+      "bleValue": 111,
+      "productId": 48216,
+      "originalName": "Bose SL Micro 2",
+      "productIdHex": "0xBC58"
+    },
+    {
+      "name": "Wolverine",
+      "bleValue": 112,
+      "productId": 16514,
+      "originalName": "Bose QC Ultra 2 HP",
+      "productIdHex": "0x4082"
+    },
+    {
+      "name": "Mariah",
+      "bleValue": 113,
+      "productId": 16515,
+      "originalName": "Bose QC 2 HP",
+      "productIdHex": "0x4083"
+    },
+    {
+      "name": "Aubrey",
+      "bleValue": 114,
+      "productId": 16521,
+      "originalName": "Bose Ultra Open 2 Earbuds",
+      "productIdHex": "0x4089"
+    },
+    {
+      "name": "AubreyCase",
+      "bleValue": null,
+      "productId": 16528,
+      "originalName": "Bose Ultra Open 2 Earbuds Case",
+      "productIdHex": "0x4090"
+    },
+    {
+      "name": "Spice",
+      "bleValue": 116,
+      "productId": 16535,
+      "originalName": "Bose Sport Open Earbuds",
+      "productIdHex": "0x4097"
+    },
+    {
+      "name": "SpiceCase",
+      "bleValue": null,
+      "productId": 16536,
+      "originalName": "Bose Sport Open Earbuds Case",
+      "productIdHex": "0x4098"
+    },
+    {
+      "name": "Unknown120",
+      "bleValue": 100,
+      "productId": 0,
+      "originalName": "Unknown Device",
+      "productIdHex": "0x0000"
+    },
+    {
+      "name": "Unknown0241",
+      "bleValue": 200,
+      "productId": 0,
+      "originalName": "Unknown Device",
+      "productIdHex": "0x0000"
+    }
+  ]
+}
