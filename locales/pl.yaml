@@ -1,0 +1,151 @@
+appName: Bose Connector
+letterBtn: List
+settingsBtn: Ustawienia
+backBtn: Wróć
+pureLocalTag: "Lokalnie · {fw}"
+pureLocalShort: Tylko lokalnie
+waitingWakeSuffix: "{name} · Uśpione"
+reconnectingSuffix: "{name} · Łączenie"
+
+letterTitle: List do słuchaczy
+letterIntro: To niezależne, w pełni lokalne narzędzie do obsługi słuchawek, a nie oficjalna aplikacja producenta. Nie wymaga konta, nie wysyła danych do chmury i nigdy nie wymusza aktualizacji oprogramowania układowego.
+letterStep1Title: Sparuj raz w systemowym Bluetooth
+letterStep1Desc: Połącz słuchawki w ustawieniach Bluetooth telefonu lub komputera, a następnie otwórz aplikację.
+letterStep2Title: Wszystkie codzienne suwaki na pierwszym ekranie
+letterStep2Desc: Tryby, 10 stopni redukcji hałasu, dźwięk przestrzenny, przełączanie źródeł multipoint oraz korektor w jednym miejscu.
+letterStep3Title: Działanie offline, oryginalny firmware bezpieczny
+letterStep3Desc: Zero logowania i zero połączeń sieciowych, dzięki czemu Twoje ulubione brzmienie i wersja firmware zostają nietknięte.
+letterFreeTitle: Pełna funkcjonalność za darmo, bez subskrypcji
+letterFreeDesc: Jednorazowy zakup na iOS i macOS to dobrowolny napiwek i nie blokuje żadnej funkcji słuchawek.
+letterSign: Niezależne rzemiosło · Lokalny Bluetooth
+letterStartBtn: Załóż słuchawki i zacznij
+
+emptyTitle: Załóż słuchawki
+emptyBody: Włącz sparowane słuchawki Bose, a pojawią się automatycznie. Chwilowe zaniki sygnału mają 2,5 sekundy bufora bez utraty stanu.
+openBluetoothBtn: Ustawienia Bluetooth
+scanNowBtn: Skanuj w pobliżu
+
+batteryHours: "{pct}% · ok. {hours} godz."
+batteryPctOnly: "{pct}%"
+earbudLeft: "L {pct}%"
+earbudRight: "P {pct}%"
+earbudCase: "Etui {pct}%"
+
+modeQuiet: Cisza
+modeAware: Świadomość
+modeImmersion: Imersja
+modeCinema: Kino
+modeFocus: Skupienie
+modeCommute: Podróż
+modeFlight: Lot
+modeWork: Biuro
+modeRun: Bieg
+modeOutdoor: Plener
+modeMusic: Muzyka
+modeRest: Relaks
+
+ancTitle: Redukcja hałasu
+windBlock: Filtr wiatru
+autoAnc: Auto ANC
+anrOff: Wył.
+anrLow: Niski
+anrWind: Wiatr
+anrHigh: Wysoki
+
+spatialTitle: Dźwięk przestrzenny
+spatialOff: Wył.
+spatialStatic: Statyczny
+spatialDynamic: Ruch
+
+autoTransTitle: Auto-kontakt po wyjęciu jednej
+
+sourcesTitle: Źródła dźwięku
+sourcesMultipointOn: Multipoint
+sourcesSingleOnly: Jedno urządzenie
+newPairingBtn: "+ Nowe parowanie"
+
+eqTitle: Korektor
+eqBandsSummary: "3 pasma {summary}"
+eqBands5Summary: "5 pasm {summary}"
+eqCollapseBtn: Zwiń
+eqResetBtn: Zero
+eqPresetFlat: Oryginał
+eqPresetBassUp: Podbicie basu
+eqPresetTrebleUp: Więcej góry
+eqPresetVocal: Wokal
+eqPresetBassDown: Mniej basu
+eqBandBass: Bas
+eqBandLowMid: Niski śr.
+eqBandMid: Środek
+eqBandHighMid: Wysoki śr.
+eqBandTreble: Góra
+
+volumeTitle: Głośność
+
+sheetModeEditTitle: "Edytuj scenę · {name}"
+sheetModeNewTitle: Nowa scena odsłuchu
+sheetModeSlotTag: "Slot {slot}"
+sheetModeLoopLabel: Dodaj do pętli przycisku na słuchawce
+sheetModeDeleteBtn: Usuń scenę
+sheetModeSaveBtn: Zapisz i przełącz
+
+settingsTitle: Sprzęt i preferencje
+groupControls: Sterowanie na obudowie
+prefShortcut: Przytrzymanie prawej muszli
+shortcutAnc: Redukcja
+shortcutSpatial: Imersja
+shortcutBattery: Bateria
+shortcutSource: Źródło
+shortcutVpa: Asystent głosowy
+shortcutSpotify: Spotify Tap
+prefTouch: Panel dotykowy
+prefRememberMode: Przywróć ostatni tryb po włączeniu
+prefMultipoint: Podwójne połączenie Multipoint
+
+groupWearCall: Czujnik noszenia i rozmowy
+prefAutoPlay: Pauza po zdjęciu · wznów po założeniu
+prefAutoAnswer: Odbierz połączenie po założeniu
+prefConversation: Auto-przejrzystość podczas rozmowy
+prefSidetone: Własny głos
+sidetoneOff: Wył.
+sidetoneLow: Niski
+sidetoneMed: Średni
+sidetoneHigh: Wysoki
+
+groupVoicePower: Głos, zasilanie i szukanie
+prefVoice: Komunikaty głosowe
+voiceOff: Wył.
+prefStandby: Auto-wyłączanie
+standbyNever: Nigdy
+standby20m: 20 min
+standby1h: 1 godz.
+standby3h: 3 godz.
+prefChirp: Sygnał szukania słuchawek
+chirpTriggerBtn: Odtwórz sygnał
+chirpStopBtn: Zatrzymaj
+
+groupAboutDiag: O programie, wsparcie i diagnostyka
+prefDeviceName: Nazwa słuchawek
+renameSaveBtn: Zmień
+prefSupportTitle: Wesprzyj niezależnego twórcę (wszystko za darmo)
+prefSupportShortTitle: Wesprzyj twórcę
+prefSupportShortSub: Pełne funkcje bez opłat
+prefSupportThanks: Dziękuję za wsparcie niezależnego projektu
+prefSupportBuyBtn: Jednorazowy napiwek
+prefSupportBuyPrice: "Wsparcie · {price}"
+prefSupportRestoreBtn: Przywróć
+prefDiagSummary: "{model} · {transport} · {okCount} odpowiedzi ok"
+prefDiagIdleSummary: Brak aktywnej sesji · dziennik lokalny gotowy
+exportDiagBtn: Eksportuj raport
+exportDiagDone: Zapisano
+
+chirpConfirmTitle: Najpierw upewnij się, że słuchawki są zdjęte z uszu
+chirpConfirmBody: Słuchawki wyemitują narastający wysoki sygnał ułatwiający znalezienie ich w plecaku lub kanapie. Nigdy nie włączaj na głowie.
+cancelBtn: Anuluj
+chirpConfirmBtn: Zdjęte z uszu, uruchom sygnał
+
+macPairedHeader: Sparowane słuchawki
+macOpenWindowBtn: "Okno dwukolumnowe ⌘O"
+macQuickPrefs: Szybkie opcje
+macTrayResident: Pasek menu
+macQuitMenu: Zakończ Bose Connector

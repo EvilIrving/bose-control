@@ -1,0 +1,60 @@
+name: Bose Connector
+id: cain.com.bosecontrol
+version: 1.0.0
+build_number: 100
+
+i18n:
+  dir: locales
+  source: en
+
+icon:
+  png: assets/handdrawn/brand/web-icon-512.png
+  android:
+    foreground: assets/handdrawn/brand/web-icon-512.png
+    background: "#FFFFFF"
+    monochrome: assets/handdrawn/brand/web-icon-512.png
+
+launch_screen:
+  background: "#FFFFFF"
+  dark:
+    background: "#0D0D0D"
+
+url_schemes:
+  - boseconnector
+
+widgets:
+  - kind: bose_modes
+    name: Bose Connector
+    description: Switch Quiet, Aware, and Immersion modes directly from the Home Screen.
+    families:
+      - small
+      - medium
+
+dev:
+  target: native
+
+build:
+  output: dist
+  targets:
+    - macos_arm64
+    - macos_x64
+    - ios
+    - android_arm64
+
+apple:
+  purchases: true
+  requires_full_screen: false
+  info:
+    ITSAppUsesNonExemptEncryption: false
+    NSBluetoothAlwaysUsageDescription: Connects directly to your paired Bose headphones over local Bluetooth to adjust noise cancellation, audio sources, and EQ offline.
+    NSBluetoothPeripheralUsageDescription: Connects directly to your paired Bose headphones over local Bluetooth without cloud accounts.
+
+android:
+  classes:
+    - java/BoseBtView.jar
+  permissions:
+    - BLUETOOTH
+    - BLUETOOTH_ADMIN
+    - BLUETOOTH_CONNECT
+    - BLUETOOTH_SCAN
+    - ACCESS_FINE_LOCATION

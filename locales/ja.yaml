@@ -1,0 +1,151 @@
+appName: Bose Connector
+letterBtn: 手紙
+settingsBtn: 本体と設定
+backBtn: 戻る
+pureLocalTag: "ローカル · {fw}"
+pureLocalShort: 完全ローカル
+waitingWakeSuffix: "{name} · 待機中"
+reconnectingSuffix: "{name} · 再接続中"
+
+letterTitle: リスナーの皆さまへの手紙
+letterIntro: これは独立開発された完全ローカルのヘッドホン制御ツールであり、メーカー公式アプリではありません。ログイン画面やクラウド送信は一切なく、ファームウェアを勝手に更新することもありません。
+letterStep1Title: 先にシステム設定でペアリング
+letterStep1Desc: スマホやパソコンのBluetoothでヘッドホンを接続し、アプリを開くとすぐ使えます。
+letterStep2Title: 日常の調整はすべて最初の画面で
+letterStep2Desc: モード、10段階消音、空間オーディオ、マルチポイント切替、イコライザーをその場で操作できます。
+letterStep3Title: オフライン動作でお気に入りのFWを維持
+letterStep3Desc: アカウント不要・通信ゼロ。大切な音響ファームウェアに一切手を加えません。
+letterFreeTitle: 全機能無料・サブスクなし
+letterFreeDesc: iOSとmacOS共通の買い切りチップは任意の応援用であり、機能を制限しません。
+letterSign: 独立制作 · ローカルBluetooth直結
+letterStartBtn: ヘッドホンをつないで始める
+
+emptyTitle: ヘッドホンを装着
+emptyBody: ペアリング済みのBoseヘッドホンの電源を入れると自動で切り替わります。瞬断時も2.5秒間状態を維持します。
+openBluetoothBtn: Bluetooth設定を開く
+scanNowBtn: 近くの機器を探す
+
+batteryHours: "{pct}% · 残り約{hours}時間"
+batteryPctOnly: "{pct}%"
+earbudLeft: "左 {pct}%"
+earbudRight: "右 {pct}%"
+earbudCase: "ケース {pct}%"
+
+modeQuiet: クワイエット
+modeAware: 外音取り込み
+modeImmersion: イマージョン
+modeCinema: シネマ
+modeFocus: 集中
+modeCommute: 通勤
+modeFlight: フライト
+modeWork: 仕事
+modeRun: ラン
+modeOutdoor: 屋外
+modeMusic: 音楽
+modeRest: 休憩
+
+ancTitle: ノイズ制御
+windBlock: 風切り音低減
+autoAnc: 自動消音
+anrOff: オフ
+anrLow: 弱
+anrWind: 防風
+anrHigh: 強
+
+spatialTitle: 空間オーディオ
+spatialOff: オフ
+spatialStatic: 静止
+spatialDynamic: 移動
+
+autoTransTitle: 片耳外しで自動外音取込
+
+sourcesTitle: 接続先切替
+sourcesMultipointOn: 2台同時接続
+sourcesSingleOnly: 単一接続
+newPairingBtn: "+ 新規ペアリング"
+
+eqTitle: イコライザー
+eqBandsSummary: "3バンド {summary}"
+eqBands5Summary: "5バンド {summary}"
+eqCollapseBtn: 閉じる
+eqResetBtn: リセット
+eqPresetFlat: 原音
+eqPresetBassUp: 低音強調
+eqPresetTrebleUp: 高音強調
+eqPresetVocal: ボーカル
+eqPresetBassDown: 低音抑制
+eqBandBass: 低音
+eqBandLowMid: 中低音
+eqBandMid: 中音
+eqBandHighMid: 中高音
+eqBandTreble: 高音
+
+volumeTitle: 音量
+
+sheetModeEditTitle: "シーン編集 · {name}"
+sheetModeNewTitle: 新しいリスニングシーン
+sheetModeSlotTag: "スロット {slot}"
+sheetModeLoopLabel: 本体ボタン長押し切替に含める
+sheetModeDeleteBtn: 削除
+sheetModeSaveBtn: 適用して切り替え
+
+settingsTitle: 本体と設定
+groupControls: 本体操作
+prefShortcut: 右イヤーカップ長押し
+shortcutAnc: 消音切替
+shortcutSpatial: 空間音響
+shortcutBattery: 残量案内
+shortcutSource: 接続先切替
+shortcutVpa: 音声アシスタント
+shortcutSpotify: Spotify
+prefTouch: タッチコントロール面
+prefRememberMode: 起動時に前回のモードを復元
+prefMultipoint: マルチポイント2台同時接続
+
+groupWearCall: 装着検出と通話
+prefAutoPlay: 外して一時停止・着けて再開
+prefAutoAnswer: 装着で自動応答
+prefConversation: 会話時に自動で外音取込
+prefSidetone: 通話セルフボイス
+sidetoneOff: オフ
+sidetoneLow: 弱
+sidetoneMed: 中
+sidetoneHigh: 強
+
+groupVoicePower: 音声・電源・探す
+prefVoice: 音声ガイド
+voiceOff: オフ
+prefStandby: 自動電源オフ
+standbyNever: なし
+standby20m: 20分
+standby1h: 1時間
+standby3h: 3時間
+prefChirp: ヘッドホンを探す鳴動音
+chirpTriggerBtn: 音を鳴らす
+chirpStopBtn: 停止
+
+groupAboutDiag: 情報・応援チップ・通信診断
+prefDeviceName: ヘッドホン名
+renameSaveBtn: 変更
+prefSupportTitle: 独立制作を応援（全機能無料）
+prefSupportShortTitle: 独立制作を応援
+prefSupportShortSub: 全機能無料で利用可能
+prefSupportThanks: 独立制作への応援ありがとうございます
+prefSupportBuyBtn: 買い切り応援
+prefSupportBuyPrice: "応援 · {price}"
+prefSupportRestoreBtn: 購入を復元
+prefDiagSummary: "{model} · {transport} · {okCount}項目応答正常"
+prefDiagIdleSummary: 未接続 · ローカル診断ログ待機中
+exportDiagBtn: 診断を書き出す
+exportDiagDone: 保存済み
+
+chirpConfirmTitle: 鳴らす前に耳から外れているか確認
+chirpConfirmBody: カバンやソファの隙間から見つけるため、徐々に大きくなる高音が鳴ります。装着中は絶対にならさないでください。
+cancelBtn: キャンセル
+chirpConfirmBtn: 外したことを確認して鳴らす
+
+macPairedHeader: ペアリング済み機器
+macOpenWindowBtn: "2カラム画面 ⌘O"
+macQuickPrefs: クイック設定
+macTrayResident: メニューバー常駐
+macQuitMenu: Bose Connectorを終了

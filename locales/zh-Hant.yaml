@@ -1,0 +1,151 @@
+appName: Bose Connector
+letterBtn: 信箋
+settingsBtn: 硬體與偏好
+backBtn: 返回
+pureLocalTag: "純本地 · {fw}"
+pureLocalShort: 純本地直連
+waitingWakeSuffix: "{name} · 待喚醒"
+reconnectingSuffix: "{name} · 重連中"
+
+letterTitle: 致戴上耳機的你
+letterIntro: 這是一款獨立編寫的純本地耳機控制工具，並非廠商官方用戶端。不彈登入視窗，不傳雲端資料，也不會在背景推送或強制改動你的耳機韌體。
+letterStep1Title: 先在系統藍牙配好耳機
+letterStep1Desc: 耳機連上手機或電腦藍牙後，打開軟體即可自動連線直控。
+letterStep2Title: 日常調節全部留在首頁
+letterStep2Desc: 模式、十檔消噪、沉浸音訊、雙機音源與等化器均在首頁原位修改。
+letterStep3Title: 離線執行，留住滿意韌體
+letterStep3Desc: 零帳號零聯網，安安靜靜調整聲學參數，不動耳機裡的原始韌體。
+letterFreeTitle: 全功能免費開放，無訂閱牆
+letterFreeDesc: iOS 與 macOS 通用買斷僅作自願贊助，不限制任何耳機調節能力。
+letterSign: 獨立製作 · 純本地藍牙直連
+letterStartBtn: 連上耳機，直接開始
+
+emptyTitle: 戴上耳機
+emptyBody: 已配對的 Bose 耳機開機連上系統藍牙後會自動進入直控頁。切網或喚醒期間保持 2.5 秒寬限，不閃跳不丟狀態。
+openBluetoothBtn: 前往系統藍牙設定
+scanNowBtn: 掃描附近耳機
+
+batteryHours: "{pct}% · 續航約 {hours} 小時"
+batteryPctOnly: "{pct}%"
+earbudLeft: "左 {pct}%"
+earbudRight: "右 {pct}%"
+earbudCase: "盒 {pct}%"
+
+modeQuiet: 安靜
+modeAware: 感知外界
+modeImmersion: 沉浸
+modeCinema: 劇院
+modeFocus: 專注
+modeCommute: 通勤
+modeFlight: 飛行
+modeWork: 工作
+modeRun: 跑步
+modeOutdoor: 戶外
+modeMusic: 音樂
+modeRest: 休息
+
+ancTitle: 消噪
+windBlock: 防風噪
+autoAnc: 自動消噪
+anrOff: 關
+anrLow: 低
+anrWind: 防風
+anrHigh: 高
+
+spatialTitle: 沉浸音訊
+spatialOff: 關閉
+spatialStatic: 靜態
+spatialDynamic: 動態
+
+autoTransTitle: 單耳摘下自動通透
+
+sourcesTitle: 音源切換
+sourcesMultipointOn: 雙機同連
+sourcesSingleOnly: 單機連線
+newPairingBtn: "+ 新配對"
+
+eqTitle: 等化器
+eqBandsSummary: "三頻 {summary}"
+eqBands5Summary: "五頻 {summary}"
+eqCollapseBtn: 收起
+eqResetBtn: 歸零
+eqPresetFlat: 原聲
+eqPresetBassUp: 低音增強
+eqPresetTrebleUp: 高音增強
+eqPresetVocal: 人聲
+eqPresetBassDown: 低音減弱
+eqBandBass: 低音
+eqBandLowMid: 低中頻
+eqBandMid: 中音
+eqBandHighMid: 高中頻
+eqBandTreble: 高音
+
+volumeTitle: 音量
+
+sheetModeEditTitle: "編輯場景 · {name}"
+sheetModeNewTitle: 新增聽音場景
+sheetModeSlotTag: "槽位 {slot}"
+sheetModeLoopLabel: 加入耳機實體按鍵循環
+sheetModeDeleteBtn: 刪除場景
+sheetModeSaveBtn: 完成並切換到此場景
+
+settingsTitle: 硬體與偏好
+groupControls: 機身操控
+prefShortcut: 右耳長按
+shortcutAnc: 切消噪
+shortcutSpatial: 沉浸
+shortcutBattery: 報電量
+shortcutSource: 切音源
+shortcutVpa: 語音助理
+shortcutSpotify: Spotify
+prefTouch: 機身觸控表面
+prefRememberMode: 開機恢復上次模式
+prefMultipoint: 雙機多點同時連線
+
+groupWearCall: 佩戴感測與通話
+prefAutoPlay: 摘下暫停 · 戴上續播
+prefAutoAnswer: 戴上自動接聽來電
+prefConversation: 對話時自動轉通透
+prefSidetone: 通話自聲
+sidetoneOff: 關
+sidetoneLow: 低
+sidetoneMed: 中
+sidetoneHigh: 高
+
+groupVoicePower: 語音、電源與尋找
+prefVoice: 語音提示
+voiceOff: 關
+prefStandby: 閒置關機
+standbyNever: 永不
+standby20m: 20分
+standby1h: 1小時
+standby3h: 3小時
+prefChirp: 尋找耳機高頻鳴叫
+chirpTriggerBtn: 鳴叫尋找
+chirpStopBtn: 停止鳴叫
+
+groupAboutDiag: 關於、獨立贊助與協定診斷
+prefDeviceName: 耳機名稱
+renameSaveBtn: 改名
+prefSupportTitle: 支持獨立製作（全功能免費）
+prefSupportShortTitle: 支持獨立製作
+prefSupportShortSub: 全功能免費開放
+prefSupportThanks: 謝謝你對獨立製作的支持
+prefSupportBuyBtn: 買斷贊助
+prefSupportBuyPrice: "贊助 · {price}"
+prefSupportRestoreBtn: 恢復購買
+prefDiagSummary: "{model} · {transport} · {okCount} 項回包正常"
+prefDiagIdleSummary: 目前未連線 · 本地日誌就緒
+exportDiagBtn: 匯出診斷
+exportDiagDone: 已匯出
+
+chirpConfirmTitle: 播放尋找鳴叫前，先確認未戴在耳上
+chirpConfirmBody: 耳機將發出漸強高頻定位聲，便於在沙發縫隙或背包裡找回。佩戴狀態下切勿觸發。
+cancelBtn: 取消
+chirpConfirmBtn: 確認未佩戴，開始鳴叫
+
+macPairedHeader: 已配對耳機
+macOpenWindowBtn: "雙欄主窗 ⌘O"
+macQuickPrefs: 快捷偏好
+macTrayResident: 駐留選單列
+macQuitMenu: 結束 Bose Connector

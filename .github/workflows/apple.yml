@@ -11,59 +11,32 @@ permissions:
   contents: read
 
 jobs:
-  ios:
-    name: ios build
+  apple:
+    name: check ios and build macos
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
 
-      - name: web 资源必须已同步
-        run: |
-          sh scripts/sync-web.sh
-          if ! git diff --exit-code --stat; then
-            echo "::error::ios/macos 里的 Web 资源与 web/ 不一致，本地跑 scripts/sync-web.sh 后一起提交"
-            exit 1
-          fi
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
 
-      - name: xcodebuild (simulator, 无签名)
-        run: |
-          xcodebuild -project ios/BoseControl.xcodeproj -scheme BoseControl \
-            -configuration Release -destination 'generic/platform=iOS Simulator' \
-            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - name: Run race-enabled protocol and UI tests
+        run: go tool nsgo test -v . ./internal/bmap
 
-      - name: app 里带上 web 页面了吗
-        run: |
-          test -f build/Build/Products/Release-iphonesimulator/BoseControl.app/Web/index.html
-          test -f build/Build/Products/Release-iphonesimulator/BoseControl.app/Web/app.js
+      - name: Check iOS and macOS targets
+        run: go tool nsgo check -target ios,macos_arm64,macos_x64
 
-  macos:
-    name: macos build
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: web 资源必须已同步
+      - name: Build macOS arm64 bundle
         run: |
-          sh scripts/sync-web.sh
-          if ! git diff --exit-code --stat; then
-            echo "::error::ios/macos 里的 Web 资源与 web/ 不一致，本地跑 scripts/sync-web.sh 后一起提交"
-            exit 1
-          fi
-
-      - name: xcodebuild
-        run: |
-          xcodebuild -project macos/BoseControl.xcodeproj -scheme BoseControl \
-            -configuration Release -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
-
-      - name: 打包 app
-        run: |
-          app=$(find build/Build/Products -maxdepth 2 -name "BoseControl.app" | head -1)
-          test -n "$app"
-          test -f "$app/Contents/Resources/Web/index.html"
-          ditto -c -k --keepParent "$app" bose-control-macos.zip
+          go tool nsgo build -target macos_arm64 -installers=false
+          app="dist/Bose Connector-1.0.0-macos_arm64/Bose Connector.app"
+          test -d "$app"
+          ditto -c -k --keepParent "$app" bose-connector-macos-arm64.zip
 
       - uses: actions/upload-artifact@v7
         with:
           name: macos-app
-          path: bose-control-macos.zip
+          path: bose-connector-macos-arm64.zip
           if-no-files-found: error

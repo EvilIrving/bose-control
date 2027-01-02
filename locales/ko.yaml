@@ -1,0 +1,151 @@
+appName: Bose Connector
+letterBtn: 편지
+settingsBtn: 기기 및 설정
+backBtn: 뒤로
+pureLocalTag: "로컬 · {fw}"
+pureLocalShort: 순수 로컬
+waitingWakeSuffix: "{name} · 대기 중"
+reconnectingSuffix: "{name} · 재연결 중"
+
+letterTitle: 사용자에게 드리는 편지
+letterIntro: 이 앱은 독립 제작된 순수 로컬 헤드폰 제어 도구이며 제조사 공식 클라이언트가 아닙니다. 로그인 창이나 클라우드 전송이 없고, 헤드폰 펌웨어를 강제로 바꾸지 않습니다.
+letterStep1Title: 시스템 블루투스에서 먼저 페어링
+letterStep1Desc: 휴대폰이나 컴퓨터 블루투스에 헤드폰을 연결한 뒤 앱을 열면 곧바로 인식됩니다.
+letterStep2Title: 자주 쓰는 조절은 모두 첫 화면에서
+letterStep2Desc: 모드, 10단계 노이즈 제어, 몰입형 오디오, 멀티포인트 전환과 이퀄라이저를 첫 화면에서 바로 바꿉니다.
+letterStep3Title: 오프라인 작동으로 원본 펌웨어 유지
+letterStep3Desc: 계정과 네트워크 연결 없이 음향 설정만 깔끔하게 조절하며 원래 펌웨어를 지킵니다.
+letterFreeTitle: 모든 기능 무료 개방, 구독 없음
+letterFreeDesc: iOS 및 macOS 공용 평생 후원은 자발적 팁일 뿐 어떤 기능도 제한하지 않습니다.
+letterSign: 독립 제작 · 순수 로컬 블루투스 직결
+letterStartBtn: 헤드폰 연결하고 시작하기
+
+emptyTitle: 헤드폰 착용
+emptyBody: 페어링된 Bose 헤드폰 전원을 켜면 자동으로 제어 화면이 열립니다. 일시적 끊김에도 2.5초 유예로 상태를 유지합니다.
+openBluetoothBtn: 시스템 블루투스 설정 열기
+scanNowBtn: 주변 기기 스캔
+
+batteryHours: "{pct}% · 약 {hours}시간 남음"
+batteryPctOnly: "{pct}%"
+earbudLeft: "좌 {pct}%"
+earbudRight: "우 {pct}%"
+earbudCase: "케이스 {pct}%"
+
+modeQuiet: 조용함
+modeAware: 주변음 허용
+modeImmersion: 몰입형
+modeCinema: 시네마
+modeFocus: 집중
+modeCommute: 출퇴근
+modeFlight: 비행
+modeWork: 업무
+modeRun: 달리기
+modeOutdoor: 야외
+modeMusic: 음악
+modeRest: 휴식
+
+ancTitle: 노이즈 제어
+windBlock: 바람 소리 차단
+autoAnc: 자동 소음 제어
+anrOff: 끔
+anrLow: 낮음
+anrWind: 방풍
+anrHigh: 높음
+
+spatialTitle: 몰입형 오디오
+spatialOff: 끔
+spatialStatic: 정지
+spatialDynamic: 동적
+
+autoTransTitle: 한쪽 탈착 시 자동 주변음
+
+sourcesTitle: 오디오 소스
+sourcesMultipointOn: 멀티포인트
+sourcesSingleOnly: 단일 연결
+newPairingBtn: "+ 새 페어링"
+
+eqTitle: 이퀄라이저
+eqBandsSummary: "3밴드 {summary}"
+eqBands5Summary: "5밴드 {summary}"
+eqCollapseBtn: 접기
+eqResetBtn: 초기화
+eqPresetFlat: 원음
+eqPresetBassUp: 저음 강조
+eqPresetTrebleUp: 고음 강조
+eqPresetVocal: 보컬
+eqPresetBassDown: 저음 감소
+eqBandBass: 저음
+eqBandLowMid: 중저음
+eqBandMid: 중음
+eqBandHighMid: 중고음
+eqBandTreble: 고음
+
+volumeTitle: 음량
+
+sheetModeEditTitle: "장면 편집 · {name}"
+sheetModeNewTitle: 새 청취 장면
+sheetModeSlotTag: "슬롯 {slot}"
+sheetModeLoopLabel: 본체 길게 누르기 순환에 포함
+sheetModeDeleteBtn: 장면 삭제
+sheetModeSaveBtn: 적용 및 전환
+
+settingsTitle: 기기 및 설정
+groupControls: 본체 조작
+prefShortcut: 오른쪽 이어컵 길게 누르기
+shortcutAnc: 소음 제어
+shortcutSpatial: 몰입형
+shortcutBattery: 배터리 안내
+shortcutSource: 기기 전환
+shortcutVpa: 음성 비서
+shortcutSpotify: Spotify
+prefTouch: 본체 터치 표면
+prefRememberMode: 전원 켤 때 이전 모드 복원
+prefMultipoint: 멀티포인트 두 기기 동시 연결
+
+groupWearCall: 착용 감지 및 통화
+prefAutoPlay: 벗으면 일시정지 · 쓰면 재생
+prefAutoAnswer: 착용 시 자동 통화 응답
+prefConversation: 대화 시 자동 주변음 전환
+prefSidetone: 통화 내 목소리
+sidetoneOff: 끔
+sidetoneLow: 낮음
+sidetoneMed: 중간
+sidetoneHigh: 높음
+
+groupVoicePower: 음성, 전원 및 찾기
+prefVoice: 음성 안내
+voiceOff: 끔
+prefStandby: 자동 전원 꺼짐
+standbyNever: 안 함
+standby20m: 20분
+standby1h: 1시간
+standby3h: 3시간
+prefChirp: 헤드폰 찾기 고주파 신호음
+chirpTriggerBtn: 신호음 재생
+chirpStopBtn: 신호음 중지
+
+groupAboutDiag: 정보, 독립 후원 및 진단
+prefDeviceName: 헤드폰 이름
+renameSaveBtn: 변경
+prefSupportTitle: 독립 제작 후원 (모든 기능 무료)
+prefSupportShortTitle: 독립 제작 후원
+prefSupportShortSub: 모든 기능 무료 제공
+prefSupportThanks: 독립 제작을 응원해 주셔서 고맙습니다
+prefSupportBuyBtn: 평생 후원
+prefSupportBuyPrice: "후원 · {price}"
+prefSupportRestoreBtn: 구매 복원
+prefDiagSummary: "{model} · {transport} · {okCount}개 응답 정상"
+prefDiagIdleSummary: 연결 대기 중 · 로컬 로그 준비됨
+exportDiagBtn: 진단 내보내기
+exportDiagDone: 저장됨
+
+chirpConfirmTitle: 재생 전 귀에서 벗었는지 먼저 확인하세요
+chirpConfirmBody: 가방이나 소파 틈에서 찾을 수 있도록 점점 커지는 고주파 소리가 울립니다. 착용 중에는 절대 실행하지 마세요.
+cancelBtn: 취소
+chirpConfirmBtn: 미착용 확인, 신호음 시작
+
+macPairedHeader: 페어링된 헤드폰
+macOpenWindowBtn: "2단 메인 창 ⌘O"
+macQuickPrefs: 빠른 설정
+macTrayResident: 메뉴 막대 상주
+macQuitMenu: Bose Connector 종료

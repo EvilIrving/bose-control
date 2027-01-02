@@ -1,0 +1,151 @@
+appName: Bose Connector
+letterBtn: Письмо
+settingsBtn: Настройки
+backBtn: Назад
+pureLocalTag: "Локально · {fw}"
+pureLocalShort: Без облака
+waitingWakeSuffix: "{name} · В ожидании"
+reconnectingSuffix: "{name} · Переподключение"
+
+letterTitle: Письмо слушателям
+letterIntro: Это независимая локальная утилита для управления наушниками, а не официальный клиент производителя. Никаких аккаунтов, отправки данных в облако и принудительного обновления прошивки.
+letterStep1Title: Сначала подключите в Bluetooth системы
+letterStep1Desc: Сопрягите наушники в системных настройках телефона или компьютера, затем откройте приложение.
+letterStep2Title: Все ежедневные настройки на первом экране
+letterStep2Desc: Режимы, 10 уровней шумоподавления, пространственный звук, источники мультипоинт и эквалайзер сразу под рукой.
+letterStep3Title: Полностью офлайн, родная прошивка сохранена
+letterStep3Desc: Ноль сетевых запросов, чтобы звучание вашей любимой версии прошивки оставалось нетронутым.
+letterFreeTitle: Все функции бесплатны, без подписок
+letterFreeDesc: Разовая универсальная покупка на iOS и macOS служит добровольной поддержкой и ничего не блокирует.
+letterSign: Независимая разработка · Прямой Bluetooth
+letterStartBtn: Надеть наушники и начать
+
+emptyTitle: Наденьте наушники
+emptyBody: Включите сопряжённые наушники Bose, и панель управления откроется сама. Краткие обрывы связи держат паузу 2,5 секунды без сброса.
+openBluetoothBtn: Настройки Bluetooth
+scanNowBtn: Найти рядом
+
+batteryHours: "{pct}% · ~{hours} ч работы"
+batteryPctOnly: "{pct}%"
+earbudLeft: "Л {pct}%"
+earbudRight: "П {pct}%"
+earbudCase: "Кейс {pct}%"
+
+modeQuiet: Тишина
+modeAware: Прозрачность
+modeImmersion: Погружение
+modeCinema: Кино
+modeFocus: Фокус
+modeCommute: В пути
+modeFlight: Полёт
+modeWork: Офис
+modeRun: Бег
+modeOutdoor: Улица
+modeMusic: Музыка
+modeRest: Отдых
+
+ancTitle: Шумоподавление
+windBlock: Защита от ветра
+autoAnc: Авто-ANC
+anrOff: Выкл.
+anrLow: Низкое
+anrWind: Ветер
+anrHigh: Высокое
+
+spatialTitle: Пространственный звук
+spatialOff: Выкл.
+spatialStatic: Статика
+spatialDynamic: Движение
+
+autoTransTitle: Автопрозрачность при снятии одного
+
+sourcesTitle: Источники звука
+sourcesMultipointOn: Мультипоинт
+sourcesSingleOnly: Одно устройство
+newPairingBtn: "+ Новая пара"
+
+eqTitle: Эквалайзер
+eqBandsSummary: "3 полосы {summary}"
+eqBands5Summary: "5 полос {summary}"
+eqCollapseBtn: Свернуть
+eqResetBtn: Сброс
+eqPresetFlat: Оригинал
+eqPresetBassUp: Больше баса
+eqPresetTrebleUp: Больше высоких
+eqPresetVocal: Вокал
+eqPresetBassDown: Меньше баса
+eqBandBass: Бас
+eqBandLowMid: Ниж. сер.
+eqBandMid: Середина
+eqBandHighMid: Верх. сер.
+eqBandTreble: Высокие
+
+volumeTitle: Громкость
+
+sheetModeEditTitle: "Сцена · {name}"
+sheetModeNewTitle: Новая сцена прослушивания
+sheetModeSlotTag: "Слот {slot}"
+sheetModeLoopLabel: Включить в цикл кнопки на чашке
+sheetModeDeleteBtn: Удалить
+sheetModeSaveBtn: Сохранить и включить
+
+settingsTitle: Устройство и настройки
+groupControls: Управление на корпусе
+prefShortcut: Удержание правой чашки
+shortcutAnc: Шумодав
+shortcutSpatial: Погружение
+shortcutBattery: Заряд
+shortcutSource: Источник
+shortcutVpa: Голосовой помощник
+shortcutSpotify: Spotify Tap
+prefTouch: Сенсорная панель
+prefRememberMode: Восстанавливать режим при включении
+prefMultipoint: Одновременная связь с двумя устройствами
+
+groupWearCall: Датчик ношения и звонки
+prefAutoPlay: Пауза при снятии · продолжение на голове
+prefAutoAnswer: Автоответ при надевании
+prefConversation: Автопрозрачность во время речи
+prefSidetone: Свой голос
+sidetoneOff: Выкл.
+sidetoneLow: Тихо
+sidetoneMed: Средне
+sidetoneHigh: Громко
+
+groupVoicePower: Голос, питание и поиск
+prefVoice: Голосовые подсказки
+voiceOff: Выкл.
+prefStandby: Автовыключение
+standbyNever: Никогда
+standby20m: 20 мин
+standby1h: 1 ч
+standby3h: 3 ч
+prefChirp: Звуковой поиск наушников
+chirpTriggerBtn: Подать сигнал
+chirpStopBtn: Стоп
+
+groupAboutDiag: О приложении, поддержка и диагностика
+prefDeviceName: Имя наушников
+renameSaveBtn: Сохранить
+prefSupportTitle: Поддержать независимую разработку (всё бесплатно)
+prefSupportShortTitle: Поддержать автора
+prefSupportShortSub: Все функции открыты
+prefSupportThanks: Спасибо за поддержку независимого проекта
+prefSupportBuyBtn: Разовый донат
+prefSupportBuyPrice: "Поддержка · {price}"
+prefSupportRestoreBtn: Восстановить
+prefDiagSummary: "{model} · {transport} · {okCount} ответов в норме"
+prefDiagIdleSummary: Нет активной сессии · локальный журнал готов
+exportDiagBtn: Экспорт отчёта
+exportDiagDone: Сохранено
+
+chirpConfirmTitle: Сначала убедитесь, что наушники сняты с головы
+chirpConfirmBody: Наушники издадут нарастающий высокий сигнал для поиска в рюкзаке или диване. Никогда не включайте на ушах.
+cancelBtn: Отмена
+chirpConfirmBtn: Наушники сняты, включить сигнал
+
+macPairedHeader: Сопряжённые наушники
+macOpenWindowBtn: "Две колонки ⌘O"
+macQuickPrefs: Быстрые опции
+macTrayResident: Строка меню
+macQuitMenu: Завершить Bose Connector
