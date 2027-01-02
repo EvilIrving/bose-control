@@ -36,19 +36,3 @@ jobs:
           name: apk
           path: "dist/releases/*.apk"
           if-no-files-found: error
-
-  release:
-    name: attach apk to release
-    if: startsWith(github.ref, 'refs/tags/v')
-    needs: [apk]
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v8
-        with:
-          name: apk
-      - uses: softprops/action-gh-release@v3
-        with:
-          files: "*.apk"
-          generate_release_notes: true
